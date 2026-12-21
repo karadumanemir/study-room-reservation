@@ -15,8 +15,8 @@ Every member contributes to requirements, automated tests (TDD), implementation,
 
 | Member | Coordination Ownership | Core Technical & TDD Focus |
 | :--- | :--- | :--- |
-| **Emir** | GitHub repository, branch protection, GitHub Actions CI, Docker/Compose, releases (`v0.1.0`–`v1.0.0`), `SETUP.md`, rollback demo | `SYS-01`–`SYS-04`, `NFR-01`–`NFR-04`, Sequence #2, Architecture trade-offs, `TDD-1` (opening hours & duration), `TDD-2` (concurrency) |
-| **Samet** | Jira Kanban board, WIP limits, policies, DoD, flow metrics, bottleneck & process improvements, client/stakeholder & risk records | Elicitation #1, Independent Review, `SYS-05`–`SYS-08`, Form Spec #1, Scenarios #1–#2, `TDD-3` (availability & overlap), `TDD-4` (admin view) |
+| **Emir Karaduman** | GitHub repository, branch protection, GitHub Actions CI, Docker/Compose, releases (`v0.1.0`–`v1.0.0`), `SETUP.md`, rollback demo | `SYS-01`–`SYS-04`, `NFR-01`–`NFR-04`, Sequence #2, Architecture trade-offs, `TDD-1` (opening hours & duration), `TDD-2` (concurrency) |
+| **Samet Küçük** | Jira Kanban board, WIP limits, policies, DoD, flow metrics, bottleneck & process improvements, client/stakeholder & risk records | Elicitation #1, Independent Review, `SYS-05`–`SYS-08`, Form Spec #1, Scenarios #1–#2, `TDD-3` (availability & overlap), `TDD-4` (admin view) |
 | **Muhammet Topcu** | `proposal.md`, Chapter 4 `SRS.md`, Traceability Matrix, Change Log (`CR-01`/`CR-02`), TDD Evidence, Quick-Start Guide, Final Report merger, Evidence Index | Elicitation #2, `UR-01`–`UR-06`, `SYS-09`–`SYS-12`, Form Spec #2, Decision Table, Scenario #3, 4 UML diagrams, `TDD-5` (cancellation & auth), `TDD-6` (rule change) |
 
 ### 1.2 Why Kanban?
@@ -102,7 +102,7 @@ After the initial MVP baseline (`v0.1.0`), the system is prepared to accommodate
 
 ## 7. Technology Stack & Planned Toolchain
 
-- **Language & Framework:** Java 21, Spring Boot 3.4.x (`Web`, `Data JPA`, `Validation`, `Actuator`)
+- **Language & Framework:** Java 21, Spring Boot 4.2.1 (`Web`, `Data JPA`, `Validation`, `Actuator`)
 - **Base Package:** `com.campus.reservation`
 - **Build & Test Automation:** Maven (`mvnw`), JUnit 5, Mockito, AssertJ, MockMvc, JaCoCo (target: ≥80% line coverage on core business logic)
 - **Databases:** H2 in-memory database (automated test suite), PostgreSQL (Docker Compose runtime with synthetic seed data)

@@ -229,7 +229,7 @@
 - *[TBD — e.g., All timestamps operate in a single campus local timezone; synthetic seed data is used.]*
 
 ### 10.2 Constraints & Dependencies
-- *[TBD — e.g., Java 21, Spring Boot 3.4.x, Docker Compose local execution, simulated authentication headers.]*
+- *[TBD — e.g., Java 21, Spring Boot 4.2.1, Docker Compose local execution, simulated authentication headers.]*
 
 ---
 
