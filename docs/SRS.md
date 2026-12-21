@@ -30,6 +30,7 @@
 - `docs/traceability-matrix.md` — End-to-End Requirement Traceability Matrix
 - `docs/change-log.md` — Requirements Change Log
 - `docs/kanban-policies.md` — Workflow Policies, WIP Limits & Definition of Done
+- `docs/stakeholders-and-risks.md` — Simulated Client Profile, Stakeholder Register & Risk Register
 
 ---
 

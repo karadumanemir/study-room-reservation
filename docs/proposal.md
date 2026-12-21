@@ -90,14 +90,15 @@ After the initial MVP baseline (`v0.1.0`), the system is prepared to accommodate
 
 ## 6. Initial Risk Register
 
-| Risk ID | Risk Description | Owner | Likelihood | Impact | Mitigation Strategy |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **RSK-01** | Race conditions allowing double-booking under simultaneous requests | Emir | Medium | High | Enforce `@Transactional` with pessimistic database locking (`PESSIMISTIC_WRITE`) and verify via multithreaded TDD (`TDD-2`) and integration tests. |
-| **RSK-02** | API/domain naming mismatches causing merge conflicts during parallel TDD | Emir | Medium | High | Lock shared class, package (`com.campus.reservation`), and endpoint names in `docs/api-contract.md` on Day 1 before coding starts. |
-| **RSK-03** | Loss of TDD Red commit history due to squashing PRs | Muhammet | Low | High | Disable Squash Merge on GitHub (Merge Commit only) and archive Red/Green test logs inside `docs/evidence/tdd/`. |
-| **RSK-04** | Review bottlenecks or oversized work items slowing Kanban flow | Samet | Medium | Medium | Enforce strict WIP limits (`In Progress: 3`, `Review: 2`), keep feature branches small, and monitor Cycle Time / Work Item Age daily. |
-| **RSK-05** | Scope creep delaying testing, Docker packaging, or final report quality | Muhammet | Medium | High | Freeze scope to 5 MVP capabilities, explicitly defer optional features, and enforce a strict Code Freeze (`v1.0.0`) on December 28, 2026. |
+*(Aligned with `docs/stakeholders-and-risks.md`. Reviewed at mid-project checkpoint Day 5 and prior to Code Freeze Day 8.)*
 
+| Risk ID | Risk Description | Owner | Likelihood | Impact | Mitigation / Contingency Plan | Status |
+| :---: | :--- | :---: | :---: | :---: | :--- | :---: |
+| **RSK-01** | **Concurrency & Double-Booking Race Condition:** Two simultaneous requests attempt to book the same room and overlapping time slot, leading to conflicting persisted records. | Emir | High | High | Enforce `@Transactional` with pessimistic database locking (`PESSIMISTIC_WRITE`) or an atomic DB constraint; verify via multi-threaded TDD (`RES-9`) and Integration Test #1. | Open |
+| **RSK-02** | **API & Domain Naming Mismatch:** Parallel feature branches (`RES-6`, `RES-7`, `RES-8`, `RES-10`) diverge on endpoint paths, entity/DTO field names, roles, or HTTP error codes. | Emir | Medium | High | Freeze fixed endpoints, enums, DTOs, and status codes (`400/403/404/409`) in `docs/api-contract.md` on Day 1 and merge the shared domain skeleton (`RES-5`) before Day 3 TDD starts. | Open |
+| **RSK-03** | **Loss of Attributable TDD Commit History:** Accidental squash merging or rebasing erases Red–Green–Refactor commit hashes required for assessment evidence. | Muhammet | Medium | High | Disable Squash Merge in GitHub settings (Merge Commit ONLY, configured by Emir on Day 1), save raw Red/Green test outputs in `docs/evidence/tdd/`, and audit hashes in `docs/tdd-evidence.md`. | Mitigated (Day 1) |
+| **RSK-04** | **Review Column Bottleneck / WIP Breach:** Pull Requests accumulate in `Review`, inflating Cycle Time and delaying dependent tasks. | Samet | Medium | Medium | Enforce `Review [WIP:2]` limit strictly, monitor Jira Work Item Age daily, prioritize reviewing open PRs before pulling new work, and introduce a PR review checklist if delays arise. | Open |
+| **RSK-05** | **Scope Creep Under Tight Schedule:** Adding deferred features (e.g., external calendar sync, recurring bookings, complex UI) threatens core TDD, CI, and documentation quality before Code Freeze (Dec 28). | Muhammet | Medium | High | Strictly bound the MVP to the 5 core capabilities in `docs/proposal.md` and `docs/SRS.md`; reject unapproved additions unless formally logged and evaluated in `docs/change-log.md`. | Open |
 ---
 
 ## 7. Technology Stack & Planned Toolchain
