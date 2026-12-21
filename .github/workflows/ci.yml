@@ -21,7 +21,9 @@ jobs:
           cache: 'maven'
 
       - name: Build and run JUnit tests with JaCoCo coverage
-        run: mvn -B clean test
+        run: |
+          chmod +x mvnw
+          ./mvnw -B clean test
 
       - name: Publish JUnit test results (even on failure)
         if: always()
@@ -55,7 +57,9 @@ jobs:
           cache: 'maven'
 
       - name: Package versioned JAR artifact
-        run: mvn -B package -DskipTests
+        run: |
+          chmod +x mvnw
+          ./mvnw -B package -DskipTests
 
       - name: Upload packaged artifact
         uses: actions/upload-artifact@v4

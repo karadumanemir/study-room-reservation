@@ -33,8 +33,8 @@ All team members must follow these fixed names across code, tests, SRS, and UML 
 ## 4. REST Endpoints & HTTP Status Codes
 - `GET /actuator/health` -> `200 OK`
 - `GET /api/rooms` -> `200 OK`
-- `GET /api/rooms/available?date=YYYY-MM-DD&start=HH:mm&end=HH:mm` -> `200 OK`
-- `POST /api/reservations` -> `201 Created` | `400 Bad Request` | `409 Conflict`
+- `GET /api/rooms/available?date=YYYY-MM-DD&start=HH:mm&end=HH:mm` -> `200 OK` | `400 Bad Request` (invalid date/time format or `end <= start`)
+- `POST /api/reservations` -> `201 Created` | `400 Bad Request` (invalid time range, outside `08:00–20:00`, or duration outside `30–120` min) | `404 Not Found` (non-existent room ID) | `409 Conflict` (overlapping active reservation or inactive room)
 - `DELETE /api/reservations/{id}` -> `200 OK` | `403 Forbidden` | `404 Not Found`
-- `GET /api/admin/reservations` -> `200 OK` | `403 Forbidden`
-- `PATCH /api/admin/rooms/{id}/status` -> `200 OK` | `403 Forbidden`
+- `GET /api/admin/reservations` (optional query filters: `?roomId=&status=&date=`) -> `200 OK` | `403 Forbidden`
+- `PATCH /api/admin/rooms/{id}/status` (request body: `{"active": true | false}`) -> `200 OK` | `400 Bad Request` (missing/invalid payload) | `403 Forbidden` | `404 Not Found` (non-existent room ID)
