@@ -3,9 +3,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Document Status** | Draft v0.2 *(Muhammet's Day 2 Step 3 complete; awaiting Step 4 consolidation of Emir's `SYS-01..04`/`NFR-01..04` and Samet's `SYS-05..08`/`FBS-01`)* |
+| **Document Status** | Draft v0.3 *(Muhammet's & Samet's Day 2 sections consolidated; awaiting Emir's `SYS-01..04` & `NFR-01..04`)* |
 | **Target Release Tag** | `v0.1.0` (MVP Baseline) → `v0.2.0` (Post-CR & NFR) → `v1.0.0` (Code Freeze) |
-| **Base Commit SHA** | `38c8273` (`RES-5` merged to `main`; to be updated at `v0.1.0` / `v1.0.0`) |
+| **Base Commit SHA** | `3055b4a` (`RES-5` & PR #5 merged to `main`; to be updated at `v0.1.0` / `v1.0.0`) |
 | **Maintainer** | Muhammet Topcu (with contributions from Emir Karaduman & Samet Küçük) |
 | **Reference Structure** | Ian Sommerville, *Software Engineering* Chapter 4 (educational adaptation) & ISO/IEC/IEEE 29148:2018 principles |
 
@@ -126,7 +126,7 @@ To guard against scope creep (`RSK-05`, validated in `REV-05`), the following it
 
 ### 6.1 Functional System Requirements Summary
 - **`SYS-01`–`SYS-04`:** Opening hours, duration validation & concurrency *(Owner: Emir Karaduman — Pending Day 2 Step 4 consolidation)*
-- **`SYS-05`–`SYS-08`:** Room catalog, availability queries, overlap/active-room booking validation & admin reservation listing *(Owner: Samet Küçük — Authored in `docs/samet-sys-05-08-and-form-spec-1.md`, pending Day 2 Step 4 consolidation)*
+- **`SYS-05`–`SYS-08`:** Room catalog, availability queries, overlap/active-room booking validation & admin reservation listing *(Owner: Samet Küçük — Integrated from `docs/samet-sys-05-08-and-form-spec-1.md`)*
 - **`SYS-09`–`SYS-12`:** Reservation cancellation authorization, existence & invalid-state transition enforcement, immediate slot release & admin room active/inactive policy *(Owner: Muhammet Topcu — Complete below)*
 
 | ID | Statement | Classification | Source | Rationale | Priority | Dependencies | Status | Version | Verification Method |
@@ -135,10 +135,10 @@ To guard against scope creep (`RSK-05`, validated in `REV-05`), the following it
 | `SYS-02` | *[Pending Step 4 consolidation — Emir Karaduman]* | System / Functional | `UR-02`, `CAND-03` | *[TBD — Emir]* | High (MVP) | `RES-5` | Pending Merge | 0.2 | `TDD-1` (`RES-6`) |
 | `SYS-03` | *[Pending Step 4 consolidation — Emir Karaduman]* | System / Functional | `UR-06`, `CAND-05` | *[TBD — Emir]* | High (MVP) | `SYS-01`, `SYS-02`, `SYS-06` | Pending Merge | 0.2 | `TDD-2` (`RES-9`) |
 | `SYS-04` | *[Pending Step 4 consolidation — Emir Karaduman]* | System / Functional | `UR-06`, `CAND-05` | *[TBD — Emir]* | High (MVP) | `SYS-03` | Pending Merge | 0.2 | `TDD-2` (`RES-9`) |
-| `SYS-05` | *[Pending Step 4 consolidation — Samet Küçük (`docs/samet-sys-05-08-and-form-spec-1.md`)]* | System / Functional | `UR-01`, `CAND-01`, `E2-CAND-02`, `REV-02`, `REV-03` | *[Pending Step 4 merge]* | High (MVP) | `RES-5` | Pending Merge | 0.2 | `TDD-3` (`RES-7`) |
-| `SYS-06` | *[Pending Step 4 consolidation — Samet Küçük (`docs/samet-sys-05-08-and-form-spec-1.md`)]* | System / Functional | `UR-02`, `CAND-04`, `REV-03`, `REV-06` | *[Pending Step 4 merge]* | High (MVP) | `RES-5` | Pending Merge | 0.2 | `TDD-3` (`RES-7`) |
-| `SYS-07` | *[Pending Step 4 consolidation — Samet Küçük (`docs/samet-sys-05-08-and-form-spec-1.md`)]* | System / Functional | `UR-02`, `UR-05`, `CAND-06`, `REV-01`, `REV-02` | *[Pending Step 4 merge]* | High (MVP) | `RES-5` | Pending Merge | 0.2 | `TDD-3` (`RES-7`), `TDD-4` (`RES-10`) |
-| `SYS-08` | *[Pending Step 4 consolidation — Samet Küçük (`docs/samet-sys-05-08-and-form-spec-1.md`)]* | System / Functional | `UR-04`, `CAND-08`, `REV-01` | *[Pending Step 4 merge]* | Medium-High (MVP) | `RES-5` | Pending Merge | 0.2 | `TDD-4` (`RES-10`) |
+| **`SYS-05`** | The system **shall** expose a room catalog endpoint (`GET /api/rooms`) returning each room's `id`, `code` (e.g., `SR-101`, `LAB-201`), `name`, `type` (`STUDY_ROOM` or `LABORATORY`), `capacity`, and `active` flag, and an availability endpoint (`GET /api/rooms/available?date=YYYY-MM-DD&start=HH:mm&end=HH:mm`) returning only **active** rooms (`active = true`) having no overlapping **active** reservations (`CONFIRMED`) in the requested interval (`CANCELLED` ignored). Missing, malformed, or inverted date/time query parameters (`end <= start`) **shall** be rejected with `400 Bad Request`. | System / Functional (Query) | `UR-01`, `CAND-01`, `E2-CAND-02`, `REV-02`, `REV-03` | Allows campus users to identify open, active facilities accurately before booking. | High (MVP) | `RES-5` (`RoomRepository.findByActiveTrue`, `ReservationRepository.findBusyRoomIds`) | Approved | 1.0 | `TDD-3` Unit & MockMvc Tests (`RES-7`), Integration Test #2 |
+| **`SYS-06`** | When processing `POST /api/reservations`, the system **shall** reject the request with `409 Conflict` if any existing active reservation (`CONFIRMED`) for the same `roomId` overlaps the requested interval under the strict half-open formula `existing.startTime < requested.endTime && existing.endTime > requested.startTime`. Adjacent back-to-back intervals (`existing.endTime == requested.startTime` or `existing.startTime == requested.endTime`) **shall** be permitted, and `CANCELLED` reservations **shall** be ignored in overlap detection. | System / Functional (Domain Rule) | `UR-02`, `CAND-04`, Elicitation #1 (`Res-1`), `REV-03`, `REV-06` | Prevents overlapping bookings while maximizing room utilization via allowed back-to-back slots. | High (MVP) | `RES-5` (`ReservationRepository.existsOverlappingReservation`) | Approved | 1.0 | `TDD-3` Parameterized Unit & Repository Tests (`RES-7`) |
+| **`SYS-07`** | Before creating a reservation via `POST /api/reservations`, the system **shall** verify that the requested `roomId` exists and is active. If no room matches `roomId`, the system **shall** return `404 Not Found`. If the room exists with `active = false`, the system **shall** return `409 Conflict` and persist no reservation. Deactivating a room **shall not** automatically delete or cancel existing future reservations (`REV-01`). | System / Functional (Validation) | `UR-02`, `UR-05`, `CAND-06`, `OQ-03` (Closed), `REV-01`, `REV-02` | Enforces referential integrity and maintenance closures without losing historical or existing future bookings. | High (MVP) | `RES-5` (`RoomRepository.findByIdForUpdate`) | Approved | 1.0 | `TDD-3` (`RES-7`), `TDD-4` (`RES-10`), Service & MockMvc Tests |
+| **`SYS-08`** | The system **shall** expose `GET /api/admin/reservations` to allow users with header `X-User-Role: ADMIN` to list all reservations across all rooms (including reservations belonging to deactivated rooms) and optionally filter results by any combination of `roomId` (`Long`), `status` (`ReservationStatus`), and `date` (`YYYY-MM-DD`, mapped to `[date 00:00:00, date+1 00:00:00)`), ordered chronologically by `startTime` ascending. Requests from non-admin roles (`X-User-Role: STUDENT`) **shall** be rejected with `403 Forbidden`; invalid `status` enum or malformed `date` **shall** return `400 Bad Request`. | System / Functional (Admin Query) | `UR-04`, `CAND-08`, `REV-01` | Gives administrators targeted operational visibility and audit filtering across all campus bookings. | Medium-High (MVP) | `RES-5` (`ReservationRepository.findByAdminFilters`) | Approved | 1.0 | `TDD-4` Service & MockMvc Tests (`RES-10`, H2 & PostgreSQL), Integration Test #2 |
 | **`SYS-09`** | When processing `DELETE /api/reservations/{id}`, the system **shall** authorize cancellation only if the request headers satisfy `X-User-Role == ADMIN` or (`X-User-Role == STUDENT` and `X-User-Id` matches `reservation.userId`). Any `STUDENT` attempting to cancel another user's reservation **shall** be rejected with `403 Forbidden` (`ForbiddenException`), leaving the reservation unchanged. Missing, blank, or invalid `X-User-Id` / `X-User-Role` headers **shall** be rejected with `400 Bad Request`. | System / Functional (Authorization) | `UR-03`, Elicitation #1 (`Q5`, `CAND-07`), Elicitation #2 (`DA-05`, `WF-05`, `WF-06`, `OQ-05`) | Prevents unauthorized students from tampering with peers' bookings while empowering administrators to intervene when needed. | High (MVP) | `RES-5` (`Reservation`, `UserRole`, `ForbiddenException`) | Approved | 1.0 | `TDD-5` Unit & MockMvc Tests (`RES-8`), Integration Test #3 |
 | **`SYS-10`** | When processing `DELETE /api/reservations/{id}`, the system **shall** verify reservation existence and lifecycle eligibility. If no reservation exists with `{id}`, the system **shall** return `404 Not Found` (`ResourceNotFoundException`). If the reservation exists and the caller is authorized (`SYS-09`), but `reservation.status` is already `CANCELLED` or `COMPLETED`, the system **shall** reject the request as an invalid state transition with `409 Conflict` (`ConflictException`, per `REV-03`). | System / Functional (State Integrity) | `UR-03`, Elicitation #1 (`CAND-07`), Elicitation #2 (`OQ-04`), Review (`REV-03`) | Ensures deterministic lifecycle transitions and prevents silent no-op or illegal re-cancellation of completed/cancelled bookings. | High (MVP) | `SYS-09`, `RES-5` (`ResourceNotFoundException`, `ConflictException`) | Approved | 1.0 | `TDD-5` Unit & MockMvc Tests (`RES-8`), State Diagram Verification |
 | **`SYS-11`** | Upon an authorized, valid-state cancellation via `DELETE /api/reservations/{id}`, the system **shall** transition `reservation.status` from `CONFIRMED` to `CANCELLED` (retaining the persisted row in `reservations` for audit rather than hard-deleting it), return `200 OK` with the updated reservation representation (`id`, `roomId`, `userId`, `startTime`, `endTime`, `status = CANCELLED`, `createdAt`), and immediately release the time interval `[startTime, endTime)` so the room appears in `GET /api/rooms/available` and accepts new `POST /api/reservations` requests for the same slot. | System / Functional (Domain Rule) | `UR-03`, Elicitation #1 (`Q5`, `CAND-07`), Elicitation #2 (`DA-06`, `WF-07`), Review (`REV-03`) | Guarantees immediate slot turnover while preserving cancellation history for administrative oversight (`GET /api/admin/reservations`). | High (MVP) | `SYS-05`, `SYS-06`, `SYS-09`, `SYS-10` | Approved | 1.0 | `TDD-5` Unit & MockMvc Tests (`RES-8`), Integration Test #3, Acceptance Test #3 |
@@ -151,8 +151,28 @@ To guard against scope creep (`RSK-05`, validated in `REV-05`), the following it
 ##### `SYS-01`–`SYS-04` *(Owner: Emir Karaduman)*
 *[Pending Day 2 Step 4 consolidation from Emir Karaduman's `SYS-01`–`SYS-04` draft.]*
 
-##### `SYS-05`–`SYS-08` *(Owner: Samet Küçük)*
-*[Pending Day 2 Step 4 consolidation from `docs/samet-sys-05-08-and-form-spec-1.md`.]*
+##### `SYS-05` — Room Catalog & Active Room Availability Query *(Owner: Samet Küçük)*
+1. **Given** `SR-101` (`active = true`) has a `CONFIRMED` reservation for `2026-12-24 10:00–11:00`, `SR-102` (`active = true`) is free, and `LAB-201` (`active = false`) has no bookings, **When** a client calls `GET /api/rooms/available?date=2026-12-24&start=10:30&end=11:30`, **Then** the system returns `200 OK` containing only `SR-102`.
+2. **Given** `SR-101` (`active = true`) has a `CANCELLED` reservation for `2026-12-24 14:00–15:00`, **When** a client queries `date=2026-12-24&start=14:00&end=15:00`, **Then** the system returns `200 OK` including `SR-101`.
+3. **Given** `SR-101` (`active = true`) has a `CONFIRMED` reservation for `2026-12-24 10:00–11:00`, **When** a client queries `date=2026-12-24&start=11:00&end=12:00`, **Then** the system returns `200 OK` including `SR-101` (adjacent slot allowed).
+4. **Given** a client passes an invalid format (e.g., `date=24-12-2026`) or `end <= start` (e.g., `start=11:00&end=10:00` or `start=10:00&end=10:00`), **When** calling `GET /api/rooms/available`, **Then** the system returns `400 Bad Request` with an `ApiError` JSON body.
+
+##### `SYS-06` — Strict Half-Open Interval Overlap Rejection *(Owner: Samet Küçük)*
+1. **Given** `SR-101` has a `CONFIRMED` reservation `10:00–11:00`, **When** a student requests `10:30–11:30`, `09:30–10:30`, `10:00–11:00`, or `09:30–11:30` for `SR-101` on the same date, **Then** the system rejects each with `409 Conflict` and creates no new row.
+2. **Given** `SR-101` has a `CONFIRMED` reservation `10:00–11:00`, **When** a student requests `11:00–12:00` or `09:00–10:00` for `SR-101` on the same date, **Then** the system returns `201 Created`.
+3. **Given** `SR-101` has a `CANCELLED` reservation `10:00–11:00`, **When** a student requests `10:00–11:00` for `SR-101` on the same date, **Then** the system returns `201 Created`.
+4. **Given** `SR-101` has a `CONFIRMED` reservation `10:00–11:00`, **When** a student requests `10:00–11:00` for a different active room `SR-102`, **Then** the system returns `201 Created`.
+
+##### `SYS-07` — Room Existence & Active-State Validation on Reservation Creation *(Owner: Samet Küçük)*
+1. **Given** no room exists with `id = 999`, **When** a student submits `POST /api/reservations` with `roomId = 999` and a valid time range, **Then** the system returns `404 Not Found`.
+2. **Given** room `LAB-201` exists with `active = false`, **When** a student submits `POST /api/reservations` for `LAB-201` with a valid time range, **Then** the system returns `409 Conflict`.
+3. **Given** room `SR-101` (`active = true`) already has a `CONFIRMED` future reservation, **When** an Admin sets `SR-101` to `active = false`, **Then** new bookings for `SR-101` return `409 Conflict` while the pre-existing `CONFIRMED` reservation remains visible in `GET /api/admin/reservations`.
+
+##### `SYS-08` — Administrative Reservation Listing & Optional Filtering *(Owner: Samet Küçük)*
+1. **Given** reservations exist across multiple rooms, dates, and statuses (`CONFIRMED`, `CANCELLED`), **When** an `ADMIN` calls `GET /api/admin/reservations` with no query parameters, **Then** the system returns `200 OK` with all reservations ordered by `startTime` ascending.
+2. **Given** matching reservations exist, **When** an `ADMIN` calls `GET /api/admin/reservations?roomId=1&status=CONFIRMED&date=2026-12-24` (or passes only one filter such as `?status=CANCELLED`), **Then** the system returns `200 OK` with only reservations matching all supplied filters.
+3. **Given** a request arrives with `X-User-Role: STUDENT`, **When** calling `GET /api/admin/reservations`, **Then** the system returns `403 Forbidden`.
+4. **Given** a request supplies an invalid enum value for `status` or malformed `date`, **When** calling `GET /api/admin/reservations`, **Then** the system returns `400 Bad Request`.
 
 ##### `SYS-09` — Reservation Cancellation Authorization *(Owner: Muhammet Topcu)*
 1. **Given** reservation `#10` exists with `userId = "student-01"` and `status = CONFIRMED`, **When** a client sends `DELETE /api/reservations/10` with headers `X-User-Id: student-01` and `X-User-Role: STUDENT`, **Then** the request is authorized and returns `200 OK` with `status = CANCELLED`.
@@ -183,7 +203,52 @@ To guard against scope creep (`RSK-05`, validated in `REV-05`), the following it
 ### 6.2 Form-Based Specifications
 
 #### Form-Based Specification #1: `Create Reservation` (`FBS-01`) *(Owner: Samet Küçük — Day 2)*
-*[Pending Day 2 Step 4 consolidation from `docs/samet-sys-05-08-and-form-spec-1.md`.]*
+
+| Field | Specification |
+| :--- | :--- |
+| **Function** | `FBS-01` — `Create Reservation` (`POST /api/reservations`) |
+| **Description** | Allows a campus user (`STUDENT` or `ADMIN`) to reserve an active study room or laboratory for a single same-day time interval while enforcing operating hours, duration limits, room availability, overlap rules, and atomic concurrency control. |
+| **Related Requirements** | `UR-02`, `UR-06`, `SYS-01`, `SYS-02`, `SYS-03`, `SYS-04`, `SYS-06`, `SYS-07` (`RES-6`, `RES-7`, `RES-9`) |
+| **Inputs** | **Headers:** `X-User-Id` (non-blank string, max 64 chars); `X-User-Role` (`STUDENT` or `ADMIN`).<br>**Body (JSON):** `roomId` (required, positive `Long`); `startTime` (required, ISO-8601 `YYYY-MM-DDTHH:mm`); `endTime` (required, ISO-8601 `YYYY-MM-DDTHH:mm`).<br>**Domain Constraints:** Same calendar date (`startTime.toLocalDate().equals(endTime.toLocalDate())`); `startTime >= 08:00` and `endTime <= 20:00` (`A-01`, `Europe/Istanbul`); `endTime > startTime`; duration `>= 30` min and `<= 120` min. |
+| **Source** | Authenticated REST client supplying `X-User-Id` and `X-User-Role` (`STUDENT` or `ADMIN`) HTTP headers and JSON request body. *(Note: `userId` is always taken from `X-User-Id`, never trusted from request body.)* |
+| **Outputs** | **Success (`201 Created`):** Persisted reservation DTO: `id`, `roomId`, `userId`, `startTime`, `endTime`, `status` (`CONFIRMED` in MVP baseline; `PENDING_APPROVAL` dormant until `CR-01`), and `createdAt`.<br>**Errors:** Frozen `ApiError` JSON (`timestamp`, `status`, `error`, `message`, `path`):<br>- **`400 Bad Request`:** Missing/malformed JSON, missing/invalid required headers (pending `MissingRequestHeaderException` addition noted in `RES-5` review), `endTime <= startTime`, cross-day booking, outside `08:00–20:00`, or duration `< 30` min or `> 120` min.<br>- **`404 Not Found`:** No `Room` exists with the given `roomId`.<br>- **`409 Conflict`:** Room exists with `active = false`, OR an overlapping active reservation exists (including when lost in a concurrent race). |
+| **Destination** | Calling REST client (response payload) and persistent `reservations` relational table via `ReservationRepository` (H2 in tests / PostgreSQL in Docker). |
+| **Action / Business Rules** | 1. Validate required headers, payload syntax, and non-null fields (`400` on failure).<br>2. Validate temporal rules (`SYS-01`, `SYS-02`): same calendar day, `startTime >= 08:00`, `endTime <= 20:00`, `endTime > startTime`, and `30 <= duration <= 120` minutes (`400` on failure).<br>3. Inside a `@Transactional` boundary, acquire a row-level pessimistic write lock via `RoomRepository.findByIdForUpdate(roomId)`.<br>4. Verify room exists (`404` otherwise) and `room.isActive() == true` (`409` otherwise) (`SYS-07`).<br>5. Check overlapping active reservations via `ReservationRepository.existsOverlappingReservation(roomId, startTime, endTime, activeStatuses)` using strict `<` / `>` boundaries (`SYS-06`; `409` if overlap exists).<br>6. Persist new `Reservation` with `userId = X-User-Id` and `status = CONFIRMED`, commit transaction, and return `201 Created`. |
+| **Preconditions** | 1. Service and persistence layer (H2 in tests / PostgreSQL in Docker) are running.<br>2. Client provides valid `X-User-Id` and `X-User-Role` headers.<br>3. For success, the target `Room` exists with `active = true` and has no overlapping active reservation. |
+| **Postconditions** | **On `201 Created`:** Exactly one new row is committed to `reservations` with `status = CONFIRMED` and `created_at` set.<br>**On `4xx` Failure:** Zero rows are inserted; database state remains unchanged (transaction rolled back). |
+| **Side Effects / Error Outcomes** | The booked room no longer appears in `GET /api/rooms/available` for any interval overlapping `[startTime, endTime)`. Under simultaneous requests targeting the same `roomId`, `RoomRepository.findByIdForUpdate` (`PESSIMISTIC_WRITE`) serializes access inside a single `@Transactional` boundary so exactly one request commits (`201 Created`) and competing requests receive `409 Conflict`. |
+
+##### Normal Flow (`201 Created`)
+1. Client sends `POST /api/reservations` with valid `X-User-Id`, `X-User-Role`, and JSON body (`roomId`, `startTime`, `endTime`).
+2. System validates required headers, payload syntax, and non-null fields.
+3. System validates temporal rules (`SYS-01`, `SYS-02`): same calendar day, `startTime >= 08:00`, `endTime <= 20:00`, `endTime > startTime`, and `30 <= duration <= 120` minutes.
+4. Within a database transaction, system acquires a pessimistic write lock on the target room via `RoomRepository.findByIdForUpdate(roomId)`.
+5. System verifies the room exists (`404` otherwise) and is `active = true` (`409` otherwise) (`SYS-07`).
+6. System checks for overlapping active reservations via `ReservationRepository.existsOverlappingReservation(roomId, startTime, endTime, activeStatuses)` using strict `<` / `>` boundaries (`SYS-06`).
+7. Finding no overlap, system persists a new `Reservation` with `userId = X-User-Id`, `status = CONFIRMED`, and commits the transaction.
+8. System returns `201 Created` with the created reservation payload.
+
+##### Alternative & Error Flows
+- **A1 — Invalid Time Window / Duration (`400 Bad Request`):** Step 3 fails for `07:59–09:00`, `19:00–20:01`, `23:30–00:30` (cross-day), `10:00–10:29` (29 min), `10:00–12:01` (121 min), or `11:00–10:00` (`end <= start`). No lock is acquired and no record is saved.
+- **A2 — Non-Existent Room (`404 Not Found`):** Step 5 finds no row for `roomId`. Transaction ends cleanly with `ResourceNotFoundException` mapped to `404`.
+- **A3 — Inactive Room (`409 Conflict`):** Step 5 finds `room.isActive() == false`. Transaction rolls back with `ConflictException` mapped to `409`.
+- **A4 — Overlapping Reservation (`409 Conflict`):** Step 6 returns `true`. Transaction rolls back with `ConflictException` mapped to `409`.
+- **A5 — Concurrent Race Condition (`1 x 201`, `N-1 x 409`):** Two or more threads call Step 4 simultaneously for the same `roomId` and overlapping slot. Thread 1 acquires `PESSIMISTIC_WRITE`, passes Step 6, inserts, and commits (`201`). Thread 2 waits until Thread 1 releases the lock, re-runs Step 6, observes Thread 1's committed row, and returns `409 Conflict`. *(Multi-threaded verification belongs to Emir's `RES-9` / `TDD-2`.)*
+
+##### Quick Boundary Reference Table (for Day 3 `TDD-1` / `TDD-3`)
+
+| Case | Interval / Input | Expected Status | Rule Verified |
+| :--- | :--- | :---: | :--- |
+| Opening lower bound | `08:00–08:30` (30 min) | `201 Created` | `SYS-01`, `SYS-02` |
+| Closing upper bound | `18:00–20:00` (120 min) | `201 Created` | `SYS-01`, `SYS-02` |
+| Just before open | `07:59–08:30` | `400 Bad Request` | `SYS-01` |
+| Just after close | `19:30–20:01` | `400 Bad Request` | `SYS-01` |
+| Just under min duration | `10:00–10:29` (29 min) | `400 Bad Request` | `SYS-02` |
+| Just over max duration | `10:00–12:01` (121 min) | `400 Bad Request` | `SYS-02` |
+| Adjacent after existing `10:00–11:00` | `11:00–12:00` | `201 Created` | `SYS-06` (`REV-06`) |
+| Overlapping existing `10:00–11:00` | `10:30–11:30` | `409 Conflict` | `SYS-06` (`REV-06`) |
+| Inactive room (`active = false`) | Valid `10:00–11:00` | `409 Conflict` | `SYS-07` (`REV-01`) |
+| Missing room (`id = 999`) | Valid `10:00–11:00` | `404 Not Found` | `SYS-07` (`REV-02`) |
 
 ---
 
@@ -348,7 +413,7 @@ Per Independent Requirement Review decision **`REV-05`**, process and engineerin
 ### 10.3 Constraints & Dependencies
 - **Technical Constraints:** Java 21 (Eclipse Adoptium), **Spring Boot 4.2.1**, Maven Wrapper (`mvnw` / `mvnw.cmd`), JUnit 5, Mockito, AssertJ, MockMvc, JaCoCo `0.8.12`, H2 (test), PostgreSQL (Docker Compose), GitHub Actions CI.
 - **Schedule Constraints:** MVP baseline `v0.1.0` targeted Day 4 (Dec 24), change-request & NFR release `v0.2.0` Day 6 (Dec 26), Code Freeze `v1.0.0` Day 8 (Dec 28, 17:30), final submission prior to Jan 1, 2027 23:59.
-- **Cross-Team Dependencies:** Step 4 consolidation of `docs/SRS.md` depends on Emir Karaduman's `SYS-01`–`SYS-04` / `NFR-01`–`NFR-04` text and Samet Küçük's `RES-4` PR (`docs/samet-sys-05-08-and-form-spec-1.md`). Day 3 parallel TDD (`RES-6`, `RES-7`, `RES-8`) is already unlocked by `RES-5` (`38c8273`) on `main`.
+- **Cross-Team Dependencies:** Final Day 2 Step 4 consolidation of `docs/SRS.md` awaits only Emir Karaduman's `SYS-01`–`SYS-04` and `NFR-01`–`NFR-04` specifications (Samet Küçük's `SYS-05`–`SYS-08` and `FBS-01` from PR #5 `3055b4a` are now integrated). Day 3 parallel TDD (`RES-6`, `RES-7`, `RES-8`) is unlocked by `RES-5` (`38c8273`) on `main`.
 
 ---
 
@@ -360,3 +425,4 @@ Per Independent Requirement Review decision **`REV-05`**, process and engineerin
 | :--- | :--- | :--- | :--- | :--- |
 | `0.1` | 2026-12-21 | Muhammet Topcu | Created initial Chapter 4-adapted SRS template. | `RES-3` |
 | `0.2` | 2026-12-22 | Muhammet Topcu | Populated Sections 1–4, `UR-01`–`UR-06`, `SYS-09`–`SYS-12` (with Given–When–Then), Form-Based Spec #2 (`Cancel Reservation`), Cancellation Decision Table, Section 7, Section 9.1 (`REV-05` / `CAND-10`), and Section 10 aligned with `docs/requirement-review-record.md` (`REV-01`–`REV-06`) and `RES-5` (`38c8273`). | `RES-4` |
+| `0.3` | 2026-12-22 | Muhammet Topcu | Integrated Samet Küçük's `SYS-05`–`SYS-08` (with full 10-column SRS metadata and Given–When–Then criteria) and Form-Based Spec #1 (`Create Reservation` / `FBS-01`) from merged PR #5 (`3055b4a`). | `RES-4` |
