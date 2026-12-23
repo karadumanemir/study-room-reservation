@@ -3,9 +3,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Document Status** | Draft `v0.95` *(Day 3 Modeling — Muhammet's Detailed Scenario #3 & 4 UML Diagrams Complete; Awaiting Samet's Scenarios #1–#2 & Emir's Sequence #2 / Architecture Trade-Offs for `v1.0`)* |
+| **Document Status** | Approved Baseline (`v1.0` — Complete Requirements, Form Specs, Decision Table, 3 Detailed Scenarios, 5 UML Diagrams & Architecture Trade-Offs) |
 | **Target Release Tag** | `v0.1.0` (MVP Baseline) → `v0.2.0` (Post-CR & NFR) → `v1.0.0` (Code Freeze) |
-| **Base Commit SHA** | `3cffe16` (`RES-6` & `RES-8` merged to `main`; updated at `v0.1.0` / `v1.0.0`) |
+| **Base Commit SHA** | `c6dfdf4` (`RES-5`, `RES-6`, `RES-7`, `RES-8` & PR #12 merged to `main`; updated at `v0.1.0` / `v1.0.0`) |
 | **Maintainer** | Muhammet Topcu (with contributions from Emir Karaduman & Samet Küçük) |
 | **Reference Structure** | Ian Sommerville, *Software Engineering* Chapter 4 (educational adaptation) & ISO/IEC/IEEE 29148:2018 principles |
 
@@ -344,19 +344,52 @@ Evaluation order is strictly deterministic: **(1) Input Syntax (`{id}`, role enu
 
 ### 6.4 Detailed Scenarios
 
-#### Detailed Scenario #1 *(Owner: Samet Küçük — Day 3)*
-- **Initial Conditions:** *[TBD — Day 3]*
-- **Normal Flow:** *[TBD — Day 3]*
-- **Exceptions:** *[TBD — Day 3]*
-- **Concurrency Note:** *[TBD — Day 3]*
-- **Final State:** *[TBD — Day 3]*
+#### Detailed Scenario #1 — Room Availability Discovery, Normal Booking & Adjacent Slot Chaining *(Owner: Samet Küçük — Day 3)*
+- **Traces to:** `UR-01`, `UR-02`, `SYS-01`, `SYS-02`, `SYS-03`, `SYS-05`, `SYS-06` (`REV-06`, `OQ-05`, `OQ-06`)
+- **Initial Conditions:**
+  - The backend service and database are running with campus timezone `Europe/Istanbul` (`A-01`) and system `Clock` at `2026-12-24 08:30`.
+  - Room `SR-101` (`id = 1`, `STUDY_ROOM`, `capacity = 6`, `active = true`) has no active reservations for `2026-12-24`.
+  - Room `SR-102` (`id = 2`, `STUDY_ROOM`, `capacity = 4`, `active = true`) already has a `CONFIRMED` reservation for `2026-12-24 10:00–11:00`.
+  - Room `LAB-201` (`id = 3`, `LABORATORY`, `capacity = 20`, `active = false`) is deactivated for maintenance.
+- **Normal Flow:**
+  1. `student-01` calls `GET /api/rooms/available?date=2026-12-24&start=10:00&end=11:00`.
+  2. `RoomService` validates `end > start`, queries `ReservationRepository.findBusyRoomIds` (ignoring `CANCELLED`), filters `RoomRepository.findByActiveTrue()`, and returns `200 OK` containing only `SR-101` (excluding busy `SR-102` and inactive `LAB-201`), sorted by room code.
+  3. `student-01` submits `POST /api/reservations` with headers `X-User-Id: student-01`, `X-User-Role: STUDENT` and body `{"roomId": 1, "startTime": "2026-12-24T10:00", "endTime": "2026-12-24T11:00"}`.
+  4. The system validates auth headers (`OQ-05`) and runs `ReservationTimeValidator` (same-day, non-past via `Clock`, within `08:00–20:00`, `60` min within `30–120` min).
+  5. Inside a `@Transactional` boundary, the system locks `SR-101` via `RoomRepository.findByIdForUpdate(1L)`, verifies it exists and `active = true`, runs `ReservationOverlapValidator.validateNoOverlap(...)` (returns no overlap), persists a `CONFIRMED` reservation (`#101`) with `userId = "student-01"`, and returns `201 Created`.
+  6. Immediately afterward, `student-02` queries `GET /api/rooms/available?date=2026-12-24&start=11:00&end=12:00`. Under the strict half-open formula (`existing.startTime < requested.endTime && existing.endTime > requested.startTime`), `10:00–11:00` and `11:00–12:00` do not overlap (`REV-06`), so `SR-101` appears as available.
+  7. `student-02` books `SR-101` for `11:00–12:00` via `POST /api/reservations` and receives `201 Created` (`#102`).
+- **Exceptions:**
+  - **E1 (Malformed availability query):** If `student-01` calls `GET /api/rooms/available` with `end <= start` or non-ISO date (`24-12-2026`), the system returns `400 Bad Request` (`ApiError`) without querying repositories.
+  - **E2 (Invalid booking window / past start):** If `startTime` is before `08:00`, `endTime` is after `20:00`, duration is `< 30` or `> 120` min, spans midnight, or `startTime < now(clock)`, the system returns `400 Bad Request` before acquiring any DB lock.
+  - **E3 (Missing or malformed auth headers):** Missing/blank `X-User-Id` or `X-User-Role` returns `403 Forbidden` (`OQ-05`, `NFR-04`); an unrecognized role value returns `400 Bad Request`.
+- **Concurrency Note:** Even if `student-01` (`10:00–11:00`) and `student-02` (`11:00–12:00`) submit simultaneously for `SR-101`, `PESSIMISTIC_WRITE` on Room `#1` serializes both transactions; since their intervals are adjacent rather than overlapping, both commit cleanly (`201 Created`).
+- **Final State:**
+  - Two `CONFIRMED` reservations exist for `SR-101` on `2026-12-24`: `#101` (`student-01`, `10:00–11:00`) and `#102` (`student-02`, `11:00–12:00`).
+  - `SR-101` is excluded from `GET /api/rooms/available` for any interval overlapping `10:00–12:00`, while remaining available for `08:00–10:00` and `12:00–20:00`.
 
-#### Detailed Scenario #2 *(Owner: Samet Küçük — Day 3)*
-- **Initial Conditions:** *[TBD — Day 3]*
-- **Normal Flow:** *[TBD — Day 3]*
-- **Exceptions:** *[TBD — Day 3]*
-- **Concurrency Note:** *[TBD — Day 3]*
-- **Final State:** *[TBD — Day 3]*
+#### Detailed Scenario #2 — Overlap Conflict, Concurrent Race Serialization & Room Deactivation (`REV-01`) *(Owner: Samet Küçük — Day 3)*
+- **Traces to:** `UR-02`, `UR-04`, `UR-05`, `UR-06`, `SYS-03`, `SYS-04`, `SYS-06`, `SYS-07`, `SYS-08`, `SYS-12`, `NFR-02`, `NFR-04` (`REV-01`, `REV-06`)
+- **Initial Conditions:**
+  - System `Clock` is at `2026-12-24 08:30` (`Europe/Istanbul`).
+  - Room `LAB-201` (`id = 3`, `LABORATORY`, `capacity = 20`, `active = true`) has no reservations for `2026-12-24`.
+  - Two students (`student-01` and `student-02`) intend to book `LAB-201` for overlapping afternoon slots; `admin-01` (`X-User-Role: ADMIN`) later needs to close `LAB-201` for urgent equipment maintenance.
+- **Normal Flow (Conflict & Policy Enforcement Path):**
+  1. `student-01` (`14:00–15:00`) and `student-02` (`14:30–15:30`) submit `POST /api/reservations` for `LAB-201` at the exact same moment.
+  2. Both pass `ReservationTimeValidator` and enter the `@Transactional` service method calling `RoomRepository.findByIdForUpdate(3L)`.
+  3. Transaction 1 (`student-01`) acquires the `PESSIMISTIC_WRITE` row lock on `LAB-201`, passes `ReservationOverlapValidator.validateNoOverlap(...)`, persists reservation `#201` (`CONFIRMED`, `14:00–15:00`), commits, and returns `201 Created`.
+  4. Transaction 2 (`student-02`), which blocked on the row lock, now acquires the lock, re-runs `existsOverlappingReservation(...)`, observes `#201` (`14:00 < 15:30 && 15:00 > 14:30`), throws `ConflictException`, rolls back, and returns `409 Conflict` (`ApiError`).
+  5. Later, `admin-01` sends `PATCH /api/admin/rooms/3/status` with headers `X-User-Id: admin-01`, `X-User-Role: ADMIN` and body `{"active": false}`. The system updates `LAB-201.active = false` and returns `200 OK`, intentionally preserving `#201` (`REV-01`).
+  6. `student-03` queries `GET /api/rooms/available?date=2026-12-24&start=16:00&end=17:00` (`LAB-201` is omitted) and still attempts `POST /api/reservations` directly for `roomId = 3` (`16:00–17:00`); the system detects `active = false` and rejects it with `409 Conflict`.
+  7. `admin-01` calls `GET /api/admin/reservations?roomId=3&status=CONFIRMED&date=2026-12-24` and receives `200 OK` listing preserved reservation `#201` for administrative review or selective cancellation (`DELETE /api/reservations/201`).
+- **Exceptions:**
+  - **E1 (Non-existent room):** If a client submits `POST /api/reservations` or `PATCH /api/admin/rooms/999/status` for an unknown room ID, the system returns `404 Not Found` (`ResourceNotFoundException`).
+  - **E2 (Unauthorized admin action):** If `student-01` (`X-User-Role: STUDENT`) or a caller with missing/blank auth headers calls `PATCH /api/admin/rooms/3/status` or `GET /api/admin/reservations`, the system rejects the request with `403 Forbidden` (`NFR-04`) and mutates zero records.
+  - **E3 (Invalid status toggle payload):** If `admin-01` sends `{}` or `{"active": null}` to `PATCH /api/admin/rooms/3/status`, the system returns `400 Bad Request` (`ApiError`).
+- **Concurrency Note:** `NFR-02` guarantees `0` double-bookings under `10` concurrent threads targeting the same room (`1 x 201 Created`, `N-1 x 409 Conflict`). Additionally, if a `POST /api/reservations` and an admin `PATCH /api/admin/rooms/{id}/status` (`active = false`) race for the same `Room`, transactional locking ensures either the booking completes before deactivation (preserved per `REV-01`) or observes `active = false` and fails cleanly with `409 Conflict`.
+- **Final State:**
+  - `LAB-201` has `active = false`, is excluded from `GET /api/rooms/available`, and rejects new bookings with `409 Conflict`.
+  - Exactly one `CONFIRMED` reservation (`#201`, `student-01`, `14:00–15:00`) exists in `reservations` with zero overlaps and remains visible to `ADMIN` via `GET /api/admin/reservations`.
 
 #### Detailed Scenario #3 — Authorized Reservation Cancellation, Access Protection & Immediate Slot Re-Booking *(Owner: Muhammet Topcu — Day 3)*
 - **Related Requirements:** `UR-03`, `SYS-09`, `SYS-10`, `SYS-11`, `FBS-02`, Decision Table Rules 1–7, `REV-03`, `OQ-05`, `NFR-04`.
@@ -531,8 +564,49 @@ sequenceDiagram
 
 > *Scope Note:* This diagram traces the **happy path** of `POST /api/reservations` (`FBS-01`, `SYS-01`–`SYS-04`, `SYS-06`) across the real `RES-5`/`RES-6`/`RES-7` collaborators (`ReservationTimeValidator`, `RoomRepository.findByIdForUpdate`, `ReservationOverlapValidator`). Alternative conflict, inactive-room, and concurrency-rejection paths are owned by Emir Karaduman in Section 8.1.4.
 
-#### 8.1.4 Sequence Diagram #2 — Conflict / Failure Path *(Owner: Emir Karaduman — Day 3)*
-*[TBD — Emir Karaduman, Day 3: Concurrent contention / overlap rejection / failure path.]*
+#### 8.1.4 Sequence Diagram #2 — Conflict / Rejection Path (`POST /api/reservations` → `409 Conflict`) *(Owner: Emir Karaduman — Day 3)*
+
+This sequence traces the failure and rollback path when an authenticated student submits a syntactically valid booking request (`SYS-01`, `SYS-02`) that violates either room availability (`SYS-03` / `SYS-07` / `OQ-03`) or temporal exclusivity (`SYS-06` overlap check under `SYS-04` / `NFR-02` locking).
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Client as Student / Client
+    participant Ctrl as ReservationController
+    participant Svc as ReservationService
+    participant TimeVal as ReservationTimeValidator
+    participant RoomRepo as RoomRepository
+    participant OverlapVal as ReservationOverlapValidator
+    participant ResRepo as ReservationRepository
+    participant ExHandler as GlobalExceptionHandler
+
+    Client->>Ctrl: POST /api/reservations (X-User-Id, X-User-Role, roomId, startTime, endTime)
+    Ctrl->>Svc: createReservation(request, userId, userRole)
+    Note over Svc: @Transactional starts and validates auth headers (OQ-05)
+    Svc->>TimeVal: validate(startTime, endTime)
+    TimeVal-->>Svc: Valid (08:00-20:00, 30-120 min, not in past)
+    Svc->>RoomRepo: findByIdForUpdate(roomId)
+    Note over RoomRepo: SELECT ... FOR UPDATE (PESSIMISTIC_WRITE lock on Room)
+    RoomRepo-->>Svc: Locked Room entity
+
+    alt Room is inactive (SYS-03 / SYS-07 / OQ-03)
+        Svc-->>Ctrl: throws ConflictException (room inactive)
+    else Overlapping CONFIRMED reservation exists (SYS-06 under SYS-04 lock)
+        Svc->>OverlapVal: validateNoOverlap(roomId, startTime, endTime)
+        OverlapVal->>ResRepo: existsOverlappingReservation(roomId, startTime, endTime, [CONFIRMED])
+        ResRepo-->>OverlapVal: true (overlap detected)
+        OverlapVal-->>Svc: throws ConflictException (slot already booked)
+        Svc-->>Ctrl: propagates ConflictException
+    end
+
+    Note over Svc,RoomRepo: Transaction rolls back; no reservation saved; Room lock released
+    Ctrl-->>ExHandler: Unhandled ConflictException routed to @RestControllerAdvice
+    ExHandler-->>Client: HTTP 409 Conflict (sanitized ApiError JSON, NFR-04)
+```
+
+- **Overlap Rule & Boundary Semantics (`SYS-06`):** Two intervals conflict strictly when `existingStart < requestedEnd && existingEnd > requestedStart` for active (`CONFIRMED`) records only. Adjacent bookings (e.g., `10:00–11:00` and `11:00–12:00`) and previously `CANCELLED` rows do not trigger a conflict (`SYS-11`).
+- **Concurrency & Atomicity (`SYS-04`, `NFR-02`):** Acquiring a `PESSIMISTIC_WRITE` lock on the target `Room` row before querying overlaps serializes concurrent requests for the same room, preventing race-condition double bookings. Throwing `ConflictException` (a `RuntimeException`) triggers an automatic Spring `@Transactional` rollback and immediately releases the database lock.
+- **Error Contract (`NFR-04`):** `GlobalExceptionHandler` converts `ConflictException` into a structured `ApiError` payload (`timestamp`, `status: 409`, `error`, `message`, `path`) without leaking internal exception classes or stack traces.
 
 #### 8.1.5 State Diagram — `Reservation` Lifecycle *(Owner: Muhammet Topcu — Day 3)*
 
@@ -565,21 +639,67 @@ stateDiagram-v2
 > *State Integrity Note:* Soft cancellation preserves `CANCELLED` rows in `reservations` so `GET /api/admin/reservations?status=CANCELLED` maintains an audit trail, while `ReservationOverlapValidator.ACTIVE_STATUSES` (`[CONFIRMED]` in MVP) immediately excludes `CANCELLED` records from availability and overlap checks (`SYS-11`). Calling `DELETE /api/reservations/{id}` on an already `CANCELLED` or `COMPLETED` reservation by an authorized caller is rejected with `409 Conflict` (`REV-03`, `SYS-10`), while unauthorized `STUDENT` callers always receive `403 Forbidden` first (`NFR-04`).
 
 ### 8.2 High-Level Architecture & Justified Trade-Offs *(Owner: Emir Karaduman — Day 3)*
-- **Component Responsibilities & Layering:** *[TBD — Day 3]*
-- **Architectural Trade-Off #1:** *[TBD — Day 3]*
-- **Architectural Trade-Off #2:** *[TBD — Day 3]*
+
+#### High-Level Layered Component View
+
+```mermaid
+flowchart TB
+    Client["HTTP Client (Student / Admin)"] --> Ctrl["Controller Layer<br/>ReservationController, ReservationCancellationController, RoomController"]
+    Ctrl --> Svc["Service Layer (@Transactional)<br/>ReservationService, ReservationCancellationService, RoomService<br/>Validators: ReservationTimeValidator, ReservationOverlapValidator"]
+    Svc --> Repo["Repository Layer (Spring Data JPA)<br/>RoomRepository (PESSIMISTIC_WRITE), ReservationRepository"]
+    Repo --> DB[("Relational Database<br/>H2 In-Memory (Test/CI) / PostgreSQL (Docker Runtime)")]
+    Ctrl -.-> Ex["Cross-Cutting: GlobalExceptionHandler & ApiError"]
+    Svc -.-> Cfg["Cross-Cutting: ClockConfig (Europe/Istanbul)"]
+```
+
+#### Component Responsibilities & Layering
+The backend enforces a strict unidirectional dependency chain (`Controller → Service → Repository → Domain`). Controllers never query repositories directly, and domain entities stay free of HTTP concerns.
+
+| Layer / Package | Key Components | Primary Responsibilities |
+| :--- | :--- | :--- |
+| **API / Controller & DTO** (`com.campus.reservation.controller`, `com.campus.reservation.dto`) | `ReservationController`, `ReservationCancellationController`, `RoomController`, `RoomResponse` (`RES-7`), Request/Response DTOs | HTTP routing, JSON serialization, `@Valid` payload validation, header extraction (`X-User-Id`, `X-User-Role`), HTTP status mapping (`200`, `201`). |
+| **Business / Service** (`com.campus.reservation.service`) | `ReservationService`, `ReservationCancellationService`, `RoomService`, `ReservationTimeValidator`, `ReservationOverlapValidator` | Transaction boundaries (`@Transactional`), auth/role enforcement (`OQ-05`), temporal & duration validation (`SYS-01`, `SYS-02`), concurrency serialization (`SYS-04`), overlap detection (`SYS-06`), state transition checks (`SYS-09`, `SYS-10`). |
+| **Persistence / Repository** (`com.campus.reservation.repository`) | `RoomRepository`, `ReservationRepository` | Spring Data JPA CRUD queries, custom JPQL overlap/availability/audit queries, row-level `PESSIMISTIC_WRITE` locking (`findByIdForUpdate`). |
+| **Domain Model** (`com.campus.reservation.domain`) | `Room`, `Reservation`, `RoomType`, `ReservationStatus`, `UserRole` | Core JPA entities, enum definitions, table constraints, and audit timestamps (`createdAt`). |
+| **Cross-Cutting** (`exception`, `config`) | `GlobalExceptionHandler`, `ApiError`, custom domain exceptions, `ClockConfig` | Deterministic exception-to-HTTP mapping (`400`/`403`/`404`/`409`) without stack traces (`NFR-04`); injectable `java.time.Clock` (`Europe/Istanbul`) for deterministic TDD (`OQ-06`). |
+
+#### Justified Architectural Trade-Offs
+
+1. **Trade-Off #1 — Layered Monolithic REST Architecture vs. Microservices / Hexagonal Architecture**
+   - **Decision:** Single deployable Spring Boot layered monolith (`Controller → Service → Repository`) with focused validator components (`ReservationTimeValidator`, `ReservationOverlapValidator`).
+   - **Alternatives Considered:** Microservices (separate Room and Reservation services) or strict Hexagonal (Ports & Adapters) architecture.
+   - **Rationale:** The system serves a cohesive single-campus domain built by a 3-developer team under an 8-day delivery schedule. A modular layered monolith keeps local debugging, ACID transactions across `Room` and `Reservation`, CI execution, and Spring Boot onboarding simple while still isolating business rules into unit-testable validators.
+   - **Accepted Consequences & Mitigation:** All modules scale together as one JVM process and share a single schema. To prevent business logic from bloating into a "god service", validation concerns are decomposed into small, single-responsibility Spring components (`ReservationTimeValidator`, `ReservationOverlapValidator`).
+
+2. **Trade-Off #2 — Pessimistic Database Locking (`PESSIMISTIC_WRITE`) vs. Optimistic Locking (`@Version`) or JVM `synchronized`**
+   - **Decision:** Lock the target `Room` row using `@Lock(LockModeType.PESSIMISTIC_WRITE)` (`SELECT ... FOR UPDATE`) inside `@Transactional` before checking for overlapping reservations (`SYS-04`, `NFR-02`).
+   - **Alternatives Considered:** Optimistic locking (`@Version` on `Room`), database exclusion constraints only, or in-memory Java `synchronized` blocks.
+   - **Rationale:** Overlap checks are range queries across multiple `Reservation` rows rather than a single-row update; plain `@Version` on `Reservation` cannot detect phantom inserts by concurrent transactions, and JVM-level `synchronized` locks break under horizontal scaling. Locking the parent `Room` row serializes booking attempts *only* for that specific room while keeping bookings for other rooms fully concurrent.
+   - **Accepted Consequences & Mitigation:** Concurrent bursts targeting the same room queue briefly behind the row lock. Because reservation transactions execute only 2–3 indexed SQL statements (no external network calls), lock hold times stay in the low-millisecond range, meeting `NFR-01` latency budgets.
+
+3. **Trade-Off #3 — Dual Database Profile (In-Memory H2 for Test/CI vs. PostgreSQL in Docker Runtime)**
+   - **Decision:** Run JUnit 5 / MockMvc tests and GitHub Actions CI against in-memory H2 (`jdbc:h2:mem:reservationdb`), while targeting PostgreSQL via Docker Compose for runtime deployment.
+   - **Alternatives Considered:** Running PostgreSQL Testcontainers in every unit/CI run, or shipping H2 in production.
+   - **Rationale:** In-memory H2 gives fast, zero-dependency, repeatable TDD cycles (`.\mvnw.cmd test` in seconds) without requiring a Docker daemon during local development or every CI runner step, while PostgreSQL provides real multi-connection ACID durability and production-grade row locking.
+   - **Accepted Consequences & Mitigation:** Minor SQL dialect and locking differences exist between H2 and PostgreSQL. Mitigation: keep all queries in standard JPQL (avoiding vendor-specific SQL), keep schema definitions portable through JPA annotations, and verify end-to-end persistence and Docker startup against PostgreSQL prior to release (`v0.1.0` / `v1.0.0`).
+
+4. **Trade-Off #4 — Header-Based Simulated Authentication (`X-User-Id`, `X-User-Role`) vs. Full JWT / OAuth2 Security Stack**
+   - **Decision:** Extract caller identity and role from `X-User-Id` and `X-User-Role` HTTP headers validated uniformly in the service layer (`OQ-05`, `NFR-04`).
+   - **Alternatives Considered:** Spring Security with JWT token issuance, login/password storage, or campus SSO (OAuth2/OIDC).
+   - **Rationale:** Full identity management is explicitly out of scope for the MVP (Section 2.3). Header-based simulation lets the team fully implement and test role-based access control (`STUDENT` vs. `ADMIN`), ownership enforcement (`SYS-09`), and error precedence (`403` vs. `400`/`409`) without spending schedule budget on auth boilerplate.
+   - **Accepted Consequences & Mitigation:** Headers can be spoofed by untrusted clients and are unsuitable for direct public internet exposure. Mitigation: isolate header parsing behind a clean validation boundary so a real Spring Security / JWT filter can later populate the exact same `CallerIdentity` abstraction without altering domain services.
 
 ### 8.3 Model Evolution & Consistency Notes
 
 | Diagram | Owner | Traced Requirements | Key Design Decisions Illustrated | Evolution / Consistency Status |
 | :--- | :---: | :--- | :--- | :--- |
-| **Use Case Diagram (`8.1.1`)** | Muhammet Topcu | `UR-01`–`UR-06`, `NFR-03`, `NFR-04` | System boundary, `STUDENT` vs. `ADMIN` capabilities, `<<include>>` reuse of validation & auth, indirect `Academic Department Coordinator` note. | `v0.95` complete; aligned with `docs/proposal.md` §4.1 & `api-contract.md`. Update only if `CR-01` adds an admin approval use case. |
-| **Core Domain Class Diagram (`8.1.2`)** | Muhammet Topcu | `SYS-03`, `SYS-05`–`SYS-12`, `api-contract.md` §2 | Entities & enums only (zero framework boilerplate), `Room 1 → 0..* Reservation` multiplicity, `userId` as header-derived `String`, dormant `PENDING_APPROVAL`. | `v0.95` complete; matches `RES-5` (`38c8273`) Java domain classes verbatim. Revisit if `CR-01` adds approval/quota metadata. |
-| **Sequence Diagram #1 (`8.1.3`)** | Muhammet Topcu | `UR-02`, `UR-06`, `SYS-01`–`SYS-04`, `SYS-06`, `FBS-01` | Injectable `Clock` validation (`ReservationTimeValidator`), `PESSIMISTIC_WRITE` row lock (`findByIdForUpdate`), strict `<` / `>` overlap check, atomic `CONFIRMED` commit. | `v0.95` complete; reflects real `RES-5`/`RES-6`/`RES-7` method names. Revisit if `CR-01` routes `LABORATORY` bookings to `PENDING_APPROVAL`. |
-| **Sequence Diagram #2 (`8.1.4`)** | Emir Karaduman | `SYS-04`, `SYS-06`, `NFR-02` | Conflict, overlap rejection, and concurrent race serialization failure path. | Pending Emir Karaduman (`Day 3`). |
-| **State Diagram (`8.1.5`)** | Muhammet Topcu | `UR-03`, `SYS-09`–`SYS-11`, `FBS-02`, `REV-03` | Deterministic `CONFIRMED` → `CANCELLED`/`COMPLETED` transitions, soft-cancel audit preservation, `409 Conflict` rejection on terminal re-cancellation, dormant `PENDING_APPROVAL` (`CR-01`) & cutoff note (`CR-02`). | `v0.95` complete; mutually consistent with §6.3 Decision Table Rules 1–7. Will be updated on Day 6 alongside `TDD-6` if `CR-01`/`CR-02` are approved. |
+| **Use Case Diagram (`8.1.1`)** | Muhammet Topcu | `UR-01`–`UR-06`, `NFR-03`, `NFR-04` | System boundary, `STUDENT` vs. `ADMIN` capabilities, `<<include>>` reuse of validation & auth, indirect `Academic Department Coordinator` note. | `v1.0` complete; aligned with `docs/proposal.md` §4.1 & `api-contract.md`. Update only if `CR-01` adds an admin approval use case. |
+| **Core Domain Class Diagram (`8.1.2`)** | Muhammet Topcu | `SYS-03`, `SYS-05`–`SYS-12`, `api-contract.md` §2 | Entities & enums only (zero framework boilerplate), `Room 1 → 0..* Reservation` multiplicity, `userId` as header-derived `String`, dormant `PENDING_APPROVAL`. | `v1.0` complete; matches `RES-5` (`38c8273`) Java domain classes verbatim. Revisit if `CR-01` adds approval/quota metadata. |
+| **Sequence Diagram #1 (`8.1.3`)** | Muhammet Topcu | `UR-02`, `UR-06`, `SYS-01`–`SYS-04`, `SYS-06`, `FBS-01` | Injectable `Clock` validation (`ReservationTimeValidator`), `PESSIMISTIC_WRITE` row lock (`findByIdForUpdate`), strict `<` / `>` overlap check, atomic `CONFIRMED` commit. | `v1.0` complete; reflects real `RES-5`/`RES-6`/`RES-7` method names. Revisit if `CR-01` routes `LABORATORY` bookings to `PENDING_APPROVAL`. |
+| **Sequence Diagram #2 (`8.1.4`)** | Emir Karaduman | `SYS-03`, `SYS-04`, `SYS-06`, `SYS-07`, `NFR-02`, `NFR-04` | Conflict, inactive-room, and overlap rejection with `@Transactional` rollback, lock release, and sanitized `ApiError` response. | `v1.0` complete — merged from PR #12 (`c6dfdf4`), aligned with `SYS-03`/`04`/`06`/`07` & `NFR-02`/`04`. |
+| **State Diagram (`8.1.5`)** | Muhammet Topcu | `UR-03`, `SYS-09`–`SYS-11`, `FBS-02`, `REV-03` | Deterministic `CONFIRMED` → `CANCELLED`/`COMPLETED` transitions, soft-cancel audit preservation, `409 Conflict` rejection on terminal re-cancellation, dormant `PENDING_APPROVAL` (`CR-01`) & cutoff note (`CR-02`). | `v1.0` complete; mutually consistent with §6.3 Decision Table Rules 1–7. Will be updated on Day 6 alongside `TDD-6` if `CR-01`/`CR-02` are approved. |
 
-> **Consistency Statement:** All four UML diagrams above (`8.1.1`, `8.1.2`, `8.1.3`, `8.1.5`), Detailed Scenario #3 (§6.4), Form-Based Specifications #1–#2 (§6.2), the 7-rule Cancellation Decision Table (§6.3), `docs/api-contract.md`, and the merged `RES-5`/`RES-6`/`RES-8` Java classes (`3cffe16`) use identical entity names, enum literals, endpoint paths, header rules (`OQ-05`), Clock-based temporal checks (`OQ-06`), and HTTP status codes (`200/201/400/403/404/409`).
+> **Consistency Statement:** All five UML diagrams (`8.1.1`–`8.1.5`), Section 8.2 Architecture & 4 justified trade-offs, all three Detailed Scenarios (§6.4), Form-Based Specifications #1–#2 (§6.2), the 7-rule Cancellation Decision Table (§6.3), `docs/api-contract.md`, and the merged `RES-5`/`RES-6`/`RES-7`/`RES-8` Java classes (`c6dfdf4`) use identical entity names, enum literals, endpoint paths, header rules (`OQ-05`), Clock-based temporal checks (`OQ-06`), and HTTP status codes (`200/201/400/403/404/409`).
 
 ---
 
@@ -640,4 +760,6 @@ Unlike the product NFRs above (which measure runtime system behavior), the follo
 | `0.2` | 2026-12-22 | Muhammet Topcu | Populated Sections 1–4, `UR-01`–`UR-06`, `SYS-09`–`SYS-12` (with Given–When–Then), Form-Based Spec #2 (`Cancel Reservation`), Cancellation Decision Table, Section 7, Section 9.1 (`REV-05` / `CAND-10`), and Section 10 aligned with `docs/requirement-review-record.md` (`REV-01`–`REV-06`) and `RES-5` (`38c8273`). | `RES-4` |
 | `0.3` | 2026-12-22 | Muhammet Topcu | Integrated Samet Küçük's `SYS-05`–`SYS-08` (with full 10-column SRS metadata and Given–When–Then criteria) and Form-Based Spec #1 (`Create Reservation` / `FBS-01`) from merged PR #5 (`3055b4a`). | `RES-4` |
 | `0.9` | 2026-12-22 | Muhammet Topcu | Consolidated Emir Karaduman's `SYS-01`–`SYS-04`, `NFR-01`–`NFR-04`, and `ORG-01`–`ORG-05` from merged PR #7 (`0e53f2d`); deduplicated `SYS-03` vs. `SYS-07`, locked `OQ-05` (`403` missing auth headers / `400` malformed role) and `OQ-06` (injectable `Clock` past-time guard), and unified `ORG-01`–`ORG-06`. Ready for Day 3 TDD and UML/Scenario additions (`v1.0`). | `RES-4` |
+| `0.9.1` | 2026-12-23 | Emir Karaduman | Added Sequence Diagram #2 (Conflict / Rejection Path, Section 8.1.4) and Section 8.2 (High-Level Architecture, layer responsibilities, and 4 justified architectural trade-offs). | `RES-4` |
 | `0.95` | 2026-12-23 | Muhammet Topcu | Added Detailed Scenario #3 (authorized cancellation, access protection, immediate slot re-booking), 4 core UML diagrams (`8.1.1` Use Case, `8.1.2` Core Domain Class, `8.1.3` Sequence #1 Normal Booking Flow, `8.1.5` Reservation Lifecycle State), and Section 8.3 model traceability & consistency baseline aligned with `RES-5`, `RES-6`, `RES-7`, and `RES-8` (`3cffe16`). | `RES-4` |
+| `1.0` | 2026-12-23 | Muhammet Topcu & Samet Küçük | Integrated Samet Küçük's Detailed Scenarios #1–#2 (§6.4), merged Emir Karaduman's Sequence Diagram #2 (§8.1.4) & Architecture Trade-Offs (§8.2) from PR #12 (`c6dfdf4`), reconciled `NFR-04` / `SYS-06` / `dto` package notes, and finalized SRS `v1.0` baseline with zero remaining TBDs. | `RES-4` |
