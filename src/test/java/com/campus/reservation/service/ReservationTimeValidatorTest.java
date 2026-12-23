@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 
 class ReservationTimeValidatorTest {
 
-    // Sabit saat: 2026-12-24 07:00 (Europe/Istanbul) — 07:59 testi geçmiş zamanla çakışmaz
+    // Fixed clock at 2026-12-24 07:00 (Europe/Istanbul) so 07:59 tests opening hours without triggering the past-time rule
     private static final LocalDateTime FIXED_NOW = LocalDateTime.of(2026, 12, 24, 7, 0);
     private static final Clock FIXED_CLOCK =
             Clock.fixed(FIXED_NOW.atZone(ClockConfig.CAMPUS_ZONE).toInstant(), ClockConfig.CAMPUS_ZONE);
@@ -25,7 +25,7 @@ class ReservationTimeValidatorTest {
         validator = new ReservationTimeValidator(FIXED_CLOCK);
     }
 
-    // --- Geçersiz Sınır Değerler (SYS-01 & SYS-02 -> BadRequestException beklenir) ---
+    // --- Invalid Boundary Cases (SYS-01 & SYS-02 -> expects BadRequestException) ---
 
     @Test
     @DisplayName("SYS-01: Rejects booking starting before 08:00 (07:59-09:00)")
@@ -80,7 +80,7 @@ class ReservationTimeValidatorTest {
                 ClockConfig.CAMPUS_ZONE);
         ReservationTimeValidator middayValidator = new ReservationTimeValidator(middayClock);
 
-        // 09:59 geçerli çalışma saati ve süre içinde, ama saat 10:00'a göre 1 dk geçmişte
+        // 09:59 is within valid operating hours and duration, but 1 minute in the past relative to 10:00
         LocalDateTime start = LocalDateTime.of(2026, 12, 24, 9, 59);
         LocalDateTime end = LocalDateTime.of(2026, 12, 24, 10, 59);
 
@@ -114,7 +114,7 @@ class ReservationTimeValidatorTest {
         assertThrows(BadRequestException.class, () -> validator.validate(start, end));
     }
 
-    // --- Geçerli Sınır Değerler (Hata fırlatmamalı) ---
+    // --- Valid Boundary Cases (must not throw) ---
 
     @Test
     @DisplayName("SYS-01 & SYS-02: Accepts opening boundary with max duration (08:00-10:00, 120 min)")
