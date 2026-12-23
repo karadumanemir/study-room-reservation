@@ -26,9 +26,6 @@ public class ReservationCancellationController {
             @RequestHeader(value = "X-User-Role", required = false) String userRole
     ) {
         Reservation cancelled = cancellationService.cancelReservation(id, userId, userRole);
-        if (cancelled == null) {
-            return ResponseEntity.ok().build();
-        }
         return ResponseEntity.ok(ReservationCancellationResponse.from(cancelled));
     }
 }
