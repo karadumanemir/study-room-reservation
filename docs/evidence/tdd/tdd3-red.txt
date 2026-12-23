@@ -1,0 +1,442 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 25025 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -----------------------< com.campus:reservation >-----------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ reservation ---
+[INFO] Deleting C:\Users\abdul\Documents\Swe\study-room-reservation\target
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ reservation ---
+[INFO] argLine set to -javaagent:C:\\Users\\abdul\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\Users\\abdul\\Documents\\Swe\\study-room-reservation\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ reservation ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ reservation ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 18 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ reservation ---
+[INFO] skip non existing resourceDirectory C:\Users\abdul\Documents\Swe\study-room-reservation\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ reservation ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ reservation ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.campus.reservation.controller.RoomControllerIntegrationTest
+15:27:14.271 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.campus.reservation.controller.RoomControllerIntegrationTest]: RoomControllerIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:27:14.514 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.campus.reservation.ReservationApplication for test class com.campus.reservation.controller.RoomControllerIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-23T15:27:15.392+03:00  INFO 16728 --- [study-room-reservation] [           main] c.c.r.c.RoomControllerIntegrationTest    : Starting RoomControllerIntegrationTest using Java 21.0.13.1 with PID 16728 (started by abdul in C:\Users\abdul\Documents\Swe\study-room-reservation)
+2026-12-23T15:27:15.395+03:00  INFO 16728 --- [study-room-reservation] [           main] c.c.r.c.RoomControllerIntegrationTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-23T15:27:16.622+03:00  INFO 16728 --- [study-room-reservation] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-23T15:27:16.708+03:00  INFO 16728 --- [study-room-reservation] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 68 ms. Found 2 JPA repository interfaces.
+2026-12-23T15:27:17.601+03:00  INFO 16728 --- [study-room-reservation] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-23T15:27:17.772+03:00  INFO 16728 --- [study-room-reservation] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-23T15:27:19.047+03:00  INFO 16728 --- [study-room-reservation] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-23T15:27:19.145+03:00  INFO 16728 --- [study-room-reservation] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-23T15:27:19.736+03:00  INFO 16728 --- [study-room-reservation] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:reservationdb user=SA
+2026-12-23T15:27:19.741+03:00  INFO 16728 --- [study-room-reservation] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-23T15:27:19.908+03:00  INFO 16728 --- [study-room-reservation] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:reservationdb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: RESERVATIONDB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-23T15:27:22.055+03:00  INFO 16728 --- [study-room-reservation] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-23T15:27:22.226+03:00  INFO 16728 --- [study-room-reservation] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-23T15:27:22.369+03:00  INFO 16728 --- [study-room-reservation] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-23T15:27:24.141+03:00  WARN 16728 --- [study-room-reservation] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-23T15:27:25.345+03:00  INFO 16728 --- [study-room-reservation] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-23T15:27:25.464+03:00  INFO 16728 --- [study-room-reservation] [           main] c.c.r.c.RoomControllerIntegrationTest    : Started RoomControllerIntegrationTest in 10.586 seconds (process running for 13.141)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\abdul\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.17\byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-23T15:27:26.195+03:00  INFO 16728 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-23T15:27:26.197+03:00  INFO 16728 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-23T15:27:26.201+03:00  INFO 16728 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-23T15:27:26.733+03:00  INFO 16728 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-23T15:27:26.734+03:00  INFO 16728 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-23T15:27:26.736+03:00  INFO 16728 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-23T15:27:26.760+03:00  INFO 16728 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-23T15:27:26.761+03:00  INFO 16728 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-23T15:27:26.763+03:00  INFO 16728 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-23T15:27:26.787+03:00  INFO 16728 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-23T15:27:26.788+03:00  INFO 16728 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-23T15:27:26.790+03:00  INFO 16728 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-23T15:27:26.808+03:00  INFO 16728 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-23T15:27:26.808+03:00  INFO 16728 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-23T15:27:26.810+03:00  INFO 16728 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[ERROR] Tests run: 5, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 13.02 s <<< FAILURE! -- in com.campus.reservation.controller.RoomControllerIntegrationTest
+[ERROR] com.campus.reservation.controller.RoomControllerIntegrationTest.shouldIncludeRoomWhenExistingReservationIsCancelledOrAdjacent -- Time elapsed: 1.090 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<500>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:51)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:118)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:589)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:205)
+	at com.campus.reservation.controller.RoomControllerIntegrationTest.shouldIncludeRoomWhenExistingReservationIsCancelledOrAdjacent(RoomControllerIntegrationTest.java:103)
+
+[ERROR] com.campus.reservation.controller.RoomControllerIntegrationTest.shouldExcludeBusyAndInactiveRoomsFromAvailability -- Time elapsed: 0.026 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<500>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:51)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:118)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:589)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:205)
+	at com.campus.reservation.controller.RoomControllerIntegrationTest.shouldExcludeBusyAndInactiveRoomsFromAvailability(RoomControllerIntegrationTest.java:79)
+
+[ERROR] com.campus.reservation.controller.RoomControllerIntegrationTest.shouldIsolateDeactivatedRoomWhilePreservingExistingBookingsOnReactivation -- Time elapsed: 0.025 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<500>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:51)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:118)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:589)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:205)
+	at com.campus.reservation.controller.RoomControllerIntegrationTest.shouldIsolateDeactivatedRoomWhilePreservingExistingBookingsOnReactivation(RoomControllerIntegrationTest.java:156)
+
+[ERROR] com.campus.reservation.controller.RoomControllerIntegrationTest.shouldReturnFullRoomCatalogIncludingActiveFlag -- Time elapsed: 0.019 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<500>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:51)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:118)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:589)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:205)
+	at com.campus.reservation.controller.RoomControllerIntegrationTest.shouldReturnFullRoomCatalogIncludingActiveFlag(RoomControllerIntegrationTest.java:57)
+
+[ERROR] com.campus.reservation.controller.RoomControllerIntegrationTest.shouldRejectInvalidRangeOrMalformedDateWithBadRequest -- Time elapsed: 0.017 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<400> but was:<500>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:51)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:118)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:589)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:205)
+	at com.campus.reservation.controller.RoomControllerIntegrationTest.shouldRejectInvalidRangeOrMalformedDateWithBadRequest(RoomControllerIntegrationTest.java:122)
+
+[INFO] Running com.campus.reservation.repository.DomainRepositorySmokeTest
+2026-12-23T15:27:26.834+03:00  INFO 16728 --- [study-room-reservation] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campus.reservation.repository.DomainRepositorySmokeTest]: DomainRepositorySmokeTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-23T15:27:26.850+03:00  INFO 16728 --- [study-room-reservation] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campus.reservation.ReservationApplication for test class com.campus.reservation.repository.DomainRepositorySmokeTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.315 s -- in com.campus.reservation.repository.DomainRepositorySmokeTest
+[INFO] Running com.campus.reservation.ReservationApplicationTests
+2026-12-23T15:27:27.150+03:00  INFO 16728 --- [study-room-reservation] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campus.reservation.ReservationApplicationTests]: ReservationApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-23T15:27:27.161+03:00  INFO 16728 --- [study-room-reservation] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campus.reservation.ReservationApplication for test class com.campus.reservation.ReservationApplicationTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.campus.reservation.ReservationApplicationTests
+[INFO] Running com.campus.reservation.service.ReservationOverlapValidatorTest
+[ERROR] Tests run: 11, Failures: 2, Errors: 9, Skipped: 0, Time elapsed: 1.115 s <<< FAILURE! -- in com.campus.reservation.service.ReservationOverlapValidatorTest
+[ERROR] com.campus.reservation.service.ReservationOverlapValidatorTest.shouldThrowConflictExceptionWhenActiveOverlappingReservationExists -- Time elapsed: 0.848 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual throwable to be an instance of:
+  com.campus.reservation.exception.ConflictException
+but was:
+  java.lang.UnsupportedOperationException: TDD RED phase: not implemented yet
+	at com.campus.reservation.service.ReservationOverlapValidator.validateNoOverlap(ReservationOverlapValidator.java:30)
+	at com.campus.reservation.service.ReservationOverlapValidatorTest.lambda$shouldThrowConflictExceptionWhenActiveOverlappingReservationExists$0(ReservationOverlapValidatorTest.java:66)
+	at org.assertj.core.api.ThrowableAssert.catchThrowable(ThrowableAssert.java:66)
+	...(85 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+	at com.campus.reservation.service.ReservationOverlapValidatorTest.shouldThrowConflictExceptionWhenActiveOverlappingReservationExists(ReservationOverlapValidatorTest.java:67)
+
+[ERROR] com.campus.reservation.service.ReservationOverlapValidatorTest.shouldAllowAdjacentOrNonOverlappingSlotWhenOnlyActiveStatusesChecked -- Time elapsed: 0.018 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code not to raise a throwable but caught
+  "java.lang.UnsupportedOperationException: TDD RED phase: not implemented yet
+	at com.campus.reservation.service.ReservationOverlapValidator.validateNoOverlap(ReservationOverlapValidator.java:30)
+	at com.campus.reservation.service.ReservationOverlapValidatorTest.lambda$shouldAllowAdjacentOrNonOverlappingSlotWhenOnlyActiveStatusesChecked$1(ReservationOverlapValidatorTest.java:80)
+	at org.assertj.core.api.ThrowableAssert.catchThrowable(ThrowableAssert.java:66)
+	at org.assertj.core.api.AssertionsForClassTypes.catchThrowable(AssertionsForClassTypes.java:908)
+	at org.assertj.core.api.AssertionsForClassTypes.assertThatCode(AssertionsForClassTypes.java:879)
+	at org.assertj.core.api.Assertions.assertThatCode(Assertions.java:1396)
+	at com.campus.reservation.service.ReservationOverlapValidatorTest.shouldAllowAdjacentOrNonOverlappingSlotWhenOnlyActiveStatusesChecked(ReservationOverlapValidatorTest.java:80)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)
+"
+	at com.campus.reservation.service.ReservationOverlapValidatorTest.shouldAllowAdjacentOrNonOverlappingSlotWhenOnlyActiveStatusesChecked(ReservationOverlapValidatorTest.java:81)
+
+[ERROR] com.campus.reservation.service.ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula(String, String, boolean)[1] -- Time elapsed: 0.035 s <<< ERROR!
+java.lang.UnsupportedOperationException: TDD RED phase: not implemented yet
+	at com.campus.reservation.service.ReservationOverlapValidator.isOverlapping(ReservationOverlapValidator.java:26)
+	at com.campus.reservation.service.ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula(ReservationOverlapValidatorTest.java:53)
+
+[ERROR] com.campus.reservation.service.ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula(String, String, boolean)[2] -- Time elapsed: 0.005 s <<< ERROR!
+java.lang.UnsupportedOperationException: TDD RED phase: not implemented yet
+	at com.campus.reservation.service.ReservationOverlapValidator.isOverlapping(ReservationOverlapValidator.java:26)
+	at com.campus.reservation.service.ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula(ReservationOverlapValidatorTest.java:53)
+
+[ERROR] com.campus.reservation.service.ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula(String, String, boolean)[3] -- Time elapsed: 0.006 s <<< ERROR!
+java.lang.UnsupportedOperationException: TDD RED phase: not implemented yet
+	at com.campus.reservation.service.ReservationOverlapValidator.isOverlapping(ReservationOverlapValidator.java:26)
+	at com.campus.reservation.service.ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula(ReservationOverlapValidatorTest.java:53)
+
+[ERROR] com.campus.reservation.service.ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula(String, String, boolean)[4] -- Time elapsed: 0.004 s <<< ERROR!
+java.lang.UnsupportedOperationException: TDD RED phase: not implemented yet
+	at com.campus.reservation.service.ReservationOverlapValidator.isOverlapping(ReservationOverlapValidator.java:26)
+	at com.campus.reservation.service.ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula(ReservationOverlapValidatorTest.java:53)
+
+[ERROR] com.campus.reservation.service.ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula(String, String, boolean)[5] -- Time elapsed: 0.004 s <<< ERROR!
+java.lang.UnsupportedOperationException: TDD RED phase: not implemented yet
+	at com.campus.reservation.service.ReservationOverlapValidator.isOverlapping(ReservationOverlapValidator.java:26)
+	at com.campus.reservation.service.ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula(ReservationOverlapValidatorTest.java:53)
+
+[ERROR] com.campus.reservation.service.ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula(String, String, boolean)[6] -- Time elapsed: 0.004 s <<< ERROR!
+java.lang.UnsupportedOperationException: TDD RED phase: not implemented yet
+	at com.campus.reservation.service.ReservationOverlapValidator.isOverlapping(ReservationOverlapValidator.java:26)
+	at com.campus.reservation.service.ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula(ReservationOverlapValidatorTest.java:53)
+
+[ERROR] com.campus.reservation.service.ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula(String, String, boolean)[7] -- Time elapsed: 0.004 s <<< ERROR!
+java.lang.UnsupportedOperationException: TDD RED phase: not implemented yet
+	at com.campus.reservation.service.ReservationOverlapValidator.isOverlapping(ReservationOverlapValidator.java:26)
+	at com.campus.reservation.service.ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula(ReservationOverlapValidatorTest.java:53)
+
+[ERROR] com.campus.reservation.service.ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula(String, String, boolean)[8] -- Time elapsed: 0.005 s <<< ERROR!
+java.lang.UnsupportedOperationException: TDD RED phase: not implemented yet
+	at com.campus.reservation.service.ReservationOverlapValidator.isOverlapping(ReservationOverlapValidator.java:26)
+	at com.campus.reservation.service.ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula(ReservationOverlapValidatorTest.java:53)
+
+[ERROR] com.campus.reservation.service.ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula(String, String, boolean)[9] -- Time elapsed: 0.003 s <<< ERROR!
+java.lang.UnsupportedOperationException: TDD RED phase: not implemented yet
+	at com.campus.reservation.service.ReservationOverlapValidator.isOverlapping(ReservationOverlapValidator.java:26)
+	at com.campus.reservation.service.ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula(ReservationOverlapValidatorTest.java:53)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   RoomControllerIntegrationTest.shouldExcludeBusyAndInactiveRoomsFromAvailability:79 Status expected:<200> but was:<500>
+[ERROR]   RoomControllerIntegrationTest.shouldIncludeRoomWhenExistingReservationIsCancelledOrAdjacent:103 Status expected:<200> but was:<500>
+[ERROR]   RoomControllerIntegrationTest.shouldIsolateDeactivatedRoomWhilePreservingExistingBookingsOnReactivation:156 Status expected:<200> but was:<500>
+[ERROR]   RoomControllerIntegrationTest.shouldRejectInvalidRangeOrMalformedDateWithBadRequest:122 Status expected:<400> but was:<500>
+[ERROR]   RoomControllerIntegrationTest.shouldReturnFullRoomCatalogIncludingActiveFlag:57 Status expected:<200> but was:<500>
+[ERROR]   ReservationOverlapValidatorTest.shouldAllowAdjacentOrNonOverlappingSlotWhenOnlyActiveStatusesChecked:81 
+Expecting code not to raise a throwable but caught
+  "java.lang.UnsupportedOperationException: TDD RED phase: not implemented yet
+	at com.campus.reservation.service.ReservationOverlapValidator.validateNoOverlap(ReservationOverlapValidator.java:30)
+	at com.campus.reservation.service.ReservationOverlapValidatorTest.lambda$shouldAllowAdjacentOrNonOverlappingSlotWhenOnlyActiveStatusesChecked$1(ReservationOverlapValidatorTest.java:80)
+	at org.assertj.core.api.ThrowableAssert.catchThrowable(ThrowableAssert.java:66)
+	at org.assertj.core.api.AssertionsForClassTypes.catchThrowable(AssertionsForClassTypes.java:908)
+	at org.assertj.core.api.AssertionsForClassTypes.assertThatCode(AssertionsForClassTypes.java:879)
+	at org.assertj.core.api.Assertions.assertThatCode(Assertions.java:1396)
+	at com.campus.reservation.service.ReservationOverlapValidatorTest.shouldAllowAdjacentOrNonOverlappingSlotWhenOnlyActiveStatusesChecked(ReservationOverlapValidatorTest.java:80)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)
+"
+[ERROR]   ReservationOverlapValidatorTest.shouldThrowConflictExceptionWhenActiveOverlappingReservationExists:67 
+Expecting actual throwable to be an instance of:
+  com.campus.reservation.exception.ConflictException
+but was:
+  java.lang.UnsupportedOperationException: TDD RED phase: not implemented yet
+	at com.campus.reservation.service.ReservationOverlapValidator.validateNoOverlap(ReservationOverlapValidator.java:30)
+	at com.campus.reservation.service.ReservationOverlapValidatorTest.lambda$shouldThrowConflictExceptionWhenActiveOverlappingReservationExists$0(ReservationOverlapValidatorTest.java:66)
+	at org.assertj.core.api.ThrowableAssert.catchThrowable(ThrowableAssert.java:66)
+	...(85 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+[ERROR] Errors: 
+[ERROR]   ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula:53 » UnsupportedOperation TDD RED phase: not implemented yet
+[ERROR]   ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula:53 » UnsupportedOperation TDD RED phase: not implemented yet
+[ERROR]   ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula:53 » UnsupportedOperation TDD RED phase: not implemented yet
+[ERROR]   ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula:53 » UnsupportedOperation TDD RED phase: not implemented yet
+[ERROR]   ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula:53 » UnsupportedOperation TDD RED phase: not implemented yet
+[ERROR]   ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula:53 » UnsupportedOperation TDD RED phase: not implemented yet
+[ERROR]   ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula:53 » UnsupportedOperation TDD RED phase: not implemented yet
+[ERROR]   ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula:53 » UnsupportedOperation TDD RED phase: not implemented yet
+[ERROR]   ReservationOverlapValidatorTest.shouldEvaluateStrictHalfOpenOverlapFormula:53 » UnsupportedOperation TDD RED phase: not implemented yet
+[INFO] 
+[ERROR] Tests run: 20, Failures: 7, Errors: 9, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  23.015 s
+[INFO] Finished at: 2026-12-23T15:27:28+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project reservation: There are test failures.
+[ERROR] 
+[ERROR] See C:\Users\abdul\Documents\Swe\study-room-reservation\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
