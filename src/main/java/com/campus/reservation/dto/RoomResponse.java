@@ -12,6 +12,13 @@ public record RoomResponse(
         boolean active
 ) {
     public static RoomResponse from(Room room) {
-        throw new UnsupportedOperationException("TDD RED phase: not implemented yet");
+        return new RoomResponse(
+                room.getId(),
+                room.getCode(),
+                room.getName(),
+                room.getType(),
+                room.getCapacity(),
+                room.isActive()
+        );
     }
 }

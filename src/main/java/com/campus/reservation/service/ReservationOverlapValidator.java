@@ -1,6 +1,7 @@
 package com.campus.reservation.service;
 
 import com.campus.reservation.domain.ReservationStatus;
+import com.campus.reservation.exception.ConflictException;
 import com.campus.reservation.repository.ReservationRepository;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -23,10 +24,18 @@ public class ReservationOverlapValidator {
             LocalDateTime requestedStart,
             LocalDateTime requestedEnd
     ) {
-        throw new UnsupportedOperationException("TDD RED phase: not implemented yet");
+        return existingStart.isBefore(requestedEnd) && existingEnd.isAfter(requestedStart);
     }
 
     public void validateNoOverlap(Long roomId, LocalDateTime startTime, LocalDateTime endTime) {
-        throw new UnsupportedOperationException("TDD RED phase: not implemented yet");
+        boolean hasOverlap = reservationRepository.existsOverlappingReservation(
+                roomId,
+                startTime,
+                endTime,
+                ACTIVE_STATUSES
+        );
+        if (hasOverlap) {
+            throw new ConflictException("Room is already reserved for the requested time interval");
+        }
     }
 }

@@ -6,6 +6,7 @@ import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.hamcrest.Matchers.contains;
 
 import com.campus.reservation.domain.Reservation;
 import com.campus.reservation.domain.ReservationStatus;
@@ -57,7 +58,7 @@ class RoomControllerIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)))
                 .andExpect(jsonPath("$[*].code", containsInAnyOrder("SR-101", "LAB-201")))
-                .andExpect(jsonPath("$[?(@.code=='LAB-201')].active").value(false));
+                .andExpect(jsonPath("$[?(@.code=='LAB-201')].active", contains(false)));
     }
 
     @Test
