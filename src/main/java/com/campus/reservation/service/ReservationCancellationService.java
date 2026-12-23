@@ -1,0 +1,81 @@
+package com.campus.reservation.service;
+
+import com.campus.reservation.domain.Reservation;
+import com.campus.reservation.domain.ReservationStatus;
+import com.campus.reservation.domain.UserRole;
+import com.campus.reservation.exception.BadRequestException;
+import com.campus.reservation.exception.ConflictException;
+import com.campus.reservation.exception.ForbiddenException;
+import com.campus.reservation.exception.ResourceNotFoundException;
+import com.campus.reservation.repository.ReservationRepository;
+import java.util.Locale;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ * Handles reservation cancellation following the deterministic decision table
+ * defined in {@code docs/SRS.md} (SYS-09, SYS-10, SYS-11, REV-03, and OQ-05).
+ */
+@Service
+public class ReservationCancellationService {
+
+    private static final String MISSING_AUTH_HEADERS_MESSAGE = "Missing or blank authentication headers";
+    private static final String UNAUTHORIZED_CANCELLATION_MESSAGE =
+            "You are not authorized to cancel this reservation";
+
+    private final ReservationRepository reservationRepository;
+
+    public ReservationCancellationService(ReservationRepository reservationRepository) {
+        this.reservationRepository = reservationRepository;
+    }
+
+    /**
+     * Soft-cancels an active reservation by transitioning its status to {@link ReservationStatus#CANCELLED},
+     * preserving the record for administrative audit while immediately releasing the time slot.
+     */
+    @Transactional
+    public Reservation cancelReservation(Long reservationId, String userId, String userRole) {
+        CallerIdentity caller = authenticateCaller(userId, userRole);
+
+        Reservation reservation = reservationRepository.findById(reservationId)
+                .orElseThrow(() -> new ResourceNotFoundException("Reservation not found with id: " + reservationId));
+
+        authorizeCancellation(caller, reservation);
+        ensureCancellableState(reservation);
+
+        reservation.setStatus(ReservationStatus.CANCELLED);
+        return reservationRepository.save(reservation);
+    }
+
+    private CallerIdentity authenticateCaller(String rawUserId, String rawUserRole) {
+        if (rawUserId == null || rawUserId.isBlank() || rawUserRole == null || rawUserRole.isBlank()) {
+            throw new ForbiddenException(MISSING_AUTH_HEADERS_MESSAGE);
+        }
+
+        UserRole role;
+        try {
+            role = UserRole.valueOf(rawUserRole.trim().toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException ex) {
+            throw new BadRequestException("Invalid user role: " + rawUserRole);
+        }
+
+        return new CallerIdentity(rawUserId.trim(), role);
+    }
+
+    private void authorizeCancellation(CallerIdentity caller, Reservation reservation) {
+        if (caller.role() != UserRole.ADMIN && !caller.userId().equals(reservation.getUserId())) {
+            throw new ForbiddenException(UNAUTHORIZED_CANCELLATION_MESSAGE);
+        }
+    }
+
+    private void ensureCancellableState(Reservation reservation) {
+        if (reservation.getStatus() != ReservationStatus.CONFIRMED) {
+            throw new ConflictException(
+                    "Reservation cannot be cancelled from status: " + reservation.getStatus()
+            );
+        }
+    }
+
+    private record CallerIdentity(String userId, UserRole role) {
+    }
+}

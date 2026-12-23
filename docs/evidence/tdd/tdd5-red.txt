@@ -1,0 +1,308 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 25025 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -----------------------< com.campus:reservation >-----------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ reservation ---
+[INFO] argLine set to "-javaagent:C:\\Users\\Muhammet Topcu\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\Users\\Muhammet Topcu\\Documents\\GitHub\\study-room-reservation\\target\\jacoco.exec"
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ reservation ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ reservation ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 17 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ reservation ---
+[INFO] skip non existing resourceDirectory C:\Users\Muhammet Topcu\Documents\GitHub\study-room-reservation\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ reservation ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ reservation ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.campus.reservation.controller.ReservationCancellationControllerTest
+14:45:48.698 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.campus.reservation.controller.ReservationCancellationControllerTest]: ReservationCancellationControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+14:45:49.172 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.campus.reservation.ReservationApplication for test class com.campus.reservation.controller.ReservationCancellationControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-23T14:45:50.570+03:00  INFO 4164 --- [study-room-reservation] [           main] .c.ReservationCancellationControllerTest : Starting ReservationCancellationControllerTest using Java 21.0.13.1 with PID 4164 (started by Muhammet Topcu in C:\Users\Muhammet Topcu\Documents\GitHub\study-room-reservation)
+2026-12-23T14:45:50.583+03:00  INFO 4164 --- [study-room-reservation] [           main] .c.ReservationCancellationControllerTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-23T14:45:53.150+03:00  INFO 4164 --- [study-room-reservation] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-23T14:45:53.293+03:00  INFO 4164 --- [study-room-reservation] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 110 ms. Found 2 JPA repository interfaces.
+2026-12-23T14:45:54.510+03:00  INFO 4164 --- [study-room-reservation] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-23T14:45:54.684+03:00  INFO 4164 --- [study-room-reservation] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-23T14:45:56.410+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-23T14:45:56.525+03:00  INFO 4164 --- [study-room-reservation] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-23T14:45:57.310+03:00  INFO 4164 --- [study-room-reservation] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:reservationdb user=SA
+2026-12-23T14:45:57.314+03:00  INFO 4164 --- [study-room-reservation] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-23T14:45:57.523+03:00  INFO 4164 --- [study-room-reservation] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:reservationdb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: RESERVATIONDB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-23T14:46:00.149+03:00  INFO 4164 --- [study-room-reservation] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-23T14:46:00.384+03:00  INFO 4164 --- [study-room-reservation] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-23T14:46:00.589+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-23T14:46:03.007+03:00  WARN 4164 --- [study-room-reservation] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-23T14:46:04.590+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-23T14:46:04.706+03:00  INFO 4164 --- [study-room-reservation] [           main] .c.ReservationCancellationControllerTest : Started ReservationCancellationControllerTest in 14.997 seconds (process running for 19.138)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\Muhammet Topcu\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.17\byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-23T14:46:06.247+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-23T14:46:06.249+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-23T14:46:06.254+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-23T14:46:06.911+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-23T14:46:06.912+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-23T14:46:06.915+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-23T14:46:07.321+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-23T14:46:07.323+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-23T14:46:07.325+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-23T14:46:07.378+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-23T14:46:07.379+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-23T14:46:07.381+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-23T14:46:07.400+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-23T14:46:07.402+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-23T14:46:07.402+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-23T14:46:07.424+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-23T14:46:07.425+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-23T14:46:07.427+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-23T14:46:07.446+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-23T14:46:07.447+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-23T14:46:07.449+03:00  INFO 4164 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[ERROR] Tests run: 7, Failures: 7, Errors: 0, Skipped: 0, Time elapsed: 19.57 s <<< FAILURE! -- in com.campus.reservation.controller.ReservationCancellationControllerTest
+[ERROR] com.campus.reservation.controller.ReservationCancellationControllerTest.shouldReturn200AndReleaseSlotWhenAdminCancelsAnotherUsersReservation -- Time elapsed: 1.970 s <<< FAILURE!
+java.lang.AssertionError: JSON path "$.status" expected:<CANCELLED> but was:<CONFIRMED>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:51)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:118)
+	at org.springframework.test.util.JsonPathExpectationsHelper.assertValue(JsonPathExpectationsHelper.java:161)
+	at org.springframework.test.web.servlet.result.JsonPathResultMatchers.lambda$value$2(JsonPathResultMatchers.java:100)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:205)
+	at com.campus.reservation.controller.ReservationCancellationControllerTest.shouldReturn200AndReleaseSlotWhenAdminCancelsAnotherUsersReservation(ReservationCancellationControllerTest.java:104)
+
+[ERROR] com.campus.reservation.controller.ReservationCancellationControllerTest.shouldReturn200PreserveAuditRecordAndReleaseSlotImmediatelyWhenOwnerCancels -- Time elapsed: 0.409 s <<< FAILURE!
+java.lang.AssertionError: JSON path "$.status" expected:<CANCELLED> but was:<CONFIRMED>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:51)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:118)
+	at org.springframework.test.util.JsonPathExpectationsHelper.assertValue(JsonPathExpectationsHelper.java:161)
+	at org.springframework.test.web.servlet.result.JsonPathResultMatchers.lambda$value$2(JsonPathResultMatchers.java:100)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:205)
+	at com.campus.reservation.controller.ReservationCancellationControllerTest.shouldReturn200PreserveAuditRecordAndReleaseSlotImmediatelyWhenOwnerCancels(ReservationCancellationControllerTest.java:77)
+
+[ERROR] com.campus.reservation.controller.ReservationCancellationControllerTest.shouldReturn404WhenReservationIdDoesNotExist -- Time elapsed: 0.053 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<404> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:51)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:118)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:589)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:205)
+	at com.campus.reservation.controller.ReservationCancellationControllerTest.shouldReturn404WhenReservationIdDoesNotExist(ReservationCancellationControllerTest.java:164)
+
+[ERROR] com.campus.reservation.controller.ReservationCancellationControllerTest.shouldReturn400WhenUserRoleIsInvalidOrPathIdIsNonNumeric -- Time elapsed: 0.022 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<400> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:51)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:118)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:589)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:205)
+	at com.campus.reservation.controller.ReservationCancellationControllerTest.shouldReturn400WhenUserRoleIsInvalidOrPathIdIsNonNumeric(ReservationCancellationControllerTest.java:149)
+
+[ERROR] com.campus.reservation.controller.ReservationCancellationControllerTest.shouldReturn403WhenRequiredAuthHeadersAreMissing -- Time elapsed: 0.020 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<403> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:51)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:118)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:589)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:205)
+	at com.campus.reservation.controller.ReservationCancellationControllerTest.shouldReturn403WhenRequiredAuthHeadersAreMissing(ReservationCancellationControllerTest.java:135)
+
+[ERROR] com.campus.reservation.controller.ReservationCancellationControllerTest.shouldReturn403WithoutStackTraceWhenDifferentStudentAttemptsCancel -- Time elapsed: 0.020 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<403> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:51)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:118)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:589)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:205)
+	at com.campus.reservation.controller.ReservationCancellationControllerTest.shouldReturn403WithoutStackTraceWhenDifferentStudentAttemptsCancel(ReservationCancellationControllerTest.java:119)
+
+[ERROR] com.campus.reservation.controller.ReservationCancellationControllerTest.shouldReturn409WhenCancellingAlreadyCancelledOrCompletedReservation -- Time elapsed: 0.026 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<409> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:51)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:118)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:589)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:205)
+	at com.campus.reservation.controller.ReservationCancellationControllerTest.shouldReturn409WhenCancellingAlreadyCancelledOrCompletedReservation(ReservationCancellationControllerTest.java:177)
+
+[INFO] Running com.campus.reservation.service.ReservationCancellationServiceTest
+[ERROR] Tests run: 14, Failures: 14, Errors: 0, Skipped: 0, Time elapsed: 1.570 s <<< FAILURE! -- in com.campus.reservation.service.ReservationCancellationServiceTest
+[ERROR] com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectCancellationWithBadRequestWhenRoleIsUnrecognized -- Time elapsed: 1.027 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectCancellationWithBadRequestWhenRoleIsUnrecognized(ReservationCancellationServiceTest.java:104)
+
+[ERROR] com.campus.reservation.service.ReservationCancellationServiceTest.shouldThrowNotFoundWhenReservationDoesNotExist -- Time elapsed: 0.054 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at com.campus.reservation.service.ReservationCancellationServiceTest.shouldThrowNotFoundWhenReservationDoesNotExist(ReservationCancellationServiceTest.java:114)
+
+[ERROR] com.campus.reservation.service.ReservationCancellationServiceTest.shouldCancelAnyConfirmedReservationWhenRequestedByAdmin -- Time elapsed: 0.047 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: CANCELLED
+ but was: CONFIRMED
+	at com.campus.reservation.service.ReservationCancellationServiceTest.shouldCancelAnyConfirmedReservationWhenRequestedByAdmin(ReservationCancellationServiceTest.java:71)
+
+[ERROR] com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectAlreadyCancelledReservationWithConflict -- Time elapsed: 0.009 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectAlreadyCancelledReservationWithConflict(ReservationCancellationServiceTest.java:125)
+
+[ERROR] com.campus.reservation.service.ReservationCancellationServiceTest.shouldCancelConfirmedReservationWhenRequestedByOwner -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: CANCELLED
+ but was: CONFIRMED
+	at com.campus.reservation.service.ReservationCancellationServiceTest.shouldCancelConfirmedReservationWhenRequestedByOwner(ReservationCancellationServiceTest.java:59)
+
+[ERROR] com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectCompletedReservationWithConflict -- Time elapsed: 0.011 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectCompletedReservationWithConflict(ReservationCancellationServiceTest.java:138)
+
+[ERROR] com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenRequestedByDifferentStudent -- Time elapsed: 0.008 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenRequestedByDifferentStudent(ReservationCancellationServiceTest.java:79)
+
+[ERROR] com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenAuthHeadersAreMissingOrBlank(String, String)[1] -- Time elapsed: 0.044 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenAuthHeadersAreMissingOrBlank(ReservationCancellationServiceTest.java:96)
+
+[ERROR] com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenAuthHeadersAreMissingOrBlank(String, String)[2] -- Time elapsed: 0.006 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenAuthHeadersAreMissingOrBlank(ReservationCancellationServiceTest.java:96)
+
+[ERROR] com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenAuthHeadersAreMissingOrBlank(String, String)[3] -- Time elapsed: 0.005 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenAuthHeadersAreMissingOrBlank(ReservationCancellationServiceTest.java:96)
+
+[ERROR] com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenAuthHeadersAreMissingOrBlank(String, String)[4] -- Time elapsed: 0.007 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenAuthHeadersAreMissingOrBlank(ReservationCancellationServiceTest.java:96)
+
+[ERROR] com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenAuthHeadersAreMissingOrBlank(String, String)[5] -- Time elapsed: 0.009 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenAuthHeadersAreMissingOrBlank(ReservationCancellationServiceTest.java:96)
+
+[ERROR] com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenAuthHeadersAreMissingOrBlank(String, String)[6] -- Time elapsed: 0.006 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at com.campus.reservation.service.ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenAuthHeadersAreMissingOrBlank(ReservationCancellationServiceTest.java:96)
+
+[ERROR] com.campus.reservation.service.ReservationCancellationServiceTest.shouldPrioritizeAuthorizationCheckOverStateCheckForUnauthorizedStudent -- Time elapsed: 0.006 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at com.campus.reservation.service.ReservationCancellationServiceTest.shouldPrioritizeAuthorizationCheckOverStateCheckForUnauthorizedStudent(ReservationCancellationServiceTest.java:151)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   ReservationCancellationControllerTest.shouldReturn200AndReleaseSlotWhenAdminCancelsAnotherUsersReservation:104 JSON path "$.status" expected:<CANCELLED> but was:<CONFIRMED>
+[ERROR]   ReservationCancellationControllerTest.shouldReturn200PreserveAuditRecordAndReleaseSlotImmediatelyWhenOwnerCancels:77 JSON path "$.status" expected:<CANCELLED> but was:<CONFIRMED>
+[ERROR]   ReservationCancellationControllerTest.shouldReturn400WhenUserRoleIsInvalidOrPathIdIsNonNumeric:149 Status expected:<400> but was:<200>
+[ERROR]   ReservationCancellationControllerTest.shouldReturn403WhenRequiredAuthHeadersAreMissing:135 Status expected:<403> but was:<200>
+[ERROR]   ReservationCancellationControllerTest.shouldReturn403WithoutStackTraceWhenDifferentStudentAttemptsCancel:119 Status expected:<403> but was:<200>
+[ERROR]   ReservationCancellationControllerTest.shouldReturn404WhenReservationIdDoesNotExist:164 Status expected:<404> but was:<200>
+[ERROR]   ReservationCancellationControllerTest.shouldReturn409WhenCancellingAlreadyCancelledOrCompletedReservation:177 Status expected:<409> but was:<200>
+[ERROR]   ReservationCancellationServiceTest.shouldCancelAnyConfirmedReservationWhenRequestedByAdmin:71 
+expected: CANCELLED
+ but was: CONFIRMED
+[ERROR]   ReservationCancellationServiceTest.shouldCancelConfirmedReservationWhenRequestedByOwner:59 
+expected: CANCELLED
+ but was: CONFIRMED
+[ERROR]   ReservationCancellationServiceTest.shouldPrioritizeAuthorizationCheckOverStateCheckForUnauthorizedStudent:151 
+Expecting code to raise a throwable.
+[ERROR]   ReservationCancellationServiceTest.shouldRejectAlreadyCancelledReservationWithConflict:125 
+Expecting code to raise a throwable.
+[ERROR]   ReservationCancellationServiceTest.shouldRejectCancellationWithBadRequestWhenRoleIsUnrecognized:104 
+Expecting code to raise a throwable.
+[ERROR]   ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenAuthHeadersAreMissingOrBlank:96 
+Expecting code to raise a throwable.
+[ERROR]   ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenAuthHeadersAreMissingOrBlank:96 
+Expecting code to raise a throwable.
+[ERROR]   ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenAuthHeadersAreMissingOrBlank:96 
+Expecting code to raise a throwable.
+[ERROR]   ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenAuthHeadersAreMissingOrBlank:96 
+Expecting code to raise a throwable.
+[ERROR]   ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenAuthHeadersAreMissingOrBlank:96 
+Expecting code to raise a throwable.
+[ERROR]   ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenAuthHeadersAreMissingOrBlank:96 
+Expecting code to raise a throwable.
+[ERROR]   ReservationCancellationServiceTest.shouldRejectCancellationWithForbiddenWhenRequestedByDifferentStudent:79 
+Expecting code to raise a throwable.
+[ERROR]   ReservationCancellationServiceTest.shouldRejectCompletedReservationWithConflict:138 
+Expecting code to raise a throwable.
+[ERROR]   ReservationCancellationServiceTest.shouldThrowNotFoundWhenReservationDoesNotExist:114 
+Expecting code to raise a throwable.
+[INFO] 
+[ERROR] Tests run: 21, Failures: 21, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  35.498 s
+[INFO] Finished at: 2026-12-23T14:46:09+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project reservation: There are test failures.
+[ERROR] 
+[ERROR] See C:\Users\Muhammet Topcu\Documents\GitHub\study-room-reservation\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
