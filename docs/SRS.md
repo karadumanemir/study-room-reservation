@@ -3,9 +3,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Document Status** | Consolidated Day 2 Baseline (`v0.9` — All Requirements, Form Specs, Decision Table & NFRs Complete; Day 3 UML Diagrams & Detailed Scenarios Pending for `v1.0`) |
+| **Document Status** | Draft `v0.95` *(Day 3 Modeling — Muhammet's Detailed Scenario #3 & 4 UML Diagrams Complete; Awaiting Samet's Scenarios #1–#2 & Emir's Sequence #2 / Architecture Trade-Offs for `v1.0`)* |
 | **Target Release Tag** | `v0.1.0` (MVP Baseline) → `v0.2.0` (Post-CR & NFR) → `v1.0.0` (Code Freeze) |
-| **Base Commit SHA** | `0e53f2d` (`RES-5`, PR #5, PR #6 & PR #7 merged to `main`; updated at `v0.1.0` / `v1.0.0`) |
+| **Base Commit SHA** | `3cffe16` (`RES-6` & `RES-8` merged to `main`; updated at `v0.1.0` / `v1.0.0`) |
 | **Maintainer** | Muhammet Topcu (with contributions from Emir Karaduman & Samet Küçük) |
 | **Reference Structure** | Ian Sommerville, *Software Engineering* Chapter 4 (educational adaptation) & ISO/IEC/IEEE 29148:2018 principles |
 
@@ -358,12 +358,28 @@ Evaluation order is strictly deterministic: **(1) Input Syntax (`{id}`, role enu
 - **Concurrency Note:** *[TBD — Day 3]*
 - **Final State:** *[TBD — Day 3]*
 
-#### Detailed Scenario #3 *(Owner: Muhammet Topcu — Day 3)*
-- **Initial Conditions:** *[TBD — Day 3]*
-- **Normal Flow:** *[TBD — Day 3]*
-- **Exceptions:** *[TBD — Day 3]*
-- **Concurrency Note:** *[TBD — Day 3]*
-- **Final State:** *[TBD — Day 3]*
+#### Detailed Scenario #3 — Authorized Reservation Cancellation, Access Protection & Immediate Slot Re-Booking *(Owner: Muhammet Topcu — Day 3)*
+- **Related Requirements:** `UR-03`, `SYS-09`, `SYS-10`, `SYS-11`, `FBS-02`, Decision Table Rules 1–7, `REV-03`, `OQ-05`, `NFR-04`.
+- **Initial Conditions:** Active study room `SR-101` (`id = 1`, `type = STUDY_ROOM`, `capacity = 6`, `active = true`) has a `CONFIRMED` reservation `#15` owned by `student-01` for `2026-12-24 10:00–11:00` (`Europe/Istanbul`, with injected `Clock` set prior to `2026-12-24 10:00`). Calling `GET /api/rooms/available?date=2026-12-24&start=10:00&end=11:00` currently excludes `SR-101`.
+- **Normal Flow:**
+  1. `student-01` sends `DELETE /api/reservations/15` with headers `X-User-Id: student-01` and `X-User-Role: STUDENT`.
+  2. `ReservationCancellationController` accepts `{id} = 15` and optional headers (`required = false`), delegating to `ReservationCancellationService.cancelReservation(15L, "student-01", "STUDENT")`.
+  3. Inside a `@Transactional` boundary, `authenticateCaller` confirms non-blank headers and valid role `UserRole.STUDENT`.
+  4. `ReservationRepository.findById(15L)` locates reservation `#15`.
+  5. `authorizeCancellation` verifies caller ID matches `reservation.userId` (`"student-01"`).
+  6. `ensureCancellableState` verifies `reservation.status == ReservationStatus.CONFIRMED`.
+  7. Service transitions `reservation.status` to `ReservationStatus.CANCELLED`, persists via `ReservationRepository.save`, commits the transaction, and returns `200 OK` with `ReservationCancellationResponse` (`id = 15`, `roomId = 1`, `userId = "student-01"`, `startTime`, `endTime`, `status = "CANCELLED"`, `createdAt`).
+  8. Immediately afterward, `student-02` calls `GET /api/rooms/available?date=2026-12-24&start=10:00&end=11:00`; because `ReservationRepository.findBusyRoomIds` ignores `CANCELLED` rows, `SR-101` is now included (`200 OK`).
+  9. `student-02` submits `POST /api/reservations` for `SR-101` (`2026-12-24 10:00–11:00`), which succeeds with `201 Created` (persisting new reservation `#16` with `status = CONFIRMED`).
+  10. An `ADMIN` calls `GET /api/admin/reservations?status=CANCELLED` and confirms row `#15` remains preserved for audit visibility.
+- **Exceptions:**
+  - **E1 — Unauthorized Student (`403 Forbidden`, `NFR-04`):** `student-02` (`X-User-Role: STUDENT`) sends `DELETE /api/reservations/15` (whether `#15` is `CONFIRMED` or already `CANCELLED`). Because `authorizeCancellation` executes before `ensureCancellableState`, the system throws `ForbiddenException` (`403`), returns `ApiError` without stack traces, and leaves the database untouched.
+  - **E2 — Missing/Blank Auth Headers (`403 Forbidden`, `OQ-05`) or Malformed Inputs (`400 Bad Request`):** Omitting or blanking `X-User-Id` or `X-User-Role` yields `403 Forbidden`; supplying an unrecognized role (e.g., `X-User-Role: GUEST`) or a non-numeric `{id}` (e.g., `/api/reservations/abc`) yields `400 Bad Request`.
+  - **E3 — Non-Existent Reservation (`404 Not Found`):** Sending `DELETE /api/reservations/9999` with valid auth headers throws `ResourceNotFoundException` (`404`).
+  - **E4 — Invalid State Transition (`409 Conflict`, `REV-03`):** Repeating `DELETE /api/reservations/15` once `#15` is `CANCELLED`, or attempting to cancel a `COMPLETED` reservation (by either owner or `ADMIN`), throws `ConflictException` (`409`) and leaves the terminal status unchanged.
+  - **E5 — Admin Override (`200 OK`):** `admin-01` (`X-User-Role: ADMIN`) cancels `#15` regardless of ownership, transitioning it to `CANCELLED` and releasing the slot immediately.
+- **Concurrency Note:** (a) If `DELETE /api/reservations/15` runs concurrently with `POST /api/reservations` for `SR-101` (`10:00–11:00`), transaction isolation (`READ_COMMITTED`) plus row-level pessimistic write locking on `Room` (`RoomRepository.findByIdForUpdate`, `PESSIMISTIC_WRITE`) ensures a deterministic outcome: either cancellation commits first and `POST` observes no active overlap (`201 Created`), or `POST` runs its overlap check while `#15` is still `CONFIRMED` and safely rejects with `409 Conflict` — zero double-booking can occur. (b) If two concurrent `DELETE /api/reservations/15` requests arrive simultaneously, only one transitions `CONFIRMED` → `CANCELLED` (`200 OK`), while the subsequent request observes `CANCELLED` and rejects with `409 Conflict` (`REV-03`).
+- **Final State:** Row `#15` remains stored in `reservations` with `status = CANCELLED` (audit trail preserved), row `#16` is stored with `userId = "student-02"` and `status = CONFIRMED`, and `SR-101` remains `active = true` with zero overlapping active reservations.
 
 ---
 
@@ -380,11 +396,173 @@ Evaluation order is strictly deterministic: **(1) Input Syntax (`{id}`, role enu
 ## 8. System Models & High-Level Architecture
 
 ### 8.1 Required UML Diagrams
-1. **Use Case Diagram** *(Owner: Muhammet Topcu — Day 3)* — *[TBD: System boundary, actors (`Student`, `Administrator`), and core use cases.]*
-2. **Core Domain Class Diagram** *(Owner: Muhammet Topcu — Day 3)* — *[TBD: Domain entities (`Room`, `Reservation`, enums), key attributes, methods, and multiplicities — excluding framework boilerplate.]*
-3. **Sequence Diagram #1 — Normal Booking Flow** *(Owner: Muhammet Topcu — Day 3)* — *[TBD]*
-4. **Sequence Diagram #2 — Conflict / Failure Path** *(Owner: Emir Karaduman — Day 3)* — *[TBD]*
-5. **State Diagram — `Reservation` Lifecycle** *(Owner: Muhammet Topcu — Day 3)* — *[TBD: Valid states (`CONFIRMED`, `CANCELLED`, `COMPLETED`, plus `PENDING_APPROVAL` for `CR-01`), transition triggers, guards, invalid transition rejections (`REV-03`), and post-CR updates.]*
+
+#### 8.1.1 Use Case Diagram *(Owner: Muhammet Topcu — Day 3)*
+
+```mermaid
+flowchart LR
+    Student["University Student (STUDENT)"]
+    Admin["Library / Lab Administrator (ADMIN)"]
+
+    subgraph System["Study Room & Laboratory Reservation System (REST API)"]
+        UC1["UC-01: Browse Room Catalog & Query Availability (UR-01)"]
+        UC2["UC-02: Create Room / Lab Reservation (UR-02, UR-06)"]
+        UC3["UC-03: Cancel Reservation & Release Slot (UR-03)"]
+        UC4["UC-04: List & Filter All Reservations (UR-04)"]
+        UC5["UC-05: Activate / Deactivate Room (UR-05)"]
+        UC6["UC-06: Inspect Service Health /actuator/health (NFR-03)"]
+        UC7["UC-07: Validate Hours, Duration, Overlap & Lock"]
+        UC8["UC-08: Enforce Simulated Role & Ownership Auth"]
+    end
+
+    Student --> UC1
+    Student --> UC2
+    Student --> UC3
+
+    Admin --> UC1
+    Admin --> UC2
+    Admin --> UC3
+    Admin --> UC4
+    Admin --> UC5
+    Admin --> UC6
+
+    UC2 -. "<<include>>" .-> UC7
+    UC2 -. "<<include>>" .-> UC8
+    UC3 -. "<<include>>" .-> UC8
+    UC4 -. "<<include>>" .-> UC8
+    UC5 -. "<<include>>" .-> UC8
+```
+
+> *Note:* The **Academic Department Coordinator** is an indirectly affected stakeholder who does not operate the REST API directly (`docs/stakeholders-and-risks.md`); departmental maintenance closures and lab policy needs enter through the `ADMIN` actor (`UC-05` and post-MVP `CR-01`). Consistent with software engineering modeling principles, this diagram illustrates system boundary, actors, and core capabilities — exact validation boundaries, authorization matrices, and error codes are governed by Section 6 (`SYS-01`–`SYS-12`, `FBS-01`–`FBS-02`, and §6.3 Decision Table).
+
+#### 8.1.2 Core Domain Class Diagram *(Owner: Muhammet Topcu — Day 3)*
+
+```mermaid
+classDiagram
+    class Room {
+        -Long id
+        -String code
+        -String name
+        -RoomType type
+        -int capacity
+        -boolean active
+        +isActive() boolean
+        +setActive(active boolean) void
+    }
+
+    class Reservation {
+        -Long id
+        -Long roomId
+        -String userId
+        -LocalDateTime startTime
+        -LocalDateTime endTime
+        -ReservationStatus status
+        -LocalDateTime createdAt
+        +getStatus() ReservationStatus
+        +setStatus(status ReservationStatus) void
+    }
+
+    class RoomType {
+        <<enumeration>>
+        STUDY_ROOM
+        LABORATORY
+    }
+
+    class ReservationStatus {
+        <<enumeration>>
+        PENDING_APPROVAL
+        CONFIRMED
+        CANCELLED
+        COMPLETED
+    }
+
+    class UserRole {
+        <<enumeration>>
+        STUDENT
+        ADMIN
+    }
+
+    Room "1" --> "0..*" Reservation : hosts via roomId
+    Room "*" --> "1" RoomType : categorized as
+    Reservation "*" --> "1" ReservationStatus : has lifecycle state
+    Reservation ..> UserRole : authorized via X-User-Role
+```
+
+> *Design Scope Note:* In accordance with modeling guidelines, this diagram depicts strictly the **core domain entities and enumerations** matching `docs/api-contract.md` and `RES-5` (`com.campus.reservation.domain`), excluding Spring framework classes, controllers, repositories, and DTO boilerplate. Caller identity (`userId`) is intentionally modeled as a `String` (max 64 chars) rather than a `User` entity because institutional SSO is out of scope and identity/role arrive via simulated headers (`A-02` / `ASM-03`). `ReservationStatus.PENDING_APPROVAL` is modeled in the domain enum now but remains dormant in MVP `v0.1.0` pending `CR-01`.
+
+#### 8.1.3 Sequence Diagram #1 — Normal Booking Flow *(Owner: Muhammet Topcu — Day 3)*
+
+```mermaid
+sequenceDiagram
+    actor Student as Student (STUDENT)
+    participant Ctrl as ReservationController
+    participant Svc as ReservationService
+    participant TimeVal as ReservationTimeValidator
+    participant RoomRepo as RoomRepository
+    participant OverlapVal as ReservationOverlapValidator
+    participant ResRepo as ReservationRepository
+    participant DB as DB (H2 / PostgreSQL)
+
+    Student->>Ctrl: POST /api/reservations (X-User-Id, X-User-Role, roomId, startTime, endTime)
+    Ctrl->>Svc: createReservation(request, userId, userRole)
+    Svc->>Svc: authenticateCaller(userId, userRole) [OQ-05]
+    Svc->>TimeVal: validate(startTime, endTime) [Clock, 08:00-20:00, same-day, 30-120 min]
+    TimeVal-->>Svc: valid
+    Note over Svc,DB: @Transactional boundary begins
+    Svc->>RoomRepo: findByIdForUpdate(roomId) [PESSIMISTIC_WRITE]
+    RoomRepo->>DB: SELECT ... FROM rooms WHERE id = ? FOR UPDATE
+    DB-->>RoomRepo: Room (exists, active = true)
+    RoomRepo-->>Svc: Room
+    Svc->>Svc: verify room.isActive() == true [SYS-03, SYS-07]
+    Svc->>OverlapVal: validateNoOverlap(roomId, startTime, endTime)
+    OverlapVal->>ResRepo: existsOverlappingReservation(roomId, start, end, [CONFIRMED])
+    ResRepo->>DB: SELECT COUNT(*) > 0 WHERE status IN ('CONFIRMED') AND start < end AND end > start
+    DB-->>ResRepo: false (no active overlap)
+    ResRepo-->>OverlapVal: false
+    OverlapVal-->>Svc: ok
+    Svc->>ResRepo: save(Reservation[userId=X-User-Id, status=CONFIRMED])
+    ResRepo->>DB: INSERT INTO reservations ...
+    DB-->>ResRepo: saved Reservation (id, createdAt)
+    ResRepo-->>Svc: Reservation
+    Note over Svc,DB: Transaction commits & row lock released
+    Svc-->>Ctrl: Reservation
+    Ctrl-->>Student: 201 Created (Reservation DTO)
+```
+
+> *Scope Note:* This diagram traces the **happy path** of `POST /api/reservations` (`FBS-01`, `SYS-01`–`SYS-04`, `SYS-06`) across the real `RES-5`/`RES-6`/`RES-7` collaborators (`ReservationTimeValidator`, `RoomRepository.findByIdForUpdate`, `ReservationOverlapValidator`). Alternative conflict, inactive-room, and concurrency-rejection paths are owned by Emir Karaduman in Section 8.1.4.
+
+#### 8.1.4 Sequence Diagram #2 — Conflict / Failure Path *(Owner: Emir Karaduman — Day 3)*
+*[TBD — Emir Karaduman, Day 3: Concurrent contention / overlap rejection / failure path.]*
+
+#### 8.1.5 State Diagram — `Reservation` Lifecycle *(Owner: Muhammet Topcu — Day 3)*
+
+```mermaid
+stateDiagram-v2
+    [*] --> CONFIRMED : POST /api/reservations [MVP valid, active room, no overlap]
+    [*] --> PENDING_APPROVAL : POST /api/reservations [CR-01 LABORATORY rule, dormant in MVP]
+
+    PENDING_APPROVAL --> CONFIRMED : ADMIN approves [CR-01]
+    PENDING_APPROVAL --> CANCELLED : Owner or ADMIN cancels / rejects [CR-01]
+
+    CONFIRMED --> CANCELLED : DELETE /api/reservations/{id} [owner or ADMIN; MVP active]
+    CONFIRMED --> COMPLETED : Session endTime elapsed [lifecycle progression]
+
+    CANCELLED --> [*] : Terminal state (row preserved for audit; slot released)
+    COMPLETED --> [*] : Terminal state (history retained)
+
+    note right of PENDING_APPROVAL
+        Dormant in MVP v0.1.0 (ASM-04).
+        Activated only if CR-01 is approved on Day 5.
+    end note
+
+    note right of CANCELLED
+        Invalid transitions (REV-03):
+        DELETE on CANCELLED or COMPLETED -> 409 Conflict.
+        CR-02 (if approved): STUDENT cancel inside cutoff -> 409.
+    end note
+```
+
+> *State Integrity Note:* Soft cancellation preserves `CANCELLED` rows in `reservations` so `GET /api/admin/reservations?status=CANCELLED` maintains an audit trail, while `ReservationOverlapValidator.ACTIVE_STATUSES` (`[CONFIRMED]` in MVP) immediately excludes `CANCELLED` records from availability and overlap checks (`SYS-11`). Calling `DELETE /api/reservations/{id}` on an already `CANCELLED` or `COMPLETED` reservation by an authorized caller is rejected with `409 Conflict` (`REV-03`, `SYS-10`), while unauthorized `STUDENT` callers always receive `403 Forbidden` first (`NFR-04`).
 
 ### 8.2 High-Level Architecture & Justified Trade-Offs *(Owner: Emir Karaduman — Day 3)*
 - **Component Responsibilities & Layering:** *[TBD — Day 3]*
@@ -392,7 +570,16 @@ Evaluation order is strictly deterministic: **(1) Input Syntax (`{id}`, role enu
 - **Architectural Trade-Off #2:** *[TBD — Day 3]*
 
 ### 8.3 Model Evolution & Consistency Notes
-*[TBD — Document how diagrams trace to requirements and how models evolved after `CR-01`/`CR-02`.]*
+
+| Diagram | Owner | Traced Requirements | Key Design Decisions Illustrated | Evolution / Consistency Status |
+| :--- | :---: | :--- | :--- | :--- |
+| **Use Case Diagram (`8.1.1`)** | Muhammet Topcu | `UR-01`–`UR-06`, `NFR-03`, `NFR-04` | System boundary, `STUDENT` vs. `ADMIN` capabilities, `<<include>>` reuse of validation & auth, indirect `Academic Department Coordinator` note. | `v0.95` complete; aligned with `docs/proposal.md` §4.1 & `api-contract.md`. Update only if `CR-01` adds an admin approval use case. |
+| **Core Domain Class Diagram (`8.1.2`)** | Muhammet Topcu | `SYS-03`, `SYS-05`–`SYS-12`, `api-contract.md` §2 | Entities & enums only (zero framework boilerplate), `Room 1 → 0..* Reservation` multiplicity, `userId` as header-derived `String`, dormant `PENDING_APPROVAL`. | `v0.95` complete; matches `RES-5` (`38c8273`) Java domain classes verbatim. Revisit if `CR-01` adds approval/quota metadata. |
+| **Sequence Diagram #1 (`8.1.3`)** | Muhammet Topcu | `UR-02`, `UR-06`, `SYS-01`–`SYS-04`, `SYS-06`, `FBS-01` | Injectable `Clock` validation (`ReservationTimeValidator`), `PESSIMISTIC_WRITE` row lock (`findByIdForUpdate`), strict `<` / `>` overlap check, atomic `CONFIRMED` commit. | `v0.95` complete; reflects real `RES-5`/`RES-6`/`RES-7` method names. Revisit if `CR-01` routes `LABORATORY` bookings to `PENDING_APPROVAL`. |
+| **Sequence Diagram #2 (`8.1.4`)** | Emir Karaduman | `SYS-04`, `SYS-06`, `NFR-02` | Conflict, overlap rejection, and concurrent race serialization failure path. | Pending Emir Karaduman (`Day 3`). |
+| **State Diagram (`8.1.5`)** | Muhammet Topcu | `UR-03`, `SYS-09`–`SYS-11`, `FBS-02`, `REV-03` | Deterministic `CONFIRMED` → `CANCELLED`/`COMPLETED` transitions, soft-cancel audit preservation, `409 Conflict` rejection on terminal re-cancellation, dormant `PENDING_APPROVAL` (`CR-01`) & cutoff note (`CR-02`). | `v0.95` complete; mutually consistent with §6.3 Decision Table Rules 1–7. Will be updated on Day 6 alongside `TDD-6` if `CR-01`/`CR-02` are approved. |
+
+> **Consistency Statement:** All four UML diagrams above (`8.1.1`, `8.1.2`, `8.1.3`, `8.1.5`), Detailed Scenario #3 (§6.4), Form-Based Specifications #1–#2 (§6.2), the 7-rule Cancellation Decision Table (§6.3), `docs/api-contract.md`, and the merged `RES-5`/`RES-6`/`RES-8` Java classes (`3cffe16`) use identical entity names, enum literals, endpoint paths, header rules (`OQ-05`), Clock-based temporal checks (`OQ-06`), and HTTP status codes (`200/201/400/403/404/409`).
 
 ---
 
@@ -453,3 +640,4 @@ Unlike the product NFRs above (which measure runtime system behavior), the follo
 | `0.2` | 2026-12-22 | Muhammet Topcu | Populated Sections 1–4, `UR-01`–`UR-06`, `SYS-09`–`SYS-12` (with Given–When–Then), Form-Based Spec #2 (`Cancel Reservation`), Cancellation Decision Table, Section 7, Section 9.1 (`REV-05` / `CAND-10`), and Section 10 aligned with `docs/requirement-review-record.md` (`REV-01`–`REV-06`) and `RES-5` (`38c8273`). | `RES-4` |
 | `0.3` | 2026-12-22 | Muhammet Topcu | Integrated Samet Küçük's `SYS-05`–`SYS-08` (with full 10-column SRS metadata and Given–When–Then criteria) and Form-Based Spec #1 (`Create Reservation` / `FBS-01`) from merged PR #5 (`3055b4a`). | `RES-4` |
 | `0.9` | 2026-12-22 | Muhammet Topcu | Consolidated Emir Karaduman's `SYS-01`–`SYS-04`, `NFR-01`–`NFR-04`, and `ORG-01`–`ORG-05` from merged PR #7 (`0e53f2d`); deduplicated `SYS-03` vs. `SYS-07`, locked `OQ-05` (`403` missing auth headers / `400` malformed role) and `OQ-06` (injectable `Clock` past-time guard), and unified `ORG-01`–`ORG-06`. Ready for Day 3 TDD and UML/Scenario additions (`v1.0`). | `RES-4` |
+| `0.95` | 2026-12-23 | Muhammet Topcu | Added Detailed Scenario #3 (authorized cancellation, access protection, immediate slot re-booking), 4 core UML diagrams (`8.1.1` Use Case, `8.1.2` Core Domain Class, `8.1.3` Sequence #1 Normal Booking Flow, `8.1.5` Reservation Lifecycle State), and Section 8.3 model traceability & consistency baseline aligned with `RES-5`, `RES-6`, `RES-7`, and `RES-8` (`3cffe16`). | `RES-4` |
