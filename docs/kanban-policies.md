@@ -3,7 +3,7 @@
 **Project:** Study Room and Laboratory Reservation (Topic 1)  
 **Team Members:** Emir (Infra/CI/Docker & Core Booking Rules), Samet (Kanban/Metrics/Client & Availability/Admin), Muhammet (SRS/UML/Traceability & Cancellation/Change Challenge)  
 **Board Tool:** Jira (Project Key: `RES`)  
-**Policy Version:** 1.0 (2026-12-21)
+**Policy Version:** 1.1 (2026-12-24)
 
 ---
 
@@ -87,3 +87,4 @@ Unfinished items are **never** moved to `Done` before submission or checkpoints.
 | Version | Date | Author | Change Summary |
 | :---: | :---: | :--- | :--- |
 | 1.0 | 2026-12-21 | Samet | Initial Kanban workflow, WIP limits, Cycle Time definition, Blocked policy, and DoD baseline. |
+| 1.1 | 2026-12-24 | Samet | **Process Improvement #1 (Day 4):** Added Pre-Slicing rule (multi-member/multi-PR cards such as `RES-14`–`RES-16` must be decomposed into single-owner `<=1 day` Subtasks before entering `Ready`) and Mandatory Pre-PR Readiness Checklist (`tddX-*.txt` logs, `ORG-06` English check, local `mvnw clean test` green) based on `docs/evidence/kanban/day4-flow-metrics.md`. |
