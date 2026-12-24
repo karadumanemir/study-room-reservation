@@ -5,7 +5,7 @@
 | :--- | :--- |
 | **Document Status** | Approved Baseline (`v1.0` — Complete Requirements, Form Specs, Decision Table, 3 Detailed Scenarios, 5 UML Diagrams & Architecture Trade-Offs) |
 | **Target Release Tag** | `v0.1.0` (MVP Baseline) → `v0.2.0` (Post-CR & NFR) → `v1.0.0` (Code Freeze) |
-| **Base Commit SHA** | `c6dfdf4` (`RES-5`, `RES-6`, `RES-7`, `RES-8` & PR #12 merged to `main`; updated at `v0.1.0` / `v1.0.0`) |
+| **Base Commit SHA** | `214f903` (`v0.1.0` MVP Baseline — `RES-1`–`RES-10`, `TDD-1`–`TDD-5` merged; next sync at `v1.0.0`) |
 | **Maintainer** | Muhammet Topcu (with contributions from Emir Karaduman & Samet Küçük) |
 | **Reference Structure** | Ian Sommerville, *Software Engineering* Chapter 4 (educational adaptation) & ISO/IEC/IEEE 29148:2018 principles |
 
@@ -763,3 +763,4 @@ Unlike the product NFRs above (which measure runtime system behavior), the follo
 | `0.9.1` | 2026-12-23 | Emir Karaduman | Added Sequence Diagram #2 (Conflict / Rejection Path, Section 8.1.4) and Section 8.2 (High-Level Architecture, layer responsibilities, and 4 justified architectural trade-offs). | `RES-4` |
 | `0.95` | 2026-12-23 | Muhammet Topcu | Added Detailed Scenario #3 (authorized cancellation, access protection, immediate slot re-booking), 4 core UML diagrams (`8.1.1` Use Case, `8.1.2` Core Domain Class, `8.1.3` Sequence #1 Normal Booking Flow, `8.1.5` Reservation Lifecycle State), and Section 8.3 model traceability & consistency baseline aligned with `RES-5`, `RES-6`, `RES-7`, and `RES-8` (`3cffe16`). | `RES-4` |
 | `1.0` | 2026-12-23 | Muhammet Topcu & Samet Küçük | Integrated Samet Küçük's Detailed Scenarios #1–#2 (§6.4), merged Emir Karaduman's Sequence Diagram #2 (§8.1.4) & Architecture Trade-Offs (§8.2) from PR #12 (`c6dfdf4`), reconciled `NFR-04` / `SYS-06` / `dto` package notes, and finalized SRS `v1.0` baseline with zero remaining TBDs. | `RES-4` |
+| `1.0.1` | 2026-12-24 | Muhammet Topcu | Synced SRS header Base Commit SHA with annotated MVP release tag `v0.1.0` (`214f903ea5de5d41d4aaf26a47b37b19680909d6`). | `RES-13` / `v0.1.0` |
