@@ -14,10 +14,11 @@ import java.time.LocalDateTime;
 import java.util.Locale;
 import java.util.Objects;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Handles reservation creation by coordinating authentication checks,
- * opening-hours/duration validation (SYS-01, SYS-02), room status checks (SYS-03),
+ * opening-hours/duration validation (SYS-01, SYS-02), room locking and status checks (SYS-03, SYS-07),
  * and overlap detection (SYS-06).
  */
 @Service
@@ -44,6 +45,7 @@ public class ReservationService {
                 overlapValidator, "ReservationOverlapValidator must not be null.");
     }
 
+    @Transactional
     public Reservation createReservation(
             Long roomId,
             LocalDateTime startTime,
@@ -59,13 +61,7 @@ public class ReservationService {
 
         timeValidator.validate(startTime, endTime);
 
-        Room room = roomRepository.findById(roomId)
-                .orElseThrow(() -> new ResourceNotFoundException("Room not found with id: " + roomId));
-
-        if (!room.isActive()) {
-            throw new ConflictException("Room is inactive and cannot be reserved: " + room.getCode());
-        }
-
+        Room room = lockActiveRoom(roomId);
         overlapValidator.validateNoOverlap(room.getId(), startTime, endTime);
 
         Reservation reservation = new Reservation(
@@ -76,6 +72,16 @@ public class ReservationService {
                 ReservationStatus.CONFIRMED
         );
         return reservationRepository.save(reservation);
+    }
+
+    private Room lockActiveRoom(Long roomId) {
+        Room room = roomRepository.findByIdForUpdate(roomId)
+                .orElseThrow(() -> new ResourceNotFoundException("Room not found with id: " + roomId));
+
+        if (!room.isActive()) {
+            throw new ConflictException("Room is inactive and cannot be reserved: " + room.getCode());
+        }
+        return room;
     }
 
     private CallerIdentity authenticateCaller(String rawUserId, String rawUserRole) {
