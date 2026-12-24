@@ -14,6 +14,7 @@ import java.time.LocalDateTime;
 import java.util.Locale;
 import java.util.Objects;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Handles reservation creation by coordinating authentication checks,
@@ -43,7 +44,7 @@ public class ReservationService {
         this.overlapValidator = Objects.requireNonNull(
                 overlapValidator, "ReservationOverlapValidator must not be null.");
     }
-
+@Transactional
     public Reservation createReservation(
             Long roomId,
             LocalDateTime startTime,
@@ -59,7 +60,7 @@ public class ReservationService {
 
         timeValidator.validate(startTime, endTime);
 
-        Room room = roomRepository.findById(roomId)
+        Room room = roomRepository.findByIdForUpdate(roomId)
                 .orElseThrow(() -> new ResourceNotFoundException("Room not found with id: " + roomId));
 
         if (!room.isActive()) {

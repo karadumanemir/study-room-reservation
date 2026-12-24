@@ -66,7 +66,7 @@ class ReservationServiceTest {
         Room activeRoom = new Room("SR-101", "Study Room 101", RoomType.STUDY_ROOM, 4, true);
         activeRoom.setId(1L);
 
-        when(roomRepository.findById(1L)).thenReturn(Optional.of(activeRoom));
+        when(roomRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(activeRoom));
         when(reservationRepository.save(any(Reservation.class))).thenAnswer(invocation -> {
             Reservation saved = invocation.getArgument(0);
             saved.setId(100L);
@@ -123,13 +123,13 @@ class ReservationServiceTest {
         assertThrows(BadRequestException.class, () ->
                 reservationService.createReservation(1L, validStart, validEnd, "student-1", "STUDENT"));
 
-        verify(roomRepository, never()).findById(any());
+        verify(roomRepository, never()).findByIdForUpdate(any());
         verify(reservationRepository, never()).save(any());
     }
 
     @Test
     void createReservation_whenRoomDoesNotExist_throwsNotFound() {
-        when(roomRepository.findById(999L)).thenReturn(Optional.empty());
+        when(roomRepository.findByIdForUpdate(999L)).thenReturn(Optional.empty());
 
         assertThrows(ResourceNotFoundException.class, () ->
                 reservationService.createReservation(999L, validStart, validEnd, "student-1", "STUDENT"));
@@ -141,7 +141,7 @@ class ReservationServiceTest {
     void createReservation_whenRoomInactive_throwsConflict() {
         Room inactiveRoom = new Room("LAB-201", "Lab 201", RoomType.LABORATORY, 20, false);
         inactiveRoom.setId(2L);
-        when(roomRepository.findById(2L)).thenReturn(Optional.of(inactiveRoom));
+        when(roomRepository.findByIdForUpdate(2L)).thenReturn(Optional.of(inactiveRoom));
 
         assertThrows(ConflictException.class, () ->
                 reservationService.createReservation(2L, validStart, validEnd, "student-1", "STUDENT"));
@@ -154,7 +154,7 @@ class ReservationServiceTest {
     void createReservation_whenOverlappingReservationExists_throwsConflict() {
         Room activeRoom = new Room("SR-101", "Study Room 101", RoomType.STUDY_ROOM, 4, true);
         activeRoom.setId(1L);
-        when(roomRepository.findById(1L)).thenReturn(Optional.of(activeRoom));
+        when(roomRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(activeRoom));
         doThrow(new ConflictException("Room is already reserved"))
                 .when(overlapValidator).validateNoOverlap(1L, validStart, validEnd);
 
