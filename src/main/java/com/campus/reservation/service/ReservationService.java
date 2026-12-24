@@ -1,0 +1,98 @@
+package com.campus.reservation.service;
+
+import com.campus.reservation.domain.Reservation;
+import com.campus.reservation.domain.ReservationStatus;
+import com.campus.reservation.domain.Room;
+import com.campus.reservation.domain.UserRole;
+import com.campus.reservation.exception.BadRequestException;
+import com.campus.reservation.exception.ConflictException;
+import com.campus.reservation.exception.ForbiddenException;
+import com.campus.reservation.exception.ResourceNotFoundException;
+import com.campus.reservation.repository.ReservationRepository;
+import com.campus.reservation.repository.RoomRepository;
+import java.time.LocalDateTime;
+import java.util.Locale;
+import java.util.Objects;
+import org.springframework.stereotype.Service;
+
+/**
+ * Handles reservation creation by coordinating authentication checks,
+ * opening-hours/duration validation (SYS-01, SYS-02), room status checks (SYS-03),
+ * and overlap detection (SYS-06).
+ */
+@Service
+public class ReservationService {
+
+    private static final String MISSING_AUTH_HEADERS_MESSAGE = "Missing or blank authentication headers";
+
+    private final RoomRepository roomRepository;
+    private final ReservationRepository reservationRepository;
+    private final ReservationTimeValidator timeValidator;
+    private final ReservationOverlapValidator overlapValidator;
+
+    public ReservationService(
+            RoomRepository roomRepository,
+            ReservationRepository reservationRepository,
+            ReservationTimeValidator timeValidator,
+            ReservationOverlapValidator overlapValidator
+    ) {
+        this.roomRepository = Objects.requireNonNull(roomRepository, "RoomRepository must not be null.");
+        this.reservationRepository = Objects.requireNonNull(
+                reservationRepository, "ReservationRepository must not be null.");
+        this.timeValidator = Objects.requireNonNull(timeValidator, "ReservationTimeValidator must not be null.");
+        this.overlapValidator = Objects.requireNonNull(
+                overlapValidator, "ReservationOverlapValidator must not be null.");
+    }
+
+    public Reservation createReservation(
+            Long roomId,
+            LocalDateTime startTime,
+            LocalDateTime endTime,
+            String rawUserId,
+            String rawUserRole
+    ) {
+        CallerIdentity caller = authenticateCaller(rawUserId, rawUserRole);
+
+        if (roomId == null) {
+            throw new BadRequestException("Room ID must not be null.");
+        }
+
+        timeValidator.validate(startTime, endTime);
+
+        Room room = roomRepository.findById(roomId)
+                .orElseThrow(() -> new ResourceNotFoundException("Room not found with id: " + roomId));
+
+        if (!room.isActive()) {
+            throw new ConflictException("Room is inactive and cannot be reserved: " + room.getCode());
+        }
+
+        overlapValidator.validateNoOverlap(room.getId(), startTime, endTime);
+
+        Reservation reservation = new Reservation(
+                room.getId(),
+                caller.userId(),
+                startTime,
+                endTime,
+                ReservationStatus.CONFIRMED
+        );
+        return reservationRepository.save(reservation);
+    }
+
+    private CallerIdentity authenticateCaller(String rawUserId, String rawUserRole) {
+        if (rawUserId == null || rawUserId.isBlank() || rawUserRole == null || rawUserRole.isBlank()) {
+            throw new ForbiddenException(MISSING_AUTH_HEADERS_MESSAGE);
+        }
+
+        UserRole role;
+        try {
+            role = UserRole.valueOf(rawUserRole.trim().toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException ex) {
+            throw new BadRequestException("Invalid user role: " + rawUserRole);
+        }
+
+        return new CallerIdentity(rawUserId.trim(), role);
+    }
+
+    private record CallerIdentity(String userId, UserRole role) {
+    }
+}
