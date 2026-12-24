@@ -1,0 +1,211 @@
+﻿Summary,Issue key,Issue id,Issue Type,Status,Project key,Project name,Project type,Project lead,Project lead id,Project description,Priority,Resolution,Assignee,Assignee Id,Reporter,Reporter Id,Creator,Creator Id,Created,Updated,Last Viewed,Resolved,Due date,Votes,Description,Environment,Watchers,Watchers,Watchers Id,Watchers Id,Original estimate,Remaining Estimate,Time Spent,Work Ratio,Σ Original Estimate,Σ Remaining Estimate,Σ Time Spent,Security Level,Custom field (Development),Custom field (Issue color),Custom field (Rank),Custom field (Start date),Custom field (Team),Comment,Parent,Parent key,Parent summary,Status category,Status category changed
+"Set up Spring Boot skeleton, CI pipeline, and API contract",RES-1,10007,Task,Done,RES,Study Room and Laboratory Reservation,software,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,High,Done,Emir Karaduman,712020:c9d46b9f-649e-4a92-9847-91f8725f6b38,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,21/Dec/26 2:40 PM,21/Dec/26 10:26 PM,21/Dec/26 2:47 PM,21/Dec/26 10:26 PM,26/Dec/26 12:00 AM,0,"Goal:
+Initialize the shared GitHub repository, Spring Boot 3.4 (Java 21, Maven) project skeleton, GitHub Actions CI pipeline, and shared API contract.
+
+Deliverables:
+
+* Repository {{study-room-reservation}} with {{main}} branch protection (1 peer approval, required CI check, Merge Commit only, Squash Merge disabled)
+* Maven project ({{com.campus.reservation}}) with Web, Data JPA, Validation, Actuator, H2, PostgreSQL, Surefire, and JaCoCo plugins
+* {{.github/workflows/ci.yml}} ({{build-and-test}}, {{package-release}}, and 3 artifacts)
+* {{docs/api-contract.md}} and {{docs/ai-usage-log.md}}
+* {{docs/evidence/{tdd,ci,nfr,kanban}}} folder structure
+
+Acceptance Criteria:
+
+* {{.\\mvnw.cmd clean test}} runs locally and passes with zero errors.
+* PR #1 triggers GitHub Actions automatically, completes green, and uploads test/coverage artifacts.
+* Peer review is completed and PR #1 is merged via Merge Commit.",,Abdul Samet Küçük,,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,,,,,,,,,{},,0|i0001b:,,,,,,,Done,21/Dec/26 10:26 PM
+"Set up Jira Kanban board, workflow policies, stakeholders, and risk register",RES-2,10009,Task,Done,RES,Study Room and Laboratory Reservation,software,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,High,Done,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,21/Dec/26 2:40 PM,21/Dec/26 11:12 PM,21/Dec/26 2:46 PM,21/Dec/26 11:12 PM,31/Dec/26 12:00 AM,0,"Goal:
+Establish the team's Kanban workflow in Jira and document explicit process policies, simulated client profile, stakeholder roles, and initial risks.
+
+Deliverables:
+
+* Jira Kanban board ({{Backlog}} -> {{Ready [WIP:3]}} -> {{In Progress [WIP:3]}} -> {{Review [WIP:2]}} -> {{Done}}) with initial {{RES-1}} to {{RES-10}} cards
+* {{docs/kanban-policies.md}} (column entry/exit rules, blocked-item policy, Cycle Time = {{In Progress -> Done}}, Definition of Done)
+* {{docs/stakeholders-and-risks.md}} (clearly labeled Simulated Client, >=3 stakeholder roles including operator & indirectly affected party, Risk Register with owner/likelihood/impact/mitigation)
+
+Acceptance Criteria:
+
+* All WIP limits and policies are documented and aligned with the Jira board.
+* Stakeholder and risk details are consistent with {{docs/proposal.md}}.
+* PR #2 passes CI, receives substantive peer review, and is merged via Merge Commit.",,Abdul Samet Küçük,,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,,,,,,,,,{},,0|i0001p:,,,,,,,Done,21/Dec/26 11:12 PM
+Draft project proposal and Chapter 4 SRS template,RES-3,10010,Task,Done,RES,Study Room and Laboratory Reservation,software,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,High,Done,Muhammet Topcu,712020:4005f167-cd00-4f40-8904-bb82d8b7d083,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,21/Dec/26 2:40 PM,21/Dec/26 11:25 PM,21/Dec/26 2:57 PM,21/Dec/26 11:25 PM,,0,"Goal:
+Create the project proposal and initialize the Chapter 4-adapted Software Requirements Specification (SRS) template.
+
+Deliverables:
+
+* {{docs/proposal.md}} (team & Kanban rationale, simulated client, scope, 5 core capabilities, 3 deferred features, stakeholders, initial risks, tech stack, 3 candidate requirements, 1 preliminary scenario, 1 testable rule)
+* Blank Chapter 4 {{docs/SRS.md}} template
+
+Acceptance Criteria:
+
+* Proposal covers every required section from Section 14 of the course guide.
+* Stakeholder roles and initial risks match {{docs/stakeholders-and-risks.md}}.
+* PR #3 passes CI, receives peer approval, and is merged via Merge Commit.",,Abdul Samet Küçük,,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,,,,,,,,,{},,0|i0001s:,,,,,,,Done,21/Dec/26 11:25 PM
+"Complete requirements elicitation, review, and SRS specifications",RES-4,10013,Task,Done,RES,Study Room and Laboratory Reservation,software,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,High,Done,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,21/Dec/26 2:45 PM,22/Dec/26 5:12 PM,23/Dec/26 3:38 PM,22/Dec/26 5:12 PM,,0,"Goal:
+Complete iterative requirements elicitation, independent validation review, and initial requirement specifications for {{docs/SRS.md}}.
+
+Deliverables:
+
+* Elicitation #1 (Samet): Simulated client interview with >=1 resolved ambiguity/conflict
+* Elicitation #2 (Muhammet): Document analysis / wireframe review
+* Independent Requirement Review record (Samet, with team participation)
+* Classified requirements: {{UR-01..06}} (Muhammet), {{SYS-01..04}} & {{NFR-01..04}} (Emir), {{SYS-05..08}} & Form-Based Spec #1 (Samet), {{SYS-09..12}}, Form-Based Spec #2 & Decision Table (Muhammet)
+* Consolidated {{docs/SRS.md}} draft
+
+Acceptance Criteria:
+
+* Every requirement includes ID, statement, classification, source, rationale, priority, dependencies, status, version, and verification method.
+* All 4 NFRs define observable metric, threshold, workload, data size, and environment.
+* Validation review logs actual issues found and decisions taken (not just ""all complete"").",,Abdul Samet Küçük,,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,,,,,,,,,{},,0|i0002m:,,,,,,,Done,22/Dec/26 5:12 PM
+"Implement core domain model, repositories, and exception handling",RES-5,10014,Task,Done,RES,Study Room and Laboratory Reservation,software,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,High,Done,Emir Karaduman,712020:c9d46b9f-649e-4a92-9847-91f8725f6b38,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,21/Dec/26 2:46 PM,22/Dec/26 3:31 PM,22/Dec/26 3:47 PM,22/Dec/26 2:50 PM,,0,"Goal:
+Implement the shared core domain model, repositories, and global exception handling to unlock parallel TDD work on Day 3.
+
+Deliverables ({{feat/RES-5-domain-model}}):
+
+* Entities & enums: {{Room}}, {{RoomType}}, {{Reservation}}, {{ReservationStatus}}, {{UserRole}}
+* Spring Data JPA repositories: {{RoomRepository}}, {{ReservationRepository}}
+* Custom domain exceptions and global exception handler matching {{docs/api-contract.md}}
+
+Acceptance Criteria:
+
+* All class names, fields, enums, and error payloads match {{docs/api-contract.md}}.
+* Project compiles cleanly and existing H2 context tests pass in CI.
+* PR receives substantive peer review from Samet and is merged via Merge Commit.",,Abdul Samet Küçük,,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,,,,,,,,,{},,0|i0002y:,,,,,,,Done,22/Dec/26 2:50 PM
+TDD-1: Enforce opening hours (08:00–20:00) and booking duration (30–120 min),RES-6,10015,Story,Done,RES,Study Room and Laboratory Reservation,software,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,High,Done,Emir Karaduman,712020:c9d46b9f-649e-4a92-9847-91f8725f6b38,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,21/Dec/26 3:01 PM,24/Dec/26 2:05 PM,21/Dec/26 3:02 PM,24/Dec/26 2:05 PM,,0,"Goal:
+Enforce opening hours (08:00–20:00) and valid booking duration (30–120 minutes) using strict Red–Green–Refactor TDD.
+
+Branch: {{feat/RES-6-opening-hours}}
+
+Acceptance Criteria (Given–When–Then):
+
+* Given a booking request starting before 08:00 (e.g., 07:59) or ending after 20:00 (e.g., 20:01), when submitted, then the system rejects it with a validation error and persists no reservation.
+* Given a booking request with duration <= 0 min, 29 min, or 121 min, when submitted, then the system rejects it and persists no reservation.
+* Given valid boundary requests (08:00–10:00 and 18:00–20:00, duration 30–120 min), when submitted for an available room, then the system accepts the request.
+
+TDD & DoD Evidence:
+
+* Red commit hash + assertion failure output saved in {{docs/evidence/tdd/tdd1-red.txt}}.
+* Green commit hash + passing output saved in {{docs/evidence/tdd/tdd1-green.txt}}.
+* Refactor commit (or documented rationale), green CI, peer review, and Merge Commit only.",,Abdul Samet Küçük,Emir Karaduman,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,712020:c9d46b9f-649e-4a92-9847-91f8725f6b38,,,,,,,,,{},,0|i0002z:,,,23/Dec/26 3:50 PM;712020:c9d46b9f-649e-4a92-9847-91f8725f6b38;TDD-1 (SYS-01/SYS-02) merged to main. Keeping in In Progress until SYS-03 (POST /api/reservations) PR is completed.,,,,Done,24/Dec/26 2:05 PM
+TDD-3: Implement room availability query and interval overlap rules,RES-7,10016,Story,Done,RES,Study Room and Laboratory Reservation,software,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,High,Done,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,21/Dec/26 3:02 PM,23/Dec/26 3:37 PM,23/Dec/26 3:38 PM,23/Dec/26 3:37 PM,,0,"Goal:
+Implement room availability querying, overlapping interval rejection, and adjacent slot allowance using strict Red–Green–Refactor TDD.
+
+Branch: {{feat/RES-7-overlap}}
+
+Acceptance Criteria (Given–When–Then):
+
+* Given an active reservation for Room A from 10:00 to 11:00, when another student requests Room A from 10:30 to 11:30, then the system rejects the request (HTTP 409), preserves the existing record, and creates no new reservation.
+* Given an active reservation for Room A from 10:00 to 11:00, when another student requests Room A from 11:00 to 12:00 (adjacent slot), then the system allows and creates the reservation.
+* Given existing reservations on a date, when a user queries room availability, then the system returns accurate available/occupied slots matching active reservations only.
+
+TDD & DoD Evidence:
+
+* Red commit hash + assertion failure output saved in {{docs/evidence/tdd/tdd3-red.txt}}.
+* Green commit hash + passing output saved in {{docs/evidence/tdd/tdd3-green.txt}}.
+* Refactor commit (or documented rationale), green CI, peer review, and Merge Commit only.",,Abdul Samet Küçük,,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,,,,,,,,,{},,0|i00030:,,,,,,,Done,23/Dec/26 3:37 PM
+"TDD-5: Implement reservation cancellation, authorization, and slot release",RES-8,10017,Story,Done,RES,Study Room and Laboratory Reservation,software,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,High,Done,Muhammet Topcu,712020:4005f167-cd00-4f40-8904-bb82d8b7d083,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,21/Dec/26 3:03 PM,23/Dec/26 3:41 PM,23/Dec/26 3:35 PM,23/Dec/26 3:41 PM,,0,"Goal:
+Implement reservation cancellation, owner/admin authorization checks, and slot release using strict Red–Green–Refactor TDD.
+
+Branch: {{feat/RES-8-cancellation}}
+
+Acceptance Criteria (Given–When–Then):
+
+* Given an active reservation owned by Student A, when Student A or an Admin cancels it, then the reservation status changes to CANCELLED and the time slot becomes available for new bookings.
+* Given an active reservation owned by Student A, when Student B attempts to cancel it, then the system rejects the request with HTTP 403 and leaves the reservation active.
+* Given a non-existent reservation ID, when cancellation is requested, then the system returns HTTP 404.
+
+TDD & DoD Evidence:
+
+* Red commit hash + assertion failure output saved in {{docs/evidence/tdd/tdd5-red.txt}}.
+* Green commit hash + passing output saved in {{docs/evidence/tdd/tdd5-green.txt}}.
+* Refactor commit (or documented rationale), green CI, peer review, and Merge Commit only.",,Abdul Samet Küçük,,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,,,,,,,,,{},,0|i00039:,,,,,,,Done,23/Dec/26 3:41 PM
+TDD-2: Enforce concurrency control for simultaneous booking requests,RES-9,10018,Story,Done,RES,Study Room and Laboratory Reservation,software,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,Medium,Done,Emir Karaduman,712020:c9d46b9f-649e-4a92-9847-91f8725f6b38,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,21/Dec/26 3:04 PM,24/Dec/26 2:28 PM,22/Dec/26 5:23 PM,24/Dec/26 2:28 PM,,0,"Goal:
+Prevent double-booking under simultaneous competing reservation requests for the same room and overlapping time slot using strict Red–Green–Refactor TDD.
+
+Branch: {{feat/RES-9-concurrency}}
+
+Acceptance Criteria (Given–When–Then):
+
+* Given an available room and time slot, when two concurrent requests ({{ExecutorService}} + {{CountDownLatch}}) attempt to book overlapping intervals simultaneously, then exactly one request succeeds and the other is rejected with a conflict error (HTTP 409).
+* Database state remains consistent with exactly one persisted active reservation.
+
+TDD & DoD Evidence:
+
+* Red commit hash + failure output saved in {{docs/evidence/tdd/tdd2-red.txt}}.
+* Green commit hash ({{@Transactional}} + {{PESSIMISTIC_WRITE}} or atomic DB constraint) + passing output saved in {{docs/evidence/tdd/tdd2-green.txt}}.
+* Refactor commit (or documented rationale), green CI, peer review, and Merge Commit only.",,Abdul Samet Küçük,,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,,,,,,,,,{},,0|i0003q:,,,,,,,Done,24/Dec/26 2:28 PM
+TDD-4: Implement administrator view and room active status management,RES-10,10019,Story,Done,RES,Study Room and Laboratory Reservation,software,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,Medium,Done,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,21/Dec/26 3:05 PM,24/Dec/26 2:41 PM,22/Dec/26 5:23 PM,24/Dec/26 2:18 PM,,0,"Goal:
+Implement the Administrator View for listing/filtering reservations, admin cancellation, and toggling room active/inactive status using strict Red–Green–Refactor TDD.
+
+Branch: {{feat/RES-10-admin-view}}
+
+Acceptance Criteria (Given–When–Then):
+
+* Given an Admin user, when requesting the admin reservation list with optional filters (room/status/date), then the system returns matching reservations.
+* Given an Admin user, when canceling any active reservation, then the system cancels it via the shared cancellation rules and releases the slot.
+* Given an Admin user, when toggling a room's status to inactive, then the room status updates and new reservations for that inactive room are prevented.
+* Given a non-admin (Student) user, when calling any admin endpoint, then the system rejects the request with HTTP 403.
+
+TDD & DoD Evidence:
+
+* Red commit hash + failure output saved in {{docs/evidence/tdd/tdd4-red.txt}}.
+* Green commit hash + passing output saved in {{docs/evidence/tdd/tdd4-green.txt}}.
+* Refactor commit (or documented rationale), green CI, peer review, and Merge Commit only.",,Abdul Samet Küçük,,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,,,,,,,,,{},,0|i0003u:,,,,,,,Done,24/Dec/26 2:18 PM
+"Create Traceability Matrix v1, verify TDD evidence logs, and sync API contract",RES-13,10022,Task,Done,RES,Study Room and Laboratory Reservation,software,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,High,Done,Muhammet Topcu,712020:4005f167-cd00-4f40-8904-bb82d8b7d083,Muhammet Topcu,712020:4005f167-cd00-4f40-8904-bb82d8b7d083,Muhammet Topcu,712020:4005f167-cd00-4f40-8904-bb82d8b7d083,23/Dec/26 4:06 PM,24/Dec/26 2:53 PM,,24/Dec/26 2:53 PM,,0,"* *Description:*
+
+{quote}Create {{docs/traceability-matrix.md}} (v1) mapping all requirements ({{UR-01}}–{{UR-06}}, {{SYS-01}}–{{SYS-12}}, {{NFR-01}}–{{NFR-04}}, {{ORG-01}}–{{ORG-06}}) to sources, code modules/PRs, automated tests, and release versions. Organize and verify {{TDD-1}} through {{TDD-5}} evidence logs under {{docs/evidence/tdd/}}, synchronize {{docs/api-contract.md}} with finalized {{SRS.md}} v1.0 decisions ({{OQ-05}}, {{OQ-06}}, {{REV-03}}, {{dto}} package), and update traceability with {{TDD-2}}, {{TDD-4}}, and release tag {{v0.1.0}}.{quote}
+
+* *Acceptance Criteria:*
+** {{docs/traceability-matrix.md}} maps {{UR-*}}, {{SYS-*}}, and {{NFR-*}} to elicitation sources, code/PRs, test classes, and {{v0.1.0}}.
+** All {{docs/evidence/tdd/}} logs for {{TDD-1}}–{{TDD-5}} exist, are readable UTF-8 files, and match Red/Green/Refactor commit history.
+** {{docs/api-contract.md}} §1, §3, and §4 are aligned with {{docs/SRS.md}} v1.0 ({{OQ-05}} {{403}}, {{OQ-06}} past {{startTime}} {{400}}, {{REV-03}} {{DELETE -> 409}}, {{com.campus.reservation.dto}}).
+** Changes are merged to {{main}} via Pull Request with green CI and peer approval (Merge Commit only).",,Muhammet Topcu,,712020:4005f167-cd00-4f40-8904-bb82d8b7d083,,,,,,,,,,{},,0|i0003z:i,,,,,,,Done,24/Dec/26 2:53 PM
+"Elicitation #1, Independent Review, SYS-05..08 & FBS-01 (PR #5)",RES-11,10020,Subtask,Done,RES,Study Room and Laboratory Reservation,software,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,Medium,Done,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,22/Dec/26 5:08 PM,22/Dec/26 5:09 PM,,22/Dec/26 5:09 PM,,0,,,Abdul Samet Küçük,,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,,,,,,,,,{},,0|i00040:,,,,10013,RES-4,"Complete requirements elicitation, review, and SRS specifications",Done,22/Dec/26 5:09 PM
+"Elicitation #2, UR-01..06, SYS-09..12, FBS-02 & SRS v0.9 Consolidation (PR #6, PR #8)",RES-12,10021,Subtask,Done,RES,Study Room and Laboratory Reservation,software,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,Medium,Done,Muhammet Topcu,712020:4005f167-cd00-4f40-8904-bb82d8b7d083,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,22/Dec/26 5:10 PM,22/Dec/26 5:12 PM,,22/Dec/26 5:12 PM,,0,,,Abdul Samet Küçük,,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,,,,,,,,,{},,0|i00048:,,,,10013,RES-4,"Complete requirements elicitation, review, and SRS specifications",Done,22/Dec/26 5:12 PM
+Evaluate and implement approved Change Requests (CR-01 / CR-02) with TDD-6 and SRS/UML updates,RES-14,10023,Task,Backlog,RES,Study Room and Laboratory Reservation,software,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,High,,,,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,23/Dec/26 4:20 PM,23/Dec/26 4:21 PM,23/Dec/26 4:21 PM,,,0,"Goal:
+Perform formal change impact analysis for {{CR-01}} (Laboratory approval workflow / {{PENDING_APPROVAL}}) and/or {{CR-02}} (Student cancellation cutoff policy), implement approved changes via TDD ({{TDD-6}}), and keep {{docs/SRS.md}} and UML models synchronized.
+
+Deliverables:
+
+* Change Request & Impact Analysis record documenting scope, affected requirements ({{SYS}}, {{NFR}}, {{FBS}}, Decision Table), affected classes/tests, risks, and approval decision.
+* {{TDD-6}} implementation with separate *Red -> Green -> Refactor* commits and attributable logs ({{docs/evidence/tdd/tdd6-red.txt}}, {{tdd6-green.txt}}, {{tdd6-refactor.txt}}).
+* Updated {{docs/SRS.md}} ({{v1.1}} Change History, updated State/Sequence UML diagrams, §8.3 Model Evolution notes) and updated {{docs/traceability-matrix.md}}.
+
+Acceptance Criteria:
+
+* Impact analysis is documented before any CR code is merged.
+* Separate Red, Green, and Refactor commits exist on the feature branch and merge via *Merge Commit ONLY*.
+* All existing MVP tests ({{TDD-1}} through {{TDD-5}}) plus new {{TDD-6}} tests pass with zero regressions and green GitHub Actions CI.
+* {{docs/SRS.md}} diagrams and {{docs/traceability-matrix.md}} accurately reflect the post-CR system behavior.",,Abdul Samet Küçük,,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,,,,,,,,,{},,0|i0004f:,,,,,,,To Do,23/Dec/26 4:20 PM
+"Verify NFR-01..04 evidence, enforce >=80% JaCoCo coverage, and tag v0.2.0",RES-15,10024,Task,Backlog,RES,Study Room and Laboratory Reservation,software,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,High,,Emir Karaduman,712020:c9d46b9f-649e-4a92-9847-91f8725f6b38,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,23/Dec/26 4:22 PM,23/Dec/26 4:23 PM,23/Dec/26 4:22 PM,,,0,"Goal:
+Collect objective verification evidence for all four non-functional requirements ({{NFR-01}}–{{NFR-04}}), verify JaCoCo test coverage meets {{ORG-03}} ({{>= 80%}}), and release the {{v0.2.0}} post-CR/NFR tag.
+
+Deliverables:
+
+* {{NFR-01}} latency verification log/report under defined dataset and workload.
+* {{NFR-02}} multi-threaded concurrency test evidence ({{0}} double-bookings under {{10}} concurrent threads).
+* {{NFR-03}} {{/actuator/health}} and build/startup reliability verification output.
+* {{NFR-04}} security & error-handling evidence ({{403 Forbidden}} enforcement, zero stack traces in {{ApiError}} responses).
+* JaCoCo coverage report evidence ({{target/site/jacoco/index.html}} screenshot/summary) saved under {{docs/evidence/}} and annotated Git tag {{v0.2.0}}.
+
+Acceptance Criteria:
+
+* All 4 NFRs meet their numeric thresholds specified in {{docs/SRS.md}} §7 with reproducible evidence committed to {{docs/evidence/}}.
+* JaCoCo line/branch coverage satisfies the project threshold ({{>= 80%}} per {{ORG-03}}) on {{main}}.
+* GitHub Actions CI passes green and Git tag {{v0.2.0}} is pushed to GitHub.",,Abdul Samet Küçük,,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,,,,,,,,,{},,0|i0004t:,,,,,,,To Do,23/Dec/26 4:22 PM
+"Complete v1.0.0 code freeze, Kanban/Git audit evidence, and final submission package",RES-16,10025,Task,Backlog,RES,Study Room and Laboratory Reservation,software,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,High,,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,Abdul Samet Küçük,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,23/Dec/26 4:23 PM,23/Dec/26 4:23 PM,23/Dec/26 4:23 PM,,,0,"Goal:
+Execute final verification across code, tests, documentation, Jira Kanban board, and Git history, tag {{v1.0.0}} (Code Freeze), and prepare the final submission deliverables.
+
+Deliverables:
+
+* Final {{README.md}} review (run/test commands, endpoints, profiles, release tags, team roles) and clean full-suite verification ({{.\\mvnw.cmd clean test}}).
+* Final {{docs/SRS.md}} (with Base Commit SHA updated) and {{docs/traceability-matrix.md}} consistency audit.
+* Jira Kanban board final snapshot & CSV/issue export plus Git commit/PR/tag history verification ({{ORG-01}}, {{ORG-02}}, Merge Commit ONLY compliance).
+* Annotated Git tag {{v1.0.0}} pushed to {{main}} and final presentation/report checklist completed.
+
+Acceptance Criteria:
+
+* Zero open PRs, zero {{In Progress}} or {{In Review}} Jira cards, and all planned issues ({{RES-1}}–{{RES-14}}) verified in {{Done}}.
+* {{v0.1.0}}, {{v0.2.0}}, and {{v1.0.0}} tags exist on {{main}} with green CI on the final commit.
+* All code, comments, commits, and documentation strictly follow English-only ({{ORG-06}}) and rubric compliance rules.",,Abdul Samet Küçük,,712020:73e1a17d-722d-47e8-adda-515b2d5e77dd,,,,,,,,,,{},,0|i0004z:,,,,,,,To Do,23/Dec/26 4:23 PM
