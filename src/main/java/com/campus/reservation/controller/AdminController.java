@@ -6,6 +6,7 @@ import com.campus.reservation.dto.RoomStatusUpdateRequest;
 import com.campus.reservation.service.AdminService;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Objects;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -16,6 +17,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * REST endpoints restricted to ADMIN callers for reservation auditing and room status management.
+ */
 @RestController
 @RequestMapping("/api/admin")
 public class AdminController {
@@ -23,7 +27,7 @@ public class AdminController {
     private final AdminService adminService;
 
     public AdminController(AdminService adminService) {
-        this.adminService = adminService;
+        this.adminService = Objects.requireNonNull(adminService, "AdminService must not be null.");
     }
 
     @GetMapping("/reservations")
