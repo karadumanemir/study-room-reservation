@@ -17,12 +17,22 @@ import com.campus.reservation.domain.Reservation;
 import com.campus.reservation.domain.ReservationStatus;
 import com.campus.reservation.domain.Room;
 import com.campus.reservation.domain.RoomType;
+import com.campus.reservation.exception.ConflictException;
 import com.campus.reservation.repository.ReservationRepository;
 import com.campus.reservation.repository.RoomRepository;
+import com.campus.reservation.service.ReservationCancellationService;
 import com.jayway.jsonpath.JsonPath;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -51,6 +61,9 @@ class ReservationCancellationEndToEndIntegrationTest {
 
     @Autowired
     private ReservationRepository reservationRepository;
+
+    @Autowired
+    private ReservationCancellationService cancellationService;
 
     @Autowired
     private Clock clock;
@@ -427,6 +440,106 @@ class ReservationCancellationEndToEndIntegrationTest {
                 .andExpect(jsonPath("$[*].code", hasItem("LAB-301")));
 
         createBooking(labRoom.getId(), start, end, "student-02", "STUDENT");
+    }
+
+    @Test
+    void shouldSerializeConcurrentCancellationRequestsWithSingleSuccessAndSingleConflict() throws Exception {
+        final int concurrentRounds = 15;
+        LocalDateTime start = tomorrow.atTime(16, 0);
+        LocalDateTime end = tomorrow.atTime(17, 0);
+
+        for (int round = 1; round <= concurrentRounds; round++) {
+            Reservation booking = reservationRepository.save(new Reservation(
+                    studyRoom.getId(),
+                    "student-01",
+                    start,
+                    end,
+                    ReservationStatus.CONFIRMED
+            ));
+            Long bookingId = booking.getId();
+
+            ExecutorService executor = Executors.newFixedThreadPool(2);
+            CountDownLatch readyLatch = new CountDownLatch(2);
+            CountDownLatch startLatch = new CountDownLatch(1);
+            AtomicInteger successCount = new AtomicInteger(0);
+            AtomicInteger conflictCount = new AtomicInteger(0);
+            List<Throwable> unexpectedErrors = new CopyOnWriteArrayList<>();
+
+            try {
+                Runnable ownerCancel = () -> executeCancel(
+                        bookingId, "student-01", "STUDENT",
+                        readyLatch, startLatch, successCount, conflictCount, unexpectedErrors
+                );
+                Runnable adminCancel = () -> executeCancel(
+                        bookingId, "admin-01", "ADMIN",
+                        readyLatch, startLatch, successCount, conflictCount, unexpectedErrors
+                );
+
+                Future<?> f1 = executor.submit(ownerCancel);
+                Future<?> f2 = executor.submit(adminCancel);
+
+                assertThat(readyLatch.await(5, TimeUnit.SECONDS)).isTrue();
+                startLatch.countDown();
+
+                f1.get(10, TimeUnit.SECONDS);
+                f2.get(10, TimeUnit.SECONDS);
+            } finally {
+                executor.shutdownNow();
+                executor.awaitTermination(5, TimeUnit.SECONDS);
+            }
+
+            assertThat(unexpectedErrors)
+                    .as("Round %d unexpected errors", round)
+                    .isEmpty();
+            assertThat(successCount.get())
+                    .as("Round %d: expected exactly 1 successful cancellation", round)
+                    .isEqualTo(1);
+            assertThat(conflictCount.get())
+                    .as("Round %d: expected exactly 1 ConflictException", round)
+                    .isEqualTo(1);
+            assertThat(reservationRepository.findById(bookingId))
+                    .get()
+                    .extracting(Reservation::getStatus)
+                    .isEqualTo(ReservationStatus.CANCELLED);
+        }
+
+        // After concurrent cancellations, slot must be available and all audit rows retained.
+        mockMvc.perform(get("/api/rooms/available")
+                        .param("date", tomorrow.toString())
+                        .param("start", "16:00")
+                        .param("end", "17:00"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].code", hasItem("SR-301")));
+
+        mockMvc.perform(get("/api/admin/reservations")
+                        .header("X-User-Id", "admin-01")
+                        .header("X-User-Role", "ADMIN")
+                        .param("roomId", studyRoom.getId().toString())
+                        .param("status", "CANCELLED"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(concurrentRounds)));
+    }
+
+    private void executeCancel(
+            Long bookingId,
+            String userId,
+            String userRole,
+            CountDownLatch readyLatch,
+            CountDownLatch startLatch,
+            AtomicInteger successCount,
+            AtomicInteger conflictCount,
+            List<Throwable> unexpectedErrors
+    ) {
+        readyLatch.countDown();
+        try {
+            startLatch.await(5, TimeUnit.SECONDS);
+            cancellationService.cancelReservation(bookingId, userId, userRole);
+            successCount.incrementAndGet();
+        } catch (ConflictException ex) {
+            conflictCount.incrementAndGet();
+        } catch (Throwable ex) {
+            unexpectedErrors.add(ex);
+        }
     }
 
     private Long createBooking(
