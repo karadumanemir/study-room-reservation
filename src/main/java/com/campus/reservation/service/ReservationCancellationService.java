@@ -37,7 +37,7 @@ public class ReservationCancellationService {
     public Reservation cancelReservation(Long reservationId, String userId, String userRole) {
         CallerIdentity caller = authenticateCaller(userId, userRole);
 
-        Reservation reservation = reservationRepository.findById(reservationId)
+        Reservation reservation = reservationRepository.findByIdForUpdate(reservationId)
                 .orElseThrow(() -> new ResourceNotFoundException("Reservation not found with id: " + reservationId));
 
         authorizeCancellation(caller, reservation);

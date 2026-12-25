@@ -51,7 +51,7 @@ class ReservationCancellationServiceTest {
 
     @Test
     void shouldCancelConfirmedReservationWhenRequestedByOwner() {
-        when(reservationRepository.findById(10L)).thenReturn(Optional.of(confirmedReservation));
+        when(reservationRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(confirmedReservation));
         when(reservationRepository.save(any(Reservation.class))).thenAnswer(inv -> inv.getArgument(0));
 
         Reservation result = cancellationService.cancelReservation(10L, "student-01", "STUDENT");
@@ -63,7 +63,7 @@ class ReservationCancellationServiceTest {
 
     @Test
     void shouldCancelAnyConfirmedReservationWhenRequestedByAdmin() {
-        when(reservationRepository.findById(10L)).thenReturn(Optional.of(confirmedReservation));
+        when(reservationRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(confirmedReservation));
         when(reservationRepository.save(any(Reservation.class))).thenAnswer(inv -> inv.getArgument(0));
 
         Reservation result = cancellationService.cancelReservation(10L, "admin-01", "ADMIN");
@@ -74,7 +74,7 @@ class ReservationCancellationServiceTest {
 
     @Test
     void shouldRejectCancellationWithForbiddenWhenRequestedByDifferentStudent() {
-        when(reservationRepository.findById(10L)).thenReturn(Optional.of(confirmedReservation));
+        when(reservationRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(confirmedReservation));
 
         assertThatThrownBy(() -> cancellationService.cancelReservation(10L, "student-02", "STUDENT"))
                 .isInstanceOf(ForbiddenException.class);
@@ -109,7 +109,7 @@ class ReservationCancellationServiceTest {
 
     @Test
     void shouldThrowNotFoundWhenReservationDoesNotExist() {
-        when(reservationRepository.findById(9999L)).thenReturn(Optional.empty());
+        when(reservationRepository.findByIdForUpdate(9999L)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> cancellationService.cancelReservation(9999L, "student-01", "STUDENT"))
                 .isInstanceOf(ResourceNotFoundException.class);
@@ -120,7 +120,7 @@ class ReservationCancellationServiceTest {
     @Test
     void shouldRejectAlreadyCancelledReservationWithConflict() {
         confirmedReservation.setStatus(ReservationStatus.CANCELLED);
-        when(reservationRepository.findById(10L)).thenReturn(Optional.of(confirmedReservation));
+        when(reservationRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(confirmedReservation));
 
         assertThatThrownBy(() -> cancellationService.cancelReservation(10L, "student-01", "STUDENT"))
                 .isInstanceOf(ConflictException.class);
@@ -133,7 +133,7 @@ class ReservationCancellationServiceTest {
     @Test
     void shouldRejectCompletedReservationWithConflict() {
         confirmedReservation.setStatus(ReservationStatus.COMPLETED);
-        when(reservationRepository.findById(10L)).thenReturn(Optional.of(confirmedReservation));
+        when(reservationRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(confirmedReservation));
 
         assertThatThrownBy(() -> cancellationService.cancelReservation(10L, "student-01", "STUDENT"))
                 .isInstanceOf(ConflictException.class);
@@ -146,7 +146,7 @@ class ReservationCancellationServiceTest {
     @Test
     void shouldPrioritizeAuthorizationCheckOverStateCheckForUnauthorizedStudent() {
         confirmedReservation.setStatus(ReservationStatus.CANCELLED);
-        when(reservationRepository.findById(10L)).thenReturn(Optional.of(confirmedReservation));
+        when(reservationRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(confirmedReservation));
 
         assertThatThrownBy(() -> cancellationService.cancelReservation(10L, "student-02", "STUDENT"))
                 .isInstanceOf(ForbiddenException.class);

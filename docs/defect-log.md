@@ -12,7 +12,7 @@
 | :---: | :---: | :--- | :--- | :---: | :--- | :--- | :---: | :--- | :--- |
 | **`DEF-01`** | **`RES-29`** | Emir Karaduman | Genuine Defect | High | Input Validation / Persistence (`SYS-03`, `NFR-04`) | `SYS-03`, `NFR-04` | **Closed** | `69a37d2` | Schema-to-service max-length validation rule before DB lock + `N+1` overlength boundary negative-test standard |
 | **`DEF-02`** | **`RES-27`** | Abdul Samet Küçük | Genuine Defect | High | Error Handling / Security (`NFR-04`) | `NFR-04`, `SYS-12` | **Closed** | `2dfcb71` (PR #20, merge `d8a7b95`) | Mandatory sanitized-error assertion rule added for all malformed-input negative tests & `GlobalExceptionHandler` review guideline |
-| **`DEF-03`** | *Pending (`RES-19`)* | Muhammet Topcu | *Pending* | *Pending* | *Pending* | *Pending* | Open | *Pending* | *Pending* |
+| **`DEF-03`** | **`RES-28`** | Muhammet Topcu | Genuine Defect | Medium | Concurrency / State Integrity (`SYS-10`, `REV-03`) | `SYS-10`, `REV-03`, `UR-03` | **Fixed (Pending Merge)** | `2c06018` (`feat/RES-19-def03-and-change-log`) | Mandatory `PESSIMISTIC_WRITE` lock (`findByIdForUpdate`) + concurrency regression rule for all read-check-write state transitions (incl. `CR-01`) |
 
 ---
 
@@ -98,8 +98,41 @@ To prevent future `NFR-04` regressions across all endpoints, **`DEF-02` produced
 
 ---
 
-### DEF-03 — *(Reserved for Muhammet Topcu — `RES-19`)*
-* **Jira Bug Key:** *TBD*
-* **Status:** Open (Day 5 entry pending)
-* **Owner:** Muhammet Topcu
-* *To be completed upon Integration Test #3 verification.*
+### DEF-03 — Concurrent `DELETE /api/reservations/{id}` Requests Both Succeed (`200 OK`) Instead of Returning `200` + `409 Conflict`
+* **Jira Bug Key:** `RES-28` (`Bug`, Priority: `Medium`, Status: `Ready` -> `Done` upon merge)
+* **Discovery Date:** 2026-12-25 (Day 5)
+* **Discovered & Fixed By:** Muhammet Topcu (`RES-19` / `RES-28`)
+* **Classification:** Genuine Defect (caught during Integration Test #3 concurrency hardening)
+* **Severity:** Medium
+* **Category:** Concurrency / State Integrity (`SYS-10`, `REV-03`)
+* **Affected Requirements:** `SYS-10` (Cancellation existence & valid state transition enforcement), `REV-03` (Rejecting cancellation of an already `CANCELLED` reservation with `409 Conflict`), `UR-03`
+
+#### Symptom
+When two authenticated callers (owner `student-01` and `admin-01`) submitted simultaneous `DELETE /api/reservations/{id}` requests targeting the same `CONFIRMED` reservation, both transactions read `status = CONFIRMED`, transitioned the record to `CANCELLED`, and succeeded instead of allowing exactly one success and rejecting the competing request with `409 Conflict`:
+
+    org.opentest4j.AssertionFailedError:
+    [Round 1: expected exactly 1 successful cancellation]
+    expected: 1
+     but was: 2
+        at com.campus.reservation.integration.ReservationCancellationEndToEndIntegrationTest.shouldSerializeConcurrentCancellationRequestsWithSingleSuccessAndSingleConflict(ReservationCancellationEndToEndIntegrationTest.java:496)
+
+#### Discovery Method
+Automated multithreaded integration test `ReservationCancellationEndToEndIntegrationTest.shouldSerializeConcurrentCancellationRequestsWithSingleSuccessAndSingleConflict` (`@SpringBootTest`, `ExecutorService` + `CountDownLatch`, 15 rounds × 2 concurrent threads), executed locally before any production fix via `.\mvnw.cmd test "-Dtest=ReservationCancellationEndToEndIntegrationTest"`.
+* **Pre-Fix Reproduction Evidence:** `docs/evidence/def03-reproduction.txt` (`13,166 B`, UTF-8, `Tests run: 6, Failures: 1, Errors: 0, Skipped: 0, BUILD FAILURE`).
+
+#### Root Cause
+`ReservationCancellationService.cancelReservation(...)` loaded the target `Reservation` using unlocked `reservationRepository.findById(reservationId)`. Under default `READ_COMMITTED` transaction isolation, both concurrent `@Transactional` calls could read `status = CONFIRMED` before either committed `status = CANCELLED`, bypassing `ensureCancellableState(...)` and violating `REV-03`.
+
+#### Resolution
+1. Added `@Lock(LockModeType.PESSIMISTIC_WRITE)` query method `ReservationRepository.findByIdForUpdate(@Param("id") Long id)` mirroring `RoomRepository.findByIdForUpdate`.
+2. Updated `ReservationCancellationService.cancelReservation(...)` to acquire the pessimistic row lock via `reservationRepository.findByIdForUpdate(reservationId)` before running authorization and state-transition checks (`ensureCancellableState`).
+3. Updated all 7 `findById` mock stubs in `ReservationCancellationServiceTest` to `findByIdForUpdate`.
+
+#### Verification & Regression Evidence
+* **Fix Commit:** `2c06018` (`RES-28: Fix DEF-03 concurrent cancellation race with PESSIMISTIC_WRITE lock` on branch `feat/RES-19-def03-and-change-log`).
+* **Regression Test:** `ReservationCancellationEndToEndIntegrationTest.shouldSerializeConcurrentCancellationRequestsWithSingleSuccessAndSingleConflict` verifies 15 consecutive concurrent 2-thread rounds produce exactly `1` success + `1` `ConflictException`, zero unexpected errors, `CANCELLED` final status, released availability for `16:00–17:00`, and all 15 retained audit rows.
+* **Full Suite Pass Log:** `docs/evidence/def03-fix-pass.txt` (`39,999 B`, UTF-8, `Tests run: 102, Failures: 0, Errors: 0, Skipped: 0, BUILD SUCCESS` across 16 test classes).
+
+#### Concrete Preventive Action (Architecture / Test Policy Change)
+1. **Mandatory Row Locking on Read-Check-Write State Transitions:** Every `@Transactional` service method performing a read-check-write lifecycle transition on `Room` or `Reservation` must acquire a `PESSIMISTIC_WRITE` row lock (`findByIdForUpdate`) before checking preconditions. This rule applies directly to Day 6 **`CR-01`** (`PENDING_APPROVAL -> CONFIRMED / REJECTED` admin decision endpoints in `TDD-6`).
+2. **Concurrency Regression Requirement:** Any new state-mutating endpoint introduced after `v0.1.0` must include at least one `ExecutorService` + `CountDownLatch` concurrent-race test confirming single-winner serialization (`1` success + `N-1` `409 Conflict`).
