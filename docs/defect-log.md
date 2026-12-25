@@ -10,7 +10,7 @@
 
 | Defect ID | Jira Bug | Owner | Type | Severity | Category | Affected Req(s) | Status | Fix Commit / PR | Preventive Action |
 | :---: | :---: | :--- | :--- | :---: | :--- | :--- | :---: | :--- | :--- |
-| **`DEF-01`** | *Pending (`RES-17`)* | Emir Karaduman | *Pending* | *Pending* | *Pending* | *Pending* | Open | *Pending* | *Pending* |
+| **`DEF-01`** | **`RES-29`** | Emir Karaduman | Genuine Defect | High | Input Validation / Persistence (`SYS-03`, `NFR-04`) | `SYS-03`, `NFR-04` | **Closed** | `69a37d2` | Schema-to-service max-length validation rule before DB lock + `N+1` overlength boundary negative-test standard |
 | **`DEF-02`** | **`RES-27`** | Abdul Samet Küçük | Genuine Defect | High | Error Handling / Security (`NFR-04`) | `NFR-04`, `SYS-12` | **Closed** | `2dfcb71` (PR #20, merge `d8a7b95`) | Mandatory sanitized-error assertion rule added for all malformed-input negative tests & `GlobalExceptionHandler` review guideline |
 | **`DEF-03`** | **`RES-28`** | Muhammet Topcu | Genuine Defect | Medium | Concurrency / State Integrity (`SYS-10`, `REV-03`) | `SYS-10`, `REV-03`, `UR-03` | **Fixed (Pending Merge)** | `2c06018` (`feat/RES-19-def03-and-change-log`) | Mandatory `PESSIMISTIC_WRITE` lock (`findByIdForUpdate`) + concurrency regression rule for all read-check-write state transitions (incl. `CR-01`) |
 
@@ -18,11 +18,37 @@
 
 ## 2. Detailed Defect Records
 
-### DEF-01 — *(Reserved for Emir Karaduman — `RES-17`)*
-* **Jira Bug Key:** *TBD*
-* **Status:** Open (Day 5 entry pending)
-* **Owner:** Emir Karaduman
-* *To be completed upon Integration Test #1 / concurrency verification.*
+### DEF-01 — Overlength `X-User-Id` Header (>64 Chars) Causes HTTP `500 DataIntegrityViolationException` on `POST /api/reservations`
+- **Jira Bug Key:** `RES-29` (`Bug`, linked to `RES-17`, Status: `Done`)
+- **Discovery Date:** 2026-12-25 (Day 5)
+- **Discovered & Fixed By:** Emir Karaduman (`RES-17`)
+- **Classification:** Genuine Defect (caught during Integration Test #1 boundary/negative verification)
+- **Severity:** High
+- **Category:** Input Validation / Persistence Integrity (`SYS-03`, `NFR-04`)
+- **Affected Requirements:** `SYS-03` (Reservation creation validation & persistence), `NFR-04` (Sanitized `ApiError` responses and deterministic `4xx` handling for invalid client inputs)
+
+#### Symptom
+Sending `POST /api/reservations` with an `X-User-Id` header longer than 64 characters (e.g., 65 characters) bypassed service-layer authentication/input validation, acquired a `PESSIMISTIC_WRITE` row lock on the room, and failed on database `INSERT` with SQLState `22001` (`Value too long for column "USER_ID CHARACTER VARYING(64)"`), returning HTTP `500 Internal Server Error` instead of `400 Bad Request`.
+
+#### Discovery Method
+Automated end-to-end negative boundary test `ReservationBookingConcurrencyIntegrationTest.shouldRejectOverlengthUserIdHeaderWithBadRequestInsteadOfInternalServerError` (`@SpringBootTest` + `MockMvc`), executed locally via `.\mvnw.cmd test -Dtest=ReservationBookingConcurrencyIntegrationTest`.
+- **Pre-Fix Reproduction Evidence:** `docs/evidence/def01-reproduction.txt` (`Tests run: 5, Failures: 1` on line 251: `Status expected:<400> but was:<500>`).
+
+#### Root Cause
+`Reservation.userId` is constrained at the JPA/database schema level with `@Column(name = "user_id", nullable = false, length = 64)`, whereas `ReservationService.authenticateCaller(...)` only checked `rawUserId == null || rawUserId.isBlank()` without enforcing the 64-character upper bound. Oversized identifiers therefore reached `reservationRepository.save(...)` after lock acquisition and triggered an unhandled `DataIntegrityViolationException`.
+
+#### Resolution
+Added `public static final int MAX_USER_ID_LENGTH = 64` to `src/main/java/com/campus/reservation/service/ReservationService.java` and enforced `trimmedUserId.length() > MAX_USER_ID_LENGTH` inside `authenticateCaller(...)`, rejecting overlength headers with `BadRequestException("User ID must not exceed 64 characters.")` (`400 Bad Request`) prior to acquiring the room lock or touching the database.
+
+#### Verification & Regression Evidence
+- **Fix Commit:** `69a37d2` (branch `fix/RES-29-def01-userid-length`, merged into `main` via Merge Commit after Samet's peer review).
+- **Regression Test:** `ReservationBookingConcurrencyIntegrationTest.shouldRejectOverlengthUserIdHeaderWithBadRequestInsteadOfInternalServerError` asserts `status().isBadRequest()`, `$.status == 400`, zero leaked internal tokens (`java.lang`, `Exception`, `com.campus` per `DEF-02` standard), and `reservationRepository.count() == 0`.
+- **Full Suite Pass Log:** `docs/evidence/it1-pass.txt` (`Tests run: 102, Failures: 0, Errors: 0, BUILD SUCCESS`).
+
+#### Concrete Preventive Action (Process / Test Policy Change)
+To prevent schema-truncation `500` errors on write endpoints, **`DEF-01` introduces two project standards** effective from Day 5 onward:
+1. **Schema-to-Service Length Mirroring (Implementation Rule):** Every `@Column(length = N)` constraint on persisted entities (`Reservation`, `Room`) must have an explicit matching service-layer length check executed **before** acquiring database locks or invoking `repository.save(...)`.
+2. **Overlength Boundary Negative Testing (Test Standard):** Write-endpoint integration tests (`POST`, `PATCH`) must include at least one `N + 1` overlength boundary case paired with `DEF-02` error-sanitization assertions.
 
 ---
 

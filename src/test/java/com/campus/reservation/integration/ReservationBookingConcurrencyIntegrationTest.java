@@ -237,6 +237,26 @@ class ReservationBookingConcurrencyIntegrationTest {
         assertThat(reservationRepository.count()).isZero();
     }
 
+    @Test
+    void shouldRejectOverlengthUserIdHeaderWithBadRequestInsteadOfInternalServerError() throws Exception {
+        LocalDateTime start = tomorrow.atTime(17, 0);
+        LocalDateTime end = tomorrow.atTime(18, 0);
+        String overlengthUserId = "u".repeat(65);
+
+        mockMvc.perform(post("/api/reservations")
+                        .header("X-User-Id", overlengthUserId)
+                        .header("X-User-Role", "STUDENT")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(bookingJson(activeRoom.getId(), start, end)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(content().string(not(containsString("java.lang"))))
+                .andExpect(content().string(not(containsString("Exception"))))
+                .andExpect(content().string(not(containsString("com.campus"))));
+
+        assertThat(reservationRepository.count()).isZero();
+    }
+
     private List<Integer> executeConcurrentBookingBurst(java.util.function.IntFunction<String> payloadFactory)
             throws Exception {
         ExecutorService executor = Executors.newFixedThreadPool(CONCURRENT_THREADS);
