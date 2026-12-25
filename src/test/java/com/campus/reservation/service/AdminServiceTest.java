@@ -109,7 +109,7 @@ class AdminServiceTest {
         Room lab = new Room("LAB-201", "AI Lab", RoomType.LABORATORY, 20, true);
         ReflectionTestUtils.setField(lab, "id", 3L);
 
-        when(roomRepository.findById(3L)).thenReturn(Optional.of(lab));
+        when(roomRepository.findByIdForUpdate(3L)).thenReturn(Optional.of(lab));
         when(roomRepository.save(lab)).thenReturn(lab);
 
         RoomResponse response = adminService.updateRoomStatus(3L, false, "admin-01", "ADMIN");
@@ -126,7 +126,7 @@ class AdminServiceTest {
                 .isInstanceOf(BadRequestException.class);
         verifyNoInteractions(roomRepository);
 
-        when(roomRepository.findById(999L)).thenReturn(Optional.empty());
+        when(roomRepository.findByIdForUpdate(999L)).thenReturn(Optional.empty());
         assertThatThrownBy(() -> adminService.updateRoomStatus(999L, false, "admin-01", "ADMIN"))
                 .isInstanceOf(ResourceNotFoundException.class);
     }
