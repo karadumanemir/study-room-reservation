@@ -74,7 +74,7 @@ public class AdminService {
             throw new BadRequestException(ACTIVE_FLAG_REQUIRED_MESSAGE);
         }
 
-        Room room = roomRepository.findById(roomId)
+        Room room = roomRepository.findByIdForUpdate(roomId)
                 .orElseThrow(() -> new ResourceNotFoundException("Room not found with id: " + roomId));
 
         room.setActive(active);
