@@ -25,6 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class ReservationService {
 
     private static final String MISSING_AUTH_HEADERS_MESSAGE = "Missing or blank authentication headers";
+    public static final int MAX_USER_ID_LENGTH = 64;
 
     private final RoomRepository roomRepository;
     private final ReservationRepository reservationRepository;
@@ -89,6 +90,11 @@ public class ReservationService {
             throw new ForbiddenException(MISSING_AUTH_HEADERS_MESSAGE);
         }
 
+        String trimmedUserId = rawUserId.trim();
+        if (trimmedUserId.length() > MAX_USER_ID_LENGTH) {
+            throw new BadRequestException("User ID must not exceed " + MAX_USER_ID_LENGTH + " characters.");
+        }
+
         UserRole role;
         try {
             role = UserRole.valueOf(rawUserRole.trim().toUpperCase(Locale.ROOT));
@@ -96,7 +102,7 @@ public class ReservationService {
             throw new BadRequestException("Invalid user role: " + rawUserRole);
         }
 
-        return new CallerIdentity(rawUserId.trim(), role);
+        return new CallerIdentity(trimmedUserId, role);
     }
 
     private record CallerIdentity(String userId, UserRole role) {
