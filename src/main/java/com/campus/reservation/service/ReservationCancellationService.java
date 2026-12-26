@@ -9,6 +9,7 @@ import com.campus.reservation.exception.ForbiddenException;
 import com.campus.reservation.exception.ResourceNotFoundException;
 import com.campus.reservation.repository.ReservationRepository;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.Locale;
 import java.util.Objects;
@@ -25,6 +26,7 @@ public class ReservationCancellationService {
     private static final String MISSING_AUTH_HEADERS_MESSAGE = "Missing or blank authentication headers";
     private static final String UNAUTHORIZED_CANCELLATION_MESSAGE =
             "You are not authorized to cancel this reservation";
+    private static final Duration STUDENT_CANCELLATION_CUTOFF = Duration.ofMinutes(15);
 
     private final ReservationRepository reservationRepository;
     private final Clock clock;
@@ -48,11 +50,7 @@ public class ReservationCancellationService {
 
         authorizeCancellation(caller, reservation);
         ensureCancellableState(reservation);
-
-        if (caller.role() == UserRole.STUDENT
-                && LocalDateTime.now(clock).isAfter(reservation.getStartTime().minusMinutes(15))) {
-            throw new ConflictException("Students cannot cancel a reservation within 15 minutes of its start time");
-        }
+        enforceStudentCancellationCutoff(caller, reservation);
 
         reservation.setStatus(ReservationStatus.CANCELLED);
         return reservationRepository.save(reservation);
@@ -83,6 +81,18 @@ public class ReservationCancellationService {
         if (!ReservationOverlapValidator.ACTIVE_STATUSES.contains(reservation.getStatus())) {
             throw new ConflictException(
                     "Reservation cannot be cancelled from status: " + reservation.getStatus()
+            );
+        }
+    }
+
+    private void enforceStudentCancellationCutoff(CallerIdentity caller, Reservation reservation) {
+        if (caller.role() != UserRole.STUDENT) {
+            return;
+        }
+        LocalDateTime cutoffTime = reservation.getStartTime().minus(STUDENT_CANCELLATION_CUTOFF);
+        if (LocalDateTime.now(clock).isAfter(cutoffTime)) {
+            throw new ConflictException(
+                    "Students cannot cancel a reservation within 15 minutes of its start time"
             );
         }
     }

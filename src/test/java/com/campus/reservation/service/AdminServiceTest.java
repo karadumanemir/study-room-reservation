@@ -13,6 +13,7 @@ import com.campus.reservation.domain.RoomType;
 import com.campus.reservation.dto.AdminReservationResponse;
 import com.campus.reservation.dto.RoomResponse;
 import com.campus.reservation.exception.BadRequestException;
+import com.campus.reservation.exception.ConflictException;
 import com.campus.reservation.exception.ForbiddenException;
 import com.campus.reservation.exception.ResourceNotFoundException;
 import com.campus.reservation.repository.ReservationRepository;
@@ -129,5 +130,65 @@ class AdminServiceTest {
         when(roomRepository.findByIdForUpdate(999L)).thenReturn(Optional.empty());
         assertThatThrownBy(() -> adminService.updateRoomStatus(999L, false, "admin-01", "ADMIN"))
                 .isInstanceOf(ResourceNotFoundException.class);
+    }
+
+    @Test
+    void shouldApproveAndRejectPendingReservationViaPessimisticLock() {
+        Reservation pendingForApprove = new Reservation(
+                3L, "student-01", TEST_DATE.atTime(10, 0), TEST_DATE.atTime(11, 0),
+                ReservationStatus.PENDING_APPROVAL
+        );
+        pendingForApprove.setId(50L);
+        when(reservationRepository.findByIdForUpdate(50L)).thenReturn(Optional.of(pendingForApprove));
+        when(reservationRepository.save(pendingForApprove)).thenReturn(pendingForApprove);
+
+        AdminReservationResponse approved = adminService.approveReservation(50L, "admin-01", "ADMIN");
+        assertThat(approved.id()).isEqualTo(50L);
+        assertThat(approved.status()).isEqualTo(ReservationStatus.CONFIRMED);
+
+        Reservation pendingForReject = new Reservation(
+                3L, "student-02", TEST_DATE.atTime(12, 0), TEST_DATE.atTime(13, 0),
+                ReservationStatus.PENDING_APPROVAL
+        );
+        pendingForReject.setId(51L);
+        when(reservationRepository.findByIdForUpdate(51L)).thenReturn(Optional.of(pendingForReject));
+        when(reservationRepository.save(pendingForReject)).thenReturn(pendingForReject);
+
+        AdminReservationResponse rejected = adminService.rejectReservation(51L, "admin-01", "ADMIN");
+        assertThat(rejected.id()).isEqualTo(51L);
+        assertThat(rejected.status()).isEqualTo(ReservationStatus.REJECTED);
+    }
+
+    @Test
+    void shouldRejectNonAdminAndMissingHeadersOnApproveAndReject() {
+        assertThatThrownBy(() -> adminService.approveReservation(50L, "student-01", "STUDENT"))
+                .isInstanceOf(ForbiddenException.class);
+        assertThatThrownBy(() -> adminService.rejectReservation(50L, null, "ADMIN"))
+                .isInstanceOf(ForbiddenException.class);
+        assertThatThrownBy(() -> adminService.approveReservation(50L, "admin-01", "GUEST"))
+                .isInstanceOf(BadRequestException.class);
+
+        verifyNoInteractions(reservationRepository, roomRepository);
+    }
+
+    @Test
+    void shouldThrowNotFoundAndConflictForMissingOrNonPendingReservationsOnDecision() {
+        when(reservationRepository.findByIdForUpdate(999L)).thenReturn(Optional.empty());
+        assertThatThrownBy(() -> adminService.approveReservation(999L, "admin-01", "ADMIN"))
+                .isInstanceOf(ResourceNotFoundException.class);
+        assertThatThrownBy(() -> adminService.rejectReservation(999L, "admin-01", "ADMIN"))
+                .isInstanceOf(ResourceNotFoundException.class);
+
+        Reservation confirmed = new Reservation(
+                3L, "student-01", TEST_DATE.atTime(14, 0), TEST_DATE.atTime(15, 0),
+                ReservationStatus.CONFIRMED
+        );
+        confirmed.setId(60L);
+        when(reservationRepository.findByIdForUpdate(60L)).thenReturn(Optional.of(confirmed));
+
+        assertThatThrownBy(() -> adminService.approveReservation(60L, "admin-01", "ADMIN"))
+                .isInstanceOf(ConflictException.class);
+        assertThatThrownBy(() -> adminService.rejectReservation(60L, "admin-01", "ADMIN"))
+                .isInstanceOf(ConflictException.class);
     }
 }

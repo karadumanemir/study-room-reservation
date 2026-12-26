@@ -85,23 +85,20 @@ public class AdminService {
 
     @Transactional
     public AdminReservationResponse approveReservation(Long reservationId, String userId, String userRole) {
-        requireAdmin(userId, userRole);
-
-        Reservation reservation = reservationRepository.findByIdForUpdate(reservationId)
-                .orElseThrow(() -> new ResourceNotFoundException("Reservation not found with id: " + reservationId));
-
-        if (reservation.getStatus() != ReservationStatus.PENDING_APPROVAL) {
-            throw new ConflictException(
-                    "Only PENDING_APPROVAL reservations can be approved; current status: " + reservation.getStatus()
-            );
-        }
-
-        reservation.setStatus(ReservationStatus.CONFIRMED);
-        return AdminReservationResponse.from(reservationRepository.save(reservation));
+        return decidePendingReservation(reservationId, userId, userRole, ReservationStatus.CONFIRMED);
     }
 
     @Transactional
     public AdminReservationResponse rejectReservation(Long reservationId, String userId, String userRole) {
+        return decidePendingReservation(reservationId, userId, userRole, ReservationStatus.REJECTED);
+    }
+
+    private AdminReservationResponse decidePendingReservation(
+            Long reservationId,
+            String userId,
+            String userRole,
+            ReservationStatus targetStatus
+    ) {
         requireAdmin(userId, userRole);
 
         Reservation reservation = reservationRepository.findByIdForUpdate(reservationId)
@@ -109,11 +106,12 @@ public class AdminService {
 
         if (reservation.getStatus() != ReservationStatus.PENDING_APPROVAL) {
             throw new ConflictException(
-                    "Only PENDING_APPROVAL reservations can be rejected; current status: " + reservation.getStatus()
+                    "Only PENDING_APPROVAL reservations can transition to " + targetStatus
+                            + "; current status: " + reservation.getStatus()
             );
         }
 
-        reservation.setStatus(ReservationStatus.REJECTED);
+        reservation.setStatus(targetStatus);
         return AdminReservationResponse.from(reservationRepository.save(reservation));
     }
 
