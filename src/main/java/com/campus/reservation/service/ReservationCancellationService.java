@@ -8,7 +8,9 @@ import com.campus.reservation.exception.ConflictException;
 import com.campus.reservation.exception.ForbiddenException;
 import com.campus.reservation.exception.ResourceNotFoundException;
 import com.campus.reservation.repository.ReservationRepository;
+import java.time.Clock;
 import java.util.Locale;
+import java.util.Objects;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,9 +26,12 @@ public class ReservationCancellationService {
             "You are not authorized to cancel this reservation";
 
     private final ReservationRepository reservationRepository;
+    private final Clock clock;
 
-    public ReservationCancellationService(ReservationRepository reservationRepository) {
-        this.reservationRepository = reservationRepository;
+    public ReservationCancellationService(ReservationRepository reservationRepository, Clock clock) {
+        this.reservationRepository = Objects.requireNonNull(
+                reservationRepository, "ReservationRepository must not be null.");
+        this.clock = Objects.requireNonNull(clock, "Clock must not be null.");
     }
 
     /**

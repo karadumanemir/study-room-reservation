@@ -55,12 +55,18 @@ class ReservationOverlapValidatorTest {
     }
 
     @Test
+    void shouldIncludeConfirmedAndPendingApprovalAsActiveBlockingStatuses() {
+        assertThat(ReservationOverlapValidator.ACTIVE_STATUSES)
+                .containsExactly(ReservationStatus.CONFIRMED, ReservationStatus.PENDING_APPROVAL);
+    }
+
+    @Test
     void shouldThrowConflictExceptionWhenActiveOverlappingReservationExists() {
         LocalDateTime start = TEST_DATE.atTime(10, 30);
         LocalDateTime end = TEST_DATE.atTime(11, 30);
 
         when(reservationRepository.existsOverlappingReservation(
-                1L, start, end, List.of(ReservationStatus.CONFIRMED)))
+                1L, start, end, List.of(ReservationStatus.CONFIRMED, ReservationStatus.PENDING_APPROVAL)))
                 .thenReturn(true);
 
         assertThatThrownBy(() -> overlapValidator.validateNoOverlap(1L, start, end))
@@ -74,13 +80,13 @@ class ReservationOverlapValidatorTest {
         LocalDateTime end = TEST_DATE.atTime(12, 0);
 
         when(reservationRepository.existsOverlappingReservation(
-                1L, start, end, List.of(ReservationStatus.CONFIRMED)))
+                1L, start, end, List.of(ReservationStatus.CONFIRMED, ReservationStatus.PENDING_APPROVAL)))
                 .thenReturn(false);
 
         assertThatCode(() -> overlapValidator.validateNoOverlap(1L, start, end))
                 .doesNotThrowAnyException();
 
         verify(reservationRepository).existsOverlappingReservation(
-                1L, start, end, List.of(ReservationStatus.CONFIRMED));
+                1L, start, end, List.of(ReservationStatus.CONFIRMED, ReservationStatus.PENDING_APPROVAL));
     }
 }

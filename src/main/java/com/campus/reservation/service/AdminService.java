@@ -81,6 +81,14 @@ public class AdminService {
         return RoomResponse.from(roomRepository.save(room));
     }
 
+    public AdminReservationResponse approveReservation(Long reservationId, String userId, String userRole) {
+        throw new UnsupportedOperationException("CR-01 not implemented yet");
+    }
+
+    public AdminReservationResponse rejectReservation(Long reservationId, String userId, String userRole) {
+        throw new UnsupportedOperationException("CR-01 not implemented yet");
+    }
+
     private void requireAdmin(String rawUserId, String rawUserRole) {
         if (rawUserId == null || rawUserId.isBlank() || rawUserRole == null || rawUserRole.isBlank()) {
             throw new ForbiddenException(MISSING_AUTH_HEADERS_MESSAGE);

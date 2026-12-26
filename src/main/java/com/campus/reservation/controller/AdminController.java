@@ -51,4 +51,22 @@ public class AdminController {
         Boolean active = (request != null) ? request.active() : null;
         return adminService.updateRoomStatus(id, active, userId, userRole);
     }
+
+    @PatchMapping("/reservations/{id}/approve")
+    public AdminReservationResponse approveReservation(
+            @PathVariable Long id,
+            @RequestHeader(value = "X-User-Id", required = false) String userId,
+            @RequestHeader(value = "X-User-Role", required = false) String userRole
+    ) {
+        return adminService.approveReservation(id, userId, userRole);
+    }
+
+    @PatchMapping("/reservations/{id}/reject")
+    public AdminReservationResponse rejectReservation(
+            @PathVariable Long id,
+            @RequestHeader(value = "X-User-Id", required = false) String userId,
+            @RequestHeader(value = "X-User-Role", required = false) String userRole
+    ) {
+        return adminService.rejectReservation(id, userId, userRole);
+    }
 }
