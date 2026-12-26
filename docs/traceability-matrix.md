@@ -81,8 +81,8 @@
 
 | CR ID | Candidate Scope | Open Question | Target Artifacts | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **`CR-01`** | Laboratory approval workflow activating `ReservationStatus.PENDING_APPROVAL` and/or daily booking quota (`CAND-13`) | `OQ-01` (Open) | `docs/change-log.md`, `TDD-6`, `SRS.md` §6.3 & §8.1.5 | Watchlist — Pending Day 5 Simulated Client Checkpoint |
-| **`CR-02`** | Pre-start student cancellation cutoff window while preserving `ADMIN` override | `OQ-02` (Open) | `docs/change-log.md`, `TDD-6`, `SRS.md` §6.3 & §8.1.5 | Watchlist — Pending Day 5 Simulated Client Checkpoint |
+| **`CR-01`** | Laboratory approval workflow activating `PENDING_APPROVAL` and adding `REJECTED` + `ADMIN` approve/reject endpoints | `OQ-01` (Closed) | `docs/change-log.md`, `docs/client-cr-feedback.md`, `TDD-6` (`RES-14`), `SRS.md` v1.1 §6.3, §8.1.1–8.1.5 | Implemented & Verified (`TDD-6` / `RES-14` — PR pending merge) |
+| **`CR-02`** | Student 15-minute pre-start cancellation cutoff via `Clock` (`409` inside cutoff) with `ADMIN` override | `OQ-02` (Closed) | `docs/change-log.md`, `docs/client-cr-feedback.md`, `TDD-6` (`RES-14`), `SRS.md` v1.1 §6.3–6.4, §8.1.5 | Implemented & Verified (`TDD-6` / `RES-14` — PR pending merge) |
 
 ---
 
@@ -97,11 +97,11 @@
 | **`TDD-3`** (`SYS-05`, `SYS-06`, `SYS-07`) | `RES-7` / Samet Küçük / PR #11 (`a7e74f8`) | `1f42e55` — `docs/evidence/tdd/tdd3-red.txt` (`46,162 B`, UTF-8, `Tests run: 20, Failures: 7, Errors: 9`, `BUILD FAILURE`; archived in `c74f1cc`) | `e3bbed8` — `docs/evidence/tdd/tdd3-green.txt` (`13,207 B`, UTF-8, `Tests run: 20, Failures: 0, Errors: 0`, `BUILD SUCCESS`; archived in `c74f1cc`) | `fd54d1d` — `docs/evidence/tdd/tdd3-refactor.txt` (`13,366 B`, UTF-8, `Tests run: 24, Failures: 0, Errors: 0`, `BUILD SUCCESS`) | Verified on `main` (`v0.1.0`) |
 | **`TDD-4`** (`SYS-08`, `SYS-12`, `SYS-07`, `NFR-04`) | `RES-10` / Samet Küçük / PR #14 (`d5accff`) | `9b9b1f8` — `docs/evidence/tdd/tdd4-red.txt` (`29,716 B`, UTF-8, `Tests run: 66, Failures: 7, Errors: 0`, `BUILD FAILURE`) | `f1272b6` — `docs/evidence/tdd/tdd4-green.txt` (`22,742 B`, UTF-8, `Tests run: 66, Failures: 0, Errors: 0`, `BUILD SUCCESS`) | `a04cba4` — `docs/evidence/tdd/tdd4-refactor.txt` (`22,858 B`, UTF-8, `Tests run: 72, Failures: 0, Errors: 0`, `BUILD SUCCESS`) | Verified on `main` (`v0.1.0`) |
 | **`TDD-5`** (`SYS-09`, `SYS-10`, `SYS-11`, `NFR-04`) | `RES-8` / Muhammet Topcu / PR #10 (`3cffe16`) | `ff92f13` — `docs/evidence/tdd/tdd5-red.txt` (`28,212 B`, UTF-8, `Tests run: 21, Failures: 21, Errors: 0`, `BUILD FAILURE`) | `4a36916` — `docs/evidence/tdd/tdd5-green.txt` (`14,362 B`, UTF-8, `Tests run: 25, Failures: 0, Errors: 0`, `BUILD SUCCESS`) | `8e5813c` (100% JaCoCo line & branch coverage on cancellation classes); no separate refactor log file committed | Verified on `main` (`v0.1.0`) |
-| **`TDD-6`** (`CR-01`, `CR-02`) | TBD (Day 5) / Muhammet Topcu / Pending | Planned Day 6 | Planned Day 6 | Planned Day 6 | Planned Day 6 (`v0.2.0`) |
+| **`TDD-6`** (`CR-01`, `CR-02`) | `RES-14` / Muhammet Topcu / PR pending merge | `30ce630` — `docs/evidence/tdd/tdd6-red.txt` (`65,376 B`, UTF-8, `Tests run: 57, Failures: 13, Errors: 1`, `BUILD FAILURE`) | `e0ac564` — `docs/evidence/tdd/tdd6-green.txt` (`141,968 B`, UTF-8, `Tests run: 120, Failures: 0, Errors: 0`, JaCoCo >=80% PASS, `BUILD SUCCESS`) | Refactor commit on `feat/RES-14-tdd6-cr01-cr02` — `docs/evidence/tdd/tdd6-refactor.txt` (`73,097 B`, UTF-8, `Tests run: 123, Failures: 0, Errors: 0`, JaCoCo >=80% PASS, `BUILD SUCCESS`) | Verified on branch (PR pending merge for `v0.2.0`) |
 
 ---
 
-## 3. Merged Pull Requests (`PR #1`–`PR #17`) & Release Tag Tracking
+## 3. Merged Pull Requests (`PR #1`–`PR #26`) & Release Tag Tracking
 
 ### 3.1 Pull Requests Merged to `main` (Merge Commit Only — `ORG-01`)
 
@@ -124,6 +124,15 @@
 | **#15** | `ea97907` | 2026-12-24 | `RES-6` | `feat/RES-6-create-reservation` | `POST /api/reservations`: `ReservationController`, `CreateReservationRequest`, `ReservationResponse`, `ReservationService`, unit & integration tests |
 | **#16** | `ee48d78` | 2026-12-24 | `RES-13` | `feat/RES-13-traceability-matrix` | `docs/traceability-matrix.md` `v1.0-draft`, `docs/api-contract.md` sync, `TDD-1`/`3`/`5` audit |
 | **#17** | `214f903` | 2026-12-24 | `RES-9` | `feat/RES-9-concurrency` | `TDD-2`: `@Transactional` + `PESSIMISTIC_WRITE` (`lockActiveRoom`), `ReservationConcurrencyIntegrationTest`, `tdd2-red/green/refactor.txt` |
+| **#18** | `b74de14` | 2026-12-24 | `RES-13` | `feat/RES-13-traceability-v010` | Completed `docs/traceability-matrix.md` `v1.0` & synced `SRS.md` header with `v0.1.0` tag |
+| **#19** | `31272ca` | 2026-12-24 | `RES-2` | `docs/day4-kanban-metrics-improvement-1` | Day 4 Kanban flow metrics baseline, Jira snapshot/export, and Process Improvement #1 |
+| **#20** | `d8a7b95` | 2026-12-25 | `RES-18` | `feat/RES-18-integration-test-2` | Integration Test #2, `DEF-02` sanitized `400` error fix (`GlobalExceptionHandler`), `AdminService` row-lock alignment |
+| **#21** | `933b4ee` | 2026-12-25 | `RES-19` | `feat/RES-19-integration-test-3` | Integration Test #3 (`ReservationCancellationEndToEndIntegrationTest` + `it3-pass.txt`) |
+| **#22** | `03910ee` | 2026-12-25 | `RES-18` | `feat/RES-18-defect-log-and-client-cr` | `docs/defect-log.md` (`DEF-02` / `RES-27`) and `docs/client-cr-feedback.md` (`CR-01`/`CR-02`) |
+| **#23** | `b7d3309` | 2026-12-25 | `RES-17` | `feat/RES-17-integration-test-1` | Integration Test #1 (`ReservationBookingConcurrencyIntegrationTest` + `it1-pass.txt`, 10-thread bursts) |
+| **#24** | `65f8cc8` | 2026-12-25 | `RES-19` / `RES-28` | `feat/RES-19-def03-and-change-log` | `DEF-03` concurrent cancellation lock fix (`2c06018`), `docs/defect-log.md`, `docs/change-log.md` (`CR-01`/`CR-02`) |
+| **#25** | `6143959` | 2026-12-25 | `RES-29` | `fix/RES-29-def01-userid-length` | `DEF-01` `X-User-Id` max length (64 chars) validation & `docs/defect-log.md` record |
+| **#26** | `06230c6` | 2026-12-26 | `RES-15` | `feat/RES-15-nfr-health-jacoco` | Health/safe logging, `jacoco-check >= 80%` CI gate (`clean verify`), `NfrVerificationIntegrationTest`, `scripts/verify-nfrs.ps1` |
 
 ### 3.2 Release Tag Tracking
 
@@ -155,3 +164,4 @@
 | :--- | :--- | :--- | :--- | :--- |
 | `1.0-draft` | 2026-12-24 | Muhammet Topcu | Created initial Traceability Matrix baseline (`UR-01`–`06`, `SYS-01`–`12`, `NFR-01`–`04`, `ORG-01`–`06`, `CR-01`–`02` watchlist), audited `docs/evidence/tdd/` logs in place (`TDD-1`, `TDD-3`, `TDD-5`), indexed merged PR #1–#13, and recorded open `v0.1.0` gaps. | `RES-13` |
 | `1.0` | 2026-12-24 | Muhammet Topcu | Completed `v0.1.0` MVP traceability: integrated PR #14 (`RES-10` / `TDD-4`), PR #15 (`RES-6` `POST` endpoint), PR #16 (`RES-13` v1), PR #17 (`RES-9` / `TDD-2`), audited `tdd2`/`tdd4` logs, and recorded annotated release tag `v0.1.0` (`214f903ea5de5d41d4aaf26a47b37b19680909d6`). | `RES-13` / `v0.1.0` |
+| `1.1` | 2026-12-26 | Muhammet Topcu | Enacted `CR-01` & `CR-02` traceability (`TDD-6` / `RES-14`: Red `30ce630`, Green `e0ac564`, Refactor, `123/123` passing + JaCoCo >=80% PASS), indexed merged PR #18–#26, and recorded `OQ-01`/`OQ-02` closure. | `RES-14` / `TDD-6` |

@@ -268,7 +268,12 @@ class NfrVerificationIntegrationTest {
                 // PATCH /api/admin/rooms/{id}/status by STUDENT or missing/blank headers
                 sendPatch(baseUrl("/api/admin/rooms/" + room.getId() + "/status"), toggleBody, "owner-student", "STUDENT"),
                 sendPatch(baseUrl("/api/admin/rooms/" + room.getId() + "/status"), toggleBody, null, null),
-                sendPatch(baseUrl("/api/admin/rooms/" + room.getId() + "/status"), toggleBody, "admin-01", "")
+                sendPatch(baseUrl("/api/admin/rooms/" + room.getId() + "/status"), toggleBody, "admin-01", ""),
+                // PATCH /api/admin/reservations/{id}/approve and /reject (CR-01) by STUDENT or missing headers
+                sendPatch(baseUrl("/api/admin/reservations/" + booking.getId() + "/approve"), "", "owner-student", "STUDENT"),
+                sendPatch(baseUrl("/api/admin/reservations/" + booking.getId() + "/approve"), "", null, null),
+                sendPatch(baseUrl("/api/admin/reservations/" + booking.getId() + "/reject"), "", "owner-student", "STUDENT"),
+                sendPatch(baseUrl("/api/admin/reservations/" + booking.getId() + "/reject"), "", null, null)
         );
 
         int forbiddenCount = 0;

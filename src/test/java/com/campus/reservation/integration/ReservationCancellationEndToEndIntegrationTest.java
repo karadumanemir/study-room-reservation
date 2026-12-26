@@ -178,7 +178,7 @@ class ReservationCancellationEndToEndIntegrationTest {
         LocalDateTime start = tomorrow.atTime(14, 0);
         LocalDateTime end = tomorrow.atTime(15, 0);
 
-        Long bookingId = createBooking(labRoom.getId(), start, end, "student-01", "STUDENT");
+        Long bookingId = createBooking(labRoom.getId(), start, end, "student-01", "STUDENT", "PENDING_APPROVAL");
 
         mockMvc.perform(get("/api/rooms/available")
                         .param("date", tomorrow.toString())
@@ -209,7 +209,7 @@ class ReservationCancellationEndToEndIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[*].code", hasItem("LAB-301")));
 
-        Long newBookingId = createBooking(labRoom.getId(), start, end, "student-03", "STUDENT");
+        Long newBookingId = createBooking(labRoom.getId(), start, end, "student-03", "STUDENT", "PENDING_APPROVAL");
         assertThat(newBookingId).isNotEqualTo(bookingId);
 
         mockMvc.perform(get("/api/admin/reservations")
@@ -380,7 +380,7 @@ class ReservationCancellationEndToEndIntegrationTest {
         LocalDateTime start = tomorrow.atTime(15, 0);
         LocalDateTime end = tomorrow.atTime(16, 0);
 
-        Long bookingId = createBooking(labRoom.getId(), start, end, "student-01", "STUDENT");
+        Long bookingId = createBooking(labRoom.getId(), start, end, "student-01", "STUDENT", "PENDING_APPROVAL");
 
         mockMvc.perform(patch("/api/admin/rooms/{id}/status", labRoom.getId())
                         .header("X-User-Id", "admin-01")
@@ -390,16 +390,16 @@ class ReservationCancellationEndToEndIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.active").value(false));
 
-        // Existing CONFIRMED reservation must be preserved for admin review (REV-01).
+        // Existing PENDING_APPROVAL lab reservation must be preserved for admin review (REV-01, CR-01).
         mockMvc.perform(get("/api/admin/reservations")
                         .header("X-User-Id", "admin-01")
                         .header("X-User-Role", "ADMIN")
                         .param("roomId", labRoom.getId().toString())
-                        .param("status", "CONFIRMED"))
+                        .param("status", "PENDING_APPROVAL"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].id").value(bookingId))
-                .andExpect(jsonPath("$[0].status").value("CONFIRMED"));
+                .andExpect(jsonPath("$[0].status").value("PENDING_APPROVAL"));
 
         mockMvc.perform(delete("/api/reservations/{id}", bookingId)
                         .header("X-User-Id", "admin-01")
@@ -439,7 +439,7 @@ class ReservationCancellationEndToEndIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[*].code", hasItem("LAB-301")));
 
-        createBooking(labRoom.getId(), start, end, "student-02", "STUDENT");
+        createBooking(labRoom.getId(), start, end, "student-02", "STUDENT", "PENDING_APPROVAL");
     }
 
     @Test
@@ -549,6 +549,17 @@ class ReservationCancellationEndToEndIntegrationTest {
             String userId,
             String userRole
     ) throws Exception {
+        return createBooking(roomId, startTime, endTime, userId, userRole, "CONFIRMED");
+    }
+
+    private Long createBooking(
+            Long roomId,
+            LocalDateTime startTime,
+            LocalDateTime endTime,
+            String userId,
+            String userRole,
+            String expectedStatus
+    ) throws Exception {
         MvcResult result = mockMvc.perform(post("/api/reservations")
                         .header("X-User-Id", userId)
                         .header("X-User-Role", userRole)
@@ -556,7 +567,7 @@ class ReservationCancellationEndToEndIntegrationTest {
                         .content(bookingJson(roomId, startTime, endTime)))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").isNumber())
-                .andExpect(jsonPath("$.status").value("CONFIRMED"))
+                .andExpect(jsonPath("$.status").value(expectedStatus))
                 .andReturn();
 
         Number id = JsonPath.read(result.getResponse().getContentAsString(), "$.id");

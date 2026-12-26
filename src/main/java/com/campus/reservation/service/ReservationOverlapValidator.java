@@ -14,8 +14,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class ReservationOverlapValidator {
 
-    // Single source of truth for blocking statuses (expand here if CR-01 activates PENDING_APPROVAL).
-    public static final List<ReservationStatus> ACTIVE_STATUSES = List.of(ReservationStatus.CONFIRMED);
+    // Single source of truth for active blocking statuses (CONFIRMED + CR-01 PENDING_APPROVAL).
+    public static final List<ReservationStatus> ACTIVE_STATUSES =
+            List.of(ReservationStatus.CONFIRMED, ReservationStatus.PENDING_APPROVAL);
 
     private final ReservationRepository reservationRepository;
 

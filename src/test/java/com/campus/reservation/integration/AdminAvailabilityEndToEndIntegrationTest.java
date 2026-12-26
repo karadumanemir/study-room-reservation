@@ -131,7 +131,8 @@ class AdminAvailabilityEndToEndIntegrationTest {
                         .header("X-User-Role", "STUDENT")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(bookingJson(activeLab.getId(), tomorrow.atTime(14, 0), tomorrow.atTime(15, 0))))
-                .andExpect(status().isCreated());
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.status").value("PENDING_APPROVAL"));
 
         mockMvc.perform(patch("/api/admin/rooms/{id}/status", activeLab.getId())
                         .header("X-User-Id", "admin-01")
@@ -158,12 +159,12 @@ class AdminAvailabilityEndToEndIntegrationTest {
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.status").value(409));
 
-        // Existing confirmed reservation remains preserved per REV-01.
+        // Existing pending laboratory reservation remains preserved per REV-01 and CR-01.
         mockMvc.perform(get("/api/admin/reservations")
                         .header("X-User-Id", "admin-01")
                         .header("X-User-Role", "ADMIN")
                         .param("roomId", activeLab.getId().toString())
-                        .param("status", "CONFIRMED"))
+                        .param("status", "PENDING_APPROVAL"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].userId").value("student-301"));
@@ -190,7 +191,7 @@ class AdminAvailabilityEndToEndIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(bookingJson(activeLab.getId(), tomorrow.atTime(16, 0), tomorrow.atTime(17, 0))))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.status").value("CONFIRMED"));
+                .andExpect(jsonPath("$.status").value("PENDING_APPROVAL"));
     }
 
     @Test

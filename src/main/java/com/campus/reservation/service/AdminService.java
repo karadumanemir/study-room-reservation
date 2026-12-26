@@ -1,11 +1,13 @@
 package com.campus.reservation.service;
 
+import com.campus.reservation.domain.Reservation;
 import com.campus.reservation.domain.ReservationStatus;
 import com.campus.reservation.domain.Room;
 import com.campus.reservation.domain.UserRole;
 import com.campus.reservation.dto.AdminReservationResponse;
 import com.campus.reservation.dto.RoomResponse;
 import com.campus.reservation.exception.BadRequestException;
+import com.campus.reservation.exception.ConflictException;
 import com.campus.reservation.exception.ForbiddenException;
 import com.campus.reservation.exception.ResourceNotFoundException;
 import com.campus.reservation.repository.ReservationRepository;
@@ -79,6 +81,38 @@ public class AdminService {
 
         room.setActive(active);
         return RoomResponse.from(roomRepository.save(room));
+    }
+
+    @Transactional
+    public AdminReservationResponse approveReservation(Long reservationId, String userId, String userRole) {
+        return decidePendingReservation(reservationId, userId, userRole, ReservationStatus.CONFIRMED);
+    }
+
+    @Transactional
+    public AdminReservationResponse rejectReservation(Long reservationId, String userId, String userRole) {
+        return decidePendingReservation(reservationId, userId, userRole, ReservationStatus.REJECTED);
+    }
+
+    private AdminReservationResponse decidePendingReservation(
+            Long reservationId,
+            String userId,
+            String userRole,
+            ReservationStatus targetStatus
+    ) {
+        requireAdmin(userId, userRole);
+
+        Reservation reservation = reservationRepository.findByIdForUpdate(reservationId)
+                .orElseThrow(() -> new ResourceNotFoundException("Reservation not found with id: " + reservationId));
+
+        if (reservation.getStatus() != ReservationStatus.PENDING_APPROVAL) {
+            throw new ConflictException(
+                    "Only PENDING_APPROVAL reservations can transition to " + targetStatus
+                            + "; current status: " + reservation.getStatus()
+            );
+        }
+
+        reservation.setStatus(targetStatus);
+        return AdminReservationResponse.from(reservationRepository.save(reservation));
     }
 
     private void requireAdmin(String rawUserId, String rawUserRole) {

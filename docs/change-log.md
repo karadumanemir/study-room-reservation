@@ -20,8 +20,8 @@
 
 | CR ID | Title | Origin / Prior Open Question | Approval Date | Owner / Jira | Target Release | Status |
 | :---: | :--- | :--- | :---: | :--- | :---: | :--- |
-| **`CR-01`** | Laboratory Reservation Approval Workflow (`PENDING_APPROVAL` & `REJECTED`) | `OQ-01`, `CAND-13`, `docs/client-cr-feedback.md` §2 | `2026-12-25` | Muhammet Topcu (`RES-14` / `TDD-6`) | `v0.2.0` | **Approved — Ready for Day 6 `TDD-6`** |
-| **`CR-02`** | Student 15-Minute Pre-Start Cancellation Cutoff Policy | `OQ-02`, `docs/client-cr-feedback.md` §2 | `2026-12-25` | Muhammet Topcu (`RES-14` / `TDD-6`) | `v0.2.0` | **Approved — Ready for Day 6 `TDD-6`** |
+| **`CR-01`** | Laboratory Reservation Approval Workflow (`PENDING_APPROVAL` & `REJECTED`) | `OQ-01`, `CAND-13`, `docs/client-cr-feedback.md` §2 | `2026-12-25` | Muhammet Topcu (`RES-14` / `TDD-6`) | `v0.2.0` | **Implemented via `TDD-6` (`RES-14` — PR pending merge)** |
+| **`CR-02`** | Student 15-Minute Pre-Start Cancellation Cutoff Policy | `OQ-02`, `docs/client-cr-feedback.md` §2 | `2026-12-25` | Muhammet Topcu (`RES-14` / `TDD-6`) | `v0.2.0` | **Implemented via `TDD-6` (`RES-14` — PR pending merge)** |
 
 ---
 
@@ -75,6 +75,7 @@
 | **`AdminAvailabilityEndToEndIntegrationTest`** | Books `LAB-201` (`RoomType.LABORATORY`) as `student-301` expecting `status = CONFIRMED` (`RES-18`). | Update expectation to `PENDING_APPROVAL` (and verify slot held + admin filter / approval flow). |
 | **`ReservationCancellationEndToEndIntegrationTest`** | Tests #2 & #5 book `LAB-301` (`RoomType.LABORATORY`) as `student-01` using helper `createBooking(...)`, which currently asserts `$.status == "CONFIRMED"` (`RES-19`). | Parameterize expected creation status (`STUDY_ROOM` → `CONFIRMED`, `LABORATORY` for `STUDENT` → `PENDING_APPROVAL`) and verify cancellation of `PENDING_APPROVAL` releases slot. |
 | **`ReservationServiceTest`** | Any `RoomType.LABORATORY` test fixtures expecting `CONFIRMED` for a `STUDENT` caller. | Update `STUDENT` + `LABORATORY` assertion to `PENDING_APPROVAL`; add `ADMIN` + `LABORATORY` → `CONFIRMED` and `STUDY_ROOM` → `CONFIRMED` regression tests. |
+| **`ReservationOverlapValidatorTest`** | Asserted `ACTIVE_STATUSES` contained only `[CONFIRMED]` (`RES-7`). | Updated expected active-status list to `[CONFIRMED, PENDING_APPROVAL]` and added explicit `ACTIVE_STATUSES` assertion. |
 
 > **Unaffected Suite Note:** `ReservationBookingConcurrencyIntegrationTest` (`RES-17`, PR #23) tests `RoomType.STUDY_ROOM` (`SR-101`) exclusively and remains valid without change.
 
@@ -143,3 +144,4 @@ To respect `docs/kanban-policies.md` `v1.1` (single-owner, `<= 1 day` Pre-Slicin
 | Version | Date | Author | Summary of Changes | Related IDs |
 | :--- | :--- | :--- | :--- | :--- |
 | `1.0` | 2026-12-25 | Muhammet Topcu | Created formal Change Log with full technical, API, requirement, UML, risk, and impacted-test analysis for approved `CR-01` and `CR-02` based on `docs/client-cr-feedback.md`. | `RES-19`, `CR-01`, `CR-02` |
+| `1.1` | 2026-12-26 | Muhammet Topcu | Enacted `CR-01` and `CR-02` via `TDD-6` (`RES-14` Red `30ce630` → Green `e0ac564` → Refactor), added `ReservationOverlapValidatorTest` to §2.5 replaced tests table, and synced `SRS.md` v1.1 & `api-contract.md`. | `RES-14`, `TDD-6`, `CR-01`, `CR-02` |
