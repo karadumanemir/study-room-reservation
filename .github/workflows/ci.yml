@@ -23,7 +23,7 @@ jobs:
       - name: Build and run JUnit tests with JaCoCo coverage
         run: |
           chmod +x mvnw
-          ./mvnw -B clean test
+          ./mvnw -B clean verify
 
       - name: Publish JUnit test results (even on failure)
         if: always()
