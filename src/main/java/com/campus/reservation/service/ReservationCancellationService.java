@@ -9,6 +9,7 @@ import com.campus.reservation.exception.ForbiddenException;
 import com.campus.reservation.exception.ResourceNotFoundException;
 import com.campus.reservation.repository.ReservationRepository;
 import java.time.Clock;
+import java.time.LocalDateTime;
 import java.util.Locale;
 import java.util.Objects;
 import org.springframework.stereotype.Service;
@@ -48,6 +49,11 @@ public class ReservationCancellationService {
         authorizeCancellation(caller, reservation);
         ensureCancellableState(reservation);
 
+        if (caller.role() == UserRole.STUDENT
+                && LocalDateTime.now(clock).isAfter(reservation.getStartTime().minusMinutes(15))) {
+            throw new ConflictException("Students cannot cancel a reservation within 15 minutes of its start time");
+        }
+
         reservation.setStatus(ReservationStatus.CANCELLED);
         return reservationRepository.save(reservation);
     }
@@ -74,7 +80,7 @@ public class ReservationCancellationService {
     }
 
     private void ensureCancellableState(Reservation reservation) {
-        if (reservation.getStatus() != ReservationStatus.CONFIRMED) {
+        if (!ReservationOverlapValidator.ACTIVE_STATUSES.contains(reservation.getStatus())) {
             throw new ConflictException(
                     "Reservation cannot be cancelled from status: " + reservation.getStatus()
             );
