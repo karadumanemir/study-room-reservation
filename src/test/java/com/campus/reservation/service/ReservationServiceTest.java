@@ -163,4 +163,40 @@ class ReservationServiceTest {
 
         verify(reservationRepository, never()).save(any());
     }
+
+    @Test
+    void createReservation_whenStudentBooksLaboratory_persistsPendingApproval() {
+        Room activeLab = new Room("LAB-201", "Lab 201", RoomType.LABORATORY, 20, true);
+        activeLab.setId(2L);
+        when(roomRepository.findByIdForUpdate(2L)).thenReturn(Optional.of(activeLab));
+        when(reservationRepository.save(any(Reservation.class))).thenAnswer(invocation -> {
+            Reservation saved = invocation.getArgument(0);
+            saved.setId(101L);
+            return saved;
+        });
+
+        Reservation result = reservationService.createReservation(
+                2L, validStart, validEnd, "student-1", "STUDENT");
+
+        assertEquals(ReservationStatus.PENDING_APPROVAL, result.getStatus());
+        verify(reservationRepository).save(any(Reservation.class));
+    }
+
+    @Test
+    void createReservation_whenAdminBooksLaboratory_persistsConfirmed() {
+        Room activeLab = new Room("LAB-201", "Lab 201", RoomType.LABORATORY, 20, true);
+        activeLab.setId(2L);
+        when(roomRepository.findByIdForUpdate(2L)).thenReturn(Optional.of(activeLab));
+        when(reservationRepository.save(any(Reservation.class))).thenAnswer(invocation -> {
+            Reservation saved = invocation.getArgument(0);
+            saved.setId(102L);
+            return saved;
+        });
+
+        Reservation result = reservationService.createReservation(
+                2L, validStart, validEnd, "admin-1", "ADMIN");
+
+        assertEquals(ReservationStatus.CONFIRMED, result.getStatus());
+        verify(reservationRepository).save(any(Reservation.class));
+    }
 }

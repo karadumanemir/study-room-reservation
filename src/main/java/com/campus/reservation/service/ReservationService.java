@@ -3,6 +3,7 @@ package com.campus.reservation.service;
 import com.campus.reservation.domain.Reservation;
 import com.campus.reservation.domain.ReservationStatus;
 import com.campus.reservation.domain.Room;
+import com.campus.reservation.domain.RoomType;
 import com.campus.reservation.domain.UserRole;
 import com.campus.reservation.exception.BadRequestException;
 import com.campus.reservation.exception.ConflictException;
@@ -65,14 +66,23 @@ public class ReservationService {
         Room room = lockActiveRoom(roomId);
         overlapValidator.validateNoOverlap(room.getId(), startTime, endTime);
 
+        ReservationStatus initialStatus = resolveInitialStatus(room, caller);
+
         Reservation reservation = new Reservation(
                 room.getId(),
                 caller.userId(),
                 startTime,
                 endTime,
-                ReservationStatus.CONFIRMED
+                initialStatus
         );
         return reservationRepository.save(reservation);
+    }
+
+    private ReservationStatus resolveInitialStatus(Room room, CallerIdentity caller) {
+        if (room.getType() == RoomType.LABORATORY && caller.role() == UserRole.STUDENT) {
+            return ReservationStatus.PENDING_APPROVAL;
+        }
+        return ReservationStatus.CONFIRMED;
     }
 
     private Room lockActiveRoom(Long roomId) {

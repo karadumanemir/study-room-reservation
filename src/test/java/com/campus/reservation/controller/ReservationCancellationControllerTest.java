@@ -11,6 +11,8 @@ import com.campus.reservation.domain.Room;
 import com.campus.reservation.domain.RoomType;
 import com.campus.reservation.repository.ReservationRepository;
 import com.campus.reservation.repository.RoomRepository;
+import com.campus.reservation.service.ReservationOverlapValidator;
+import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -37,6 +39,9 @@ class ReservationCancellationControllerTest {
     @Autowired
     private ReservationRepository reservationRepository;
 
+    @Autowired
+    private Clock clock;
+
     private MockMvc mockMvc;
     private Room studyRoom;
     private Reservation activeReservation;
@@ -45,7 +50,7 @@ class ReservationCancellationControllerTest {
     @BeforeEach
     void setUp() {
         mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
-        targetDate = LocalDate.of(2026, 12, 24);
+        targetDate = LocalDate.now(clock).plusDays(1);
         studyRoom = roomRepository.save(new Room("SR-801", "Study Room 801", RoomType.STUDY_ROOM, 6, true));
         activeReservation = reservationRepository.save(new Reservation(
                 studyRoom.getId(),
@@ -60,7 +65,7 @@ class ReservationCancellationControllerTest {
     void shouldReturn200PreserveAuditRecordAndReleaseSlotImmediatelyWhenOwnerCancels() throws Exception {
         LocalDateTime start = targetDate.atTime(10, 0);
         LocalDateTime end = targetDate.atTime(11, 0);
-        List<ReservationStatus> activeStatuses = List.of(ReservationStatus.CONFIRMED);
+        List<ReservationStatus> activeStatuses = ReservationOverlapValidator.ACTIVE_STATUSES;
 
         assertThat(reservationRepository.existsOverlappingReservation(
                 studyRoom.getId(), start, end, activeStatuses)).isTrue();
@@ -107,7 +112,7 @@ class ReservationCancellationControllerTest {
                 studyRoom.getId(),
                 targetDate.atTime(10, 0),
                 targetDate.atTime(11, 0),
-                List.of(ReservationStatus.CONFIRMED)
+                ReservationOverlapValidator.ACTIVE_STATUSES
         )).isFalse();
     }
 

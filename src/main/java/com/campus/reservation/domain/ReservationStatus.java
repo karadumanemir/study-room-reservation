@@ -4,5 +4,6 @@ public enum ReservationStatus {
     PENDING_APPROVAL,
     CONFIRMED,
     CANCELLED,
-    COMPLETED
+    COMPLETED,
+    REJECTED
 }
