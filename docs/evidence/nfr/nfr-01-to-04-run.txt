@@ -1,0 +1,133 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 25068 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -----------------------< com.campus:reservation >-----------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ reservation ---
+[INFO] argLine set to -javaagent:C:\\Users\\emirk\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\Dev\\study-room-reservation\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ reservation ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ reservation ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ reservation ---
+[INFO] skip non existing resourceDirectory C:\Dev\study-room-reservation\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ reservation ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 19 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ reservation ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.campus.reservation.nfr.NfrVerificationIntegrationTest
+14:46:41.468 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.campus.reservation.nfr.NfrVerificationIntegrationTest]: NfrVerificationIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+14:46:41.645 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.campus.reservation.ReservationApplication for test class com.campus.reservation.nfr.NfrVerificationIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-26T14:46:42.377+03:00  INFO 10096 --- [study-room-reservation] [           main] c.c.r.n.NfrVerificationIntegrationTest   : Starting NfrVerificationIntegrationTest using Java 21.0.13.1 with PID 10096 (started by emirk in C:\Dev\study-room-reservation)
+2026-12-26T14:46:42.380+03:00  INFO 10096 --- [study-room-reservation] [           main] c.c.r.n.NfrVerificationIntegrationTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-26T14:46:43.612+03:00  INFO 10096 --- [study-room-reservation] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26T14:46:43.687+03:00  INFO 10096 --- [study-room-reservation] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 61 ms. Found 2 JPA repository interfaces.
+2026-12-26T14:46:44.686+03:00  INFO 10096 --- [study-room-reservation] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-26T14:46:44.719+03:00  INFO 10096 --- [study-room-reservation] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-26T14:46:44.722+03:00  INFO 10096 --- [study-room-reservation] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-26T14:46:44.820+03:00  INFO 10096 --- [study-room-reservation] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2395 ms
+2026-12-26T14:46:45.226+03:00  INFO 10096 --- [study-room-reservation] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26T14:46:45.358+03:00  INFO 10096 --- [study-room-reservation] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26T14:46:46.212+03:00  INFO 10096 --- [study-room-reservation] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26T14:46:46.294+03:00  INFO 10096 --- [study-room-reservation] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-26T14:46:46.805+03:00  INFO 10096 --- [study-room-reservation] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:reservationdb user=SA
+2026-12-26T14:46:46.809+03:00  INFO 10096 --- [study-room-reservation] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-26T14:46:46.949+03:00  INFO 10096 --- [study-room-reservation] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:reservationdb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: RESERVATIONDB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26T14:46:48.510+03:00  INFO 10096 --- [study-room-reservation] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26T14:46:48.637+03:00  INFO 10096 --- [study-room-reservation] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26T14:46:48.747+03:00  INFO 10096 --- [study-room-reservation] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26T14:46:50.784+03:00  INFO 10096 --- [study-room-reservation] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-26T14:46:50.890+03:00  INFO 10096 --- [study-room-reservation] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 56924 (http) with context path '/'
+2026-12-26T14:46:50.900+03:00  INFO 10096 --- [study-room-reservation] [           main] c.c.r.n.NfrVerificationIntegrationTest   : Started NfrVerificationIntegrationTest in 9.013 seconds (process running for 10.754)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\emirk\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.17\byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-26T14:46:52.034+03:00  INFO 10096 --- [study-room-reservation] [o-auto-1-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-26T14:46:52.035+03:00  INFO 10096 --- [study-room-reservation] [o-auto-1-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-26T14:46:52.036+03:00  INFO 10096 --- [study-room-reservation] [o-auto-1-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-26T14:46:52.315+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-5] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:46:52.315+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-2] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:46:52.318+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-7] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:46:52.323+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-4] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:46:52.326+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-3] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:46:52.329+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-1] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:46:52.332+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-9] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:46:52.336+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-8] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:46:52.339+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-6] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+[NFR-02] Threads=10 | 201_Created=1 | 409_Conflict=9 | Persisted_Rows=1 (Threshold: 1x201, 9x409, 0 overlaps)
+2026-12-26T14:46:52.461+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-1] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 403
+2026-12-26T14:46:52.468+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-6] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 403
+2026-12-26T14:46:52.478+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-2] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/2 with status 403
+2026-12-26T14:46:52.482+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-8] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/2 with status 403
+2026-12-26T14:46:52.488+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-3] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/2 with status 403
+2026-12-26T14:46:52.495+03:00  WARN 10096 --- [study-room-reservation] [-auto-1-exec-10] c.c.r.exception.GlobalExceptionHandler   : Rejected GET /api/admin/reservations with status 403
+2026-12-26T14:46:52.501+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-7] c.c.r.exception.GlobalExceptionHandler   : Rejected GET /api/admin/reservations with status 403
+2026-12-26T14:46:52.505+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-5] c.c.r.exception.GlobalExceptionHandler   : Rejected GET /api/admin/reservations with status 403
+2026-12-26T14:46:52.513+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-9] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/rooms/2/status with status 403
+2026-12-26T14:46:52.519+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-4] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/rooms/2/status with status 403
+2026-12-26T14:46:52.524+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-1] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/rooms/2/status with status 403
+2026-12-26T14:46:52.528+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-6] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/2/approve with status 403
+2026-12-26T14:46:52.532+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-2] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/2/approve with status 403
+2026-12-26T14:46:52.537+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-8] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/2/reject with status 403
+2026-12-26T14:46:52.542+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-3] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/2/reject with status 403
+[NFR-04] Unauthorized_Matrix=15/15 rejected with 403 | Unauthorized_DB_Mutations=0 | StackTrace_Leaks=0 (Threshold: 100% 403, 0 mutations, 0 leaks)
+2026-12-26T14:46:52.725+03:00  WARN 10096 --- [study-room-reservation] [o-auto-1-exec-5] c.c.r.exception.GlobalExceptionHandler   : Rejected GET /actuator/env with status 404
+[NFR-03] /actuator/health (10 probes) p95=4.82 ms | status=UP | details_hidden=true | /actuator/env=404 (Threshold: p95<=100 ms)
+[NFR-01] Dataset=50 rooms / 1000 reservations | GET(20 concurrent) p95=33.65 ms | POST(20 concurrent) p95=20.88 ms | 5xx=0 (Threshold: p95<=250 ms, 5xx=0)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.31 s -- in com.campus.reservation.nfr.NfrVerificationIntegrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ reservation ---
+[INFO] Loading execution data file C:\Dev\study-room-reservation\target\jacoco.exec
+[INFO] Analyzed bundle '' with 31 classes
+[WARNING] Classes in bundle '' do not match with execution data. For report generation the same class files must be used as at runtime.
+[WARNING] Execution data for class com/campus/reservation/dto/AdminReservationResponse does not match.
+[WARNING] Execution data for class com/campus/reservation/controller/ReservationCancellationResponse does not match.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  18.346 s
+[INFO] Finished at: 2026-12-26T14:46:54+03:00
+[INFO] ------------------------------------------------------------------------

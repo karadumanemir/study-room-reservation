@@ -1,0 +1,509 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 25068 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -----------------------< com.campus:reservation >-----------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ reservation ---
+[INFO] Deleting C:\Dev\study-room-reservation\target
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ reservation ---
+[INFO] argLine set to -javaagent:C:\\Users\\emirk\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\Dev\\study-room-reservation\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ reservation ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ reservation ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 31 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ reservation ---
+[INFO] skip non existing resourceDirectory C:\Dev\study-room-reservation\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ reservation ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 19 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ reservation ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.campus.reservation.acceptance.CoreUserJourneysAcceptanceTest
+14:47:02.926 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.campus.reservation.acceptance.CoreUserJourneysAcceptanceTest]: CoreUserJourneysAcceptanceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+14:47:03.143 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.campus.reservation.ReservationApplication for test class com.campus.reservation.acceptance.CoreUserJourneysAcceptanceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-26T14:47:03.993+03:00  INFO 14600 --- [study-room-reservation] [           main] c.c.r.a.CoreUserJourneysAcceptanceTest   : Starting CoreUserJourneysAcceptanceTest using Java 21.0.13.1 with PID 14600 (started by emirk in C:\Dev\study-room-reservation)
+2026-12-26T14:47:03.996+03:00  INFO 14600 --- [study-room-reservation] [           main] c.c.r.a.CoreUserJourneysAcceptanceTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-26T14:47:05.142+03:00  INFO 14600 --- [study-room-reservation] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26T14:47:05.227+03:00  INFO 14600 --- [study-room-reservation] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 69 ms. Found 2 JPA repository interfaces.
+2026-12-26T14:47:06.018+03:00  INFO 14600 --- [study-room-reservation] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26T14:47:06.117+03:00  INFO 14600 --- [study-room-reservation] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26T14:47:06.913+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26T14:47:06.983+03:00  INFO 14600 --- [study-room-reservation] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-26T14:47:07.461+03:00  INFO 14600 --- [study-room-reservation] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:reservationdb user=SA
+2026-12-26T14:47:07.465+03:00  INFO 14600 --- [study-room-reservation] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-26T14:47:07.586+03:00  INFO 14600 --- [study-room-reservation] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:reservationdb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: RESERVATIONDB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26T14:47:09.041+03:00  INFO 14600 --- [study-room-reservation] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26T14:47:09.149+03:00  INFO 14600 --- [study-room-reservation] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26T14:47:09.240+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26T14:47:11.996+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-26T14:47:12.090+03:00  INFO 14600 --- [study-room-reservation] [           main] c.c.r.a.CoreUserJourneysAcceptanceTest   : Started CoreUserJourneysAcceptanceTest in 8.604 seconds (process running for 11.006)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\emirk\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.17\byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-26T14:47:12.682+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:12.683+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:12.686+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T14:47:13.316+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 403
+2026-12-26T14:47:13.333+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 400
+2026-12-26T14:47:13.337+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 400
+2026-12-26T14:47:13.339+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 400
+2026-12-26T14:47:13.495+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:13.547+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:13.548+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:13.549+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:13.578+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected GET /api/admin/reservations with status 403
+2026-12-26T14:47:13.583+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/rooms/4/status with status 403
+2026-12-26T14:47:13.588+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/rooms/4/status with status 400
+2026-12-26T14:47:13.633+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.18 s -- in com.campus.reservation.acceptance.CoreUserJourneysAcceptanceTest
+[INFO] Running com.campus.reservation.controller.AdminControllerIntegrationTest
+2026-12-26T14:47:13.687+03:00  INFO 14600 --- [study-room-reservation] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campus.reservation.controller.AdminControllerIntegrationTest]: AdminControllerIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-26T14:47:13.701+03:00  INFO 14600 --- [study-room-reservation] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campus.reservation.ReservationApplication for test class com.campus.reservation.controller.AdminControllerIntegrationTest
+2026-12-26T14:47:13.713+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:13.714+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:13.715+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T14:47:13.754+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:13.754+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:13.755+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T14:47:13.776+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:13.777+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:13.778+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:13.788+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected GET /api/admin/reservations with status 400
+2026-12-26T14:47:13.791+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected GET /api/admin/reservations with status 400
+2026-12-26T14:47:13.794+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected GET /api/admin/reservations with status 400
+2026-12-26T14:47:13.800+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:13.801+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:13.802+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:13.811+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/rooms/13/status with status 403
+2026-12-26T14:47:13.812+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/rooms/13/status with status 403
+2026-12-26T14:47:13.814+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/rooms/13/status with status 400
+2026-12-26T14:47:13.822+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:13.823+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:13.824+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:13.891+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:13.892+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:13.894+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:13.904+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/rooms/17/status with status 400
+2026-12-26T14:47:13.906+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/rooms/17/status with status 400
+2026-12-26T14:47:13.911+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/rooms/999999/status with status 404
+2026-12-26T14:47:13.921+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:13.921+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:13.922+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:13.930+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected GET /api/admin/reservations with status 403
+2026-12-26T14:47:13.933+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected GET /api/admin/reservations with status 403
+2026-12-26T14:47:13.935+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected GET /api/admin/reservations with status 403
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.253 s -- in com.campus.reservation.controller.AdminControllerIntegrationTest
+[INFO] Running com.campus.reservation.controller.ReservationCancellationControllerTest
+2026-12-26T14:47:13.943+03:00  INFO 14600 --- [study-room-reservation] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campus.reservation.controller.ReservationCancellationControllerTest]: ReservationCancellationControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-26T14:47:13.945+03:00  INFO 14600 --- [study-room-reservation] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campus.reservation.ReservationApplication for test class com.campus.reservation.controller.ReservationCancellationControllerTest
+2026-12-26T14:47:13.951+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:13.951+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:13.953+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:13.982+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:13.983+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:13.984+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:14.009+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:14.009+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:14.011+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-26T14:47:14.019+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/999999 with status 404
+2026-12-26T14:47:14.026+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:14.027+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:14.028+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:14.033+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/16 with status 400
+2026-12-26T14:47:14.035+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/not-a-number with status 400
+2026-12-26T14:47:14.040+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:14.041+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:14.042+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:14.048+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/17 with status 403
+2026-12-26T14:47:14.051+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/17 with status 403
+2026-12-26T14:47:14.059+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:14.060+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:14.061+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:14.071+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/18 with status 403
+2026-12-26T14:47:14.084+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:14.085+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:14.086+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:14.093+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/19 with status 409
+2026-12-26T14:47:14.101+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/20 with status 409
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.167 s -- in com.campus.reservation.controller.ReservationCancellationControllerTest
+[INFO] Running com.campus.reservation.controller.ReservationControllerIntegrationTest
+2026-12-26T14:47:14.113+03:00  INFO 14600 --- [study-room-reservation] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campus.reservation.controller.ReservationControllerIntegrationTest]: ReservationControllerIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-26T14:47:14.125+03:00  INFO 14600 --- [study-room-reservation] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campus.reservation.ReservationApplication for test class com.campus.reservation.controller.ReservationControllerIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-26T14:47:14.169+03:00  INFO 14600 --- [study-room-reservation] [           main] r.c.ReservationControllerIntegrationTest : Starting ReservationControllerIntegrationTest using Java 21.0.13.1 with PID 14600 (started by emirk in C:\Dev\study-room-reservation)
+2026-12-26T14:47:14.170+03:00  INFO 14600 --- [study-room-reservation] [           main] r.c.ReservationControllerIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-26T14:47:14.485+03:00  INFO 14600 --- [study-room-reservation] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26T14:47:14.505+03:00  INFO 14600 --- [study-room-reservation] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 16 ms. Found 2 JPA repository interfaces.
+2026-12-26T14:47:14.644+03:00  INFO 14600 --- [study-room-reservation] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26T14:47:14.676+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26T14:47:14.677+03:00  INFO 14600 --- [study-room-reservation] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-26T14:47:14.680+03:00  INFO 14600 --- [study-room-reservation] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:reservationdb user=SA
+2026-12-26T14:47:14.680+03:00  INFO 14600 --- [study-room-reservation] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-26T14:47:14.682+03:00  INFO 14600 --- [study-room-reservation] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:reservationdb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: RESERVATIONDB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26T14:47:14.756+03:00  INFO 14600 --- [study-room-reservation] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26T14:47:14.773+03:00  INFO 14600 --- [study-room-reservation] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26T14:47:15.123+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:15.124+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:15.130+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-26T14:47:15.140+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 15 ms
+2026-12-26T14:47:15.169+03:00  INFO 14600 --- [study-room-reservation] [           main] r.c.ReservationControllerIntegrationTest : Started ReservationControllerIntegrationTest in 1.037 seconds (process running for 14.085)
+2026-12-26T14:47:15.206+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 404
+2026-12-26T14:47:15.367+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 400
+2026-12-26T14:47:15.405+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:15.441+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:15.465+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 403
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.368 s -- in com.campus.reservation.controller.ReservationControllerIntegrationTest
+[INFO] Running com.campus.reservation.controller.RoomControllerIntegrationTest
+2026-12-26T14:47:15.482+03:00  INFO 14600 --- [study-room-reservation] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campus.reservation.controller.RoomControllerIntegrationTest]: RoomControllerIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-26T14:47:15.485+03:00  INFO 14600 --- [study-room-reservation] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campus.reservation.ReservationApplication for test class com.campus.reservation.controller.RoomControllerIntegrationTest
+2026-12-26T14:47:15.493+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:15.493+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:15.494+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T14:47:15.532+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:15.533+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:15.534+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:15.557+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:15.558+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:15.559+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:15.609+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:15.610+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:15.611+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:15.661+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:15.662+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:15.663+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:15.671+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected GET /api/rooms/available with status 400
+2026-12-26T14:47:15.674+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected GET /api/rooms/available with status 400
+2026-12-26T14:47:15.676+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected GET /api/rooms/available with status 400
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.200 s -- in com.campus.reservation.controller.RoomControllerIntegrationTest
+[INFO] Running com.campus.reservation.integration.AdminAvailabilityEndToEndIntegrationTest
+2026-12-26T14:47:15.683+03:00  INFO 14600 --- [study-room-reservation] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campus.reservation.integration.AdminAvailabilityEndToEndIntegrationTest]: AdminAvailabilityEndToEndIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-26T14:47:15.697+03:00  INFO 14600 --- [study-room-reservation] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campus.reservation.ReservationApplication for test class com.campus.reservation.integration.AdminAvailabilityEndToEndIntegrationTest
+2026-12-26T14:47:15.702+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:15.702+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:15.704+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:15.781+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:15.781+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:15.783+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:15.813+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:15.851+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:15.852+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:15.853+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:15.888+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:15.889+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:15.890+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:15.900+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/rooms/56/status with status 400
+2026-12-26T14:47:15.910+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:15.911+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:15.911+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T14:47:15.920+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected GET /api/admin/reservations with status 403
+2026-12-26T14:47:15.922+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/rooms/60/status with status 403
+2026-12-26T14:47:15.927+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.253 s -- in com.campus.reservation.integration.AdminAvailabilityEndToEndIntegrationTest
+[INFO] Running com.campus.reservation.integration.ChangeRequestTdd6IntegrationTest
+2026-12-26T14:47:15.937+03:00  INFO 14600 --- [study-room-reservation] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campus.reservation.integration.ChangeRequestTdd6IntegrationTest]: ChangeRequestTdd6IntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-26T14:47:15.939+03:00  INFO 14600 --- [study-room-reservation] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campus.reservation.ReservationApplication for test class com.campus.reservation.integration.ChangeRequestTdd6IntegrationTest
+2026-12-26T14:47:15.943+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:15.943+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:15.945+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:16.033+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:16.034+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:16.035+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:16.056+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/42/approve with status 409
+2026-12-26T14:47:16.061+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/42/reject with status 409
+2026-12-26T14:47:16.084+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:16.084+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:16.084+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T14:47:16.106+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.130+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:16.131+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:16.132+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:16.151+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/48 with status 409
+2026-12-26T14:47:16.156+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/48 with status 403
+2026-12-26T14:47:16.169+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:16.169+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:16.171+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:16.179+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/49/approve with status 403
+2026-12-26T14:47:16.180+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/49/approve with status 403
+2026-12-26T14:47:16.182+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/49/approve with status 403
+2026-12-26T14:47:16.183+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/49/approve with status 400
+2026-12-26T14:47:16.185+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/999999/approve with status 404
+2026-12-26T14:47:16.188+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/49/reject with status 403
+2026-12-26T14:47:16.189+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/49/reject with status 403
+2026-12-26T14:47:16.190+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/49/reject with status 403
+2026-12-26T14:47:16.192+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/49/reject with status 400
+2026-12-26T14:47:16.194+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/999999/reject with status 404
+2026-12-26T14:47:16.200+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/50/approve with status 409
+2026-12-26T14:47:16.202+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/50/reject with status 409
+2026-12-26T14:47:16.206+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/51/approve with status 409
+2026-12-26T14:47:16.210+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/51/reject with status 409
+2026-12-26T14:47:16.215+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/52/approve with status 409
+2026-12-26T14:47:16.219+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/52/reject with status 409
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.292 s -- in com.campus.reservation.integration.ChangeRequestTdd6IntegrationTest
+[INFO] Running com.campus.reservation.integration.ReservationBookingConcurrencyIntegrationTest
+2026-12-26T14:47:16.230+03:00  INFO 14600 --- [study-room-reservation] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campus.reservation.integration.ReservationBookingConcurrencyIntegrationTest]: ReservationBookingConcurrencyIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-26T14:47:16.232+03:00  INFO 14600 --- [study-room-reservation] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campus.reservation.ReservationApplication for test class com.campus.reservation.integration.ReservationBookingConcurrencyIntegrationTest
+2026-12-26T14:47:16.237+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:16.238+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:16.238+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T14:47:16.276+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:16.276+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:16.277+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:16.293+03:00  WARN 14600 --- [study-room-reservation] [ool-13-thread-6] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.295+03:00  WARN 14600 --- [study-room-reservation] [ool-13-thread-9] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.297+03:00  WARN 14600 --- [study-room-reservation] [ol-13-thread-10] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.299+03:00  WARN 14600 --- [study-room-reservation] [ool-13-thread-7] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.301+03:00  WARN 14600 --- [study-room-reservation] [ool-13-thread-5] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.302+03:00  WARN 14600 --- [study-room-reservation] [ool-13-thread-2] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.304+03:00  WARN 14600 --- [study-room-reservation] [ool-13-thread-8] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.305+03:00  WARN 14600 --- [study-room-reservation] [ool-13-thread-3] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.307+03:00  WARN 14600 --- [study-room-reservation] [ool-13-thread-1] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.321+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:16.321+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:16.322+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:16.329+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 400
+2026-12-26T14:47:16.337+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:16.337+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:16.339+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-26T14:47:16.356+03:00  WARN 14600 --- [study-room-reservation] [ool-14-thread-2] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.357+03:00  WARN 14600 --- [study-room-reservation] [ool-14-thread-7] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.359+03:00  WARN 14600 --- [study-room-reservation] [ol-14-thread-10] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.362+03:00  WARN 14600 --- [study-room-reservation] [ool-14-thread-3] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.364+03:00  WARN 14600 --- [study-room-reservation] [ool-14-thread-1] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.366+03:00  WARN 14600 --- [study-room-reservation] [ool-14-thread-9] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.368+03:00  WARN 14600 --- [study-room-reservation] [ool-14-thread-8] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.369+03:00  WARN 14600 --- [study-room-reservation] [ool-14-thread-6] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.371+03:00  WARN 14600 --- [study-room-reservation] [ool-14-thread-4] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.381+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:16.382+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:16.383+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:16.388+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 403
+2026-12-26T14:47:16.389+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 400
+2026-12-26T14:47:16.391+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 404
+2026-12-26T14:47:16.393+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.169 s -- in com.campus.reservation.integration.ReservationBookingConcurrencyIntegrationTest
+[INFO] Running com.campus.reservation.integration.ReservationCancellationEndToEndIntegrationTest
+2026-12-26T14:47:16.400+03:00  INFO 14600 --- [study-room-reservation] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campus.reservation.integration.ReservationCancellationEndToEndIntegrationTest]: ReservationCancellationEndToEndIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-26T14:47:16.402+03:00  INFO 14600 --- [study-room-reservation] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campus.reservation.ReservationApplication for test class com.campus.reservation.integration.ReservationCancellationEndToEndIntegrationTest
+2026-12-26T14:47:16.406+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:16.406+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:16.408+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T14:47:16.416+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/999999 with status 404
+2026-12-26T14:47:16.419+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/999999 with status 404
+2026-12-26T14:47:16.420+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/999999 with status 403
+2026-12-26T14:47:16.424+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/57 with status 409
+2026-12-26T14:47:16.426+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/57 with status 409
+2026-12-26T14:47:16.428+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/57 with status 403
+2026-12-26T14:47:16.438+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:16.439+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:16.440+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:16.466+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.487+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:16.487+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:16.488+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:16.505+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/60 with status 409
+2026-12-26T14:47:16.525+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:16.525+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:16.526+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:16.627+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:16.628+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:16.629+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T14:47:16.641+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/77 with status 403
+2026-12-26T14:47:16.643+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/77 with status 403
+2026-12-26T14:47:16.644+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/77 with status 403
+2026-12-26T14:47:16.645+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/77 with status 403
+2026-12-26T14:47:16.646+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/77 with status 403
+2026-12-26T14:47:16.647+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/77 with status 400
+2026-12-26T14:47:16.656+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.661+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/77 with status 403
+2026-12-26T14:47:16.668+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T14:47:16.668+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T14:47:16.669+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T14:47:16.697+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:16.704+03:00  WARN 14600 --- [study-room-reservation] [           main] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/78 with status 409
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.323 s -- in com.campus.reservation.integration.ReservationCancellationEndToEndIntegrationTest
+[INFO] Running com.campus.reservation.nfr.NfrVerificationIntegrationTest
+2026-12-26T14:47:16.727+03:00  INFO 14600 --- [study-room-reservation] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campus.reservation.nfr.NfrVerificationIntegrationTest]: NfrVerificationIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-26T14:47:16.733+03:00  INFO 14600 --- [study-room-reservation] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campus.reservation.ReservationApplication for test class com.campus.reservation.nfr.NfrVerificationIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-26T14:47:16.755+03:00  INFO 14600 --- [study-room-reservation] [           main] c.c.r.n.NfrVerificationIntegrationTest   : Starting NfrVerificationIntegrationTest using Java 21.0.13.1 with PID 14600 (started by emirk in C:\Dev\study-room-reservation)
+2026-12-26T14:47:16.756+03:00  INFO 14600 --- [study-room-reservation] [           main] c.c.r.n.NfrVerificationIntegrationTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-26T14:47:16.911+03:00  INFO 14600 --- [study-room-reservation] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26T14:47:16.921+03:00  INFO 14600 --- [study-room-reservation] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 9 ms. Found 2 JPA repository interfaces.
+2026-12-26T14:47:17.160+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-26T14:47:17.188+03:00  INFO 14600 --- [study-room-reservation] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-26T14:47:17.189+03:00  INFO 14600 --- [study-room-reservation] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-26T14:47:17.273+03:00  INFO 14600 --- [study-room-reservation] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 516 ms
+2026-12-26T14:47:17.355+03:00  INFO 14600 --- [study-room-reservation] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26T14:47:17.380+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26T14:47:17.381+03:00  INFO 14600 --- [study-room-reservation] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-26T14:47:17.382+03:00  INFO 14600 --- [study-room-reservation] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:reservationdb user=SA
+2026-12-26T14:47:17.383+03:00  INFO 14600 --- [study-room-reservation] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-26T14:47:17.383+03:00  INFO 14600 --- [study-room-reservation] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:reservationdb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: RESERVATIONDB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26T14:47:17.425+03:00  INFO 14600 --- [study-room-reservation] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26T14:47:17.430+03:00  INFO 14600 --- [study-room-reservation] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26T14:47:17.595+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-26T14:47:17.632+03:00  INFO 14600 --- [study-room-reservation] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 56347 (http) with context path '/'
+2026-12-26T14:47:17.637+03:00  INFO 14600 --- [study-room-reservation] [           main] c.c.r.n.NfrVerificationIntegrationTest   : Started NfrVerificationIntegrationTest in 0.901 seconds (process running for 16.554)
+2026-12-26T14:47:17.982+03:00  INFO 14600 --- [study-room-reservation] [o-auto-1-exec-5] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-26T14:47:17.982+03:00  INFO 14600 --- [study-room-reservation] [o-auto-1-exec-5] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-26T14:47:17.984+03:00  INFO 14600 --- [study-room-reservation] [o-auto-1-exec-5] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-26T14:47:18.022+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-6] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:18.024+03:00  WARN 14600 --- [study-room-reservation] [-auto-1-exec-10] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:18.029+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-3] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:18.034+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-2] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:18.041+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-4] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:18.046+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-9] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:18.051+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-1] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:18.054+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-5] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+2026-12-26T14:47:18.058+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-7] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 409
+[NFR-02] Threads=10 | 201_Created=1 | 409_Conflict=9 | Persisted_Rows=1 (Threshold: 1x201, 9x409, 0 overlaps)
+2026-12-26T14:47:18.089+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-8] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 403
+2026-12-26T14:47:18.095+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-6] c.c.r.exception.GlobalExceptionHandler   : Rejected POST /api/reservations with status 403
+2026-12-26T14:47:18.101+03:00  WARN 14600 --- [study-room-reservation] [-auto-1-exec-10] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/81 with status 403
+2026-12-26T14:47:18.104+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-3] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/81 with status 403
+2026-12-26T14:47:18.108+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-2] c.c.r.exception.GlobalExceptionHandler   : Rejected DELETE /api/reservations/81 with status 403
+2026-12-26T14:47:18.112+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-4] c.c.r.exception.GlobalExceptionHandler   : Rejected GET /api/admin/reservations with status 403
+2026-12-26T14:47:18.115+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-9] c.c.r.exception.GlobalExceptionHandler   : Rejected GET /api/admin/reservations with status 403
+2026-12-26T14:47:18.118+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-1] c.c.r.exception.GlobalExceptionHandler   : Rejected GET /api/admin/reservations with status 403
+2026-12-26T14:47:18.123+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-5] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/rooms/94/status with status 403
+2026-12-26T14:47:18.127+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-7] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/rooms/94/status with status 403
+2026-12-26T14:47:18.130+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-8] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/rooms/94/status with status 403
+2026-12-26T14:47:18.135+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-6] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/81/approve with status 403
+2026-12-26T14:47:18.138+03:00  WARN 14600 --- [study-room-reservation] [-auto-1-exec-10] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/81/approve with status 403
+2026-12-26T14:47:18.141+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-3] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/81/reject with status 403
+2026-12-26T14:47:18.144+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-2] c.c.r.exception.GlobalExceptionHandler   : Rejected PATCH /api/admin/reservations/81/reject with status 403
+[NFR-04] Unauthorized_Matrix=15/15 rejected with 403 | Unauthorized_DB_Mutations=0 | StackTrace_Leaks=0 (Threshold: 100% 403, 0 mutations, 0 leaks)
+2026-12-26T14:47:18.282+03:00  WARN 14600 --- [study-room-reservation] [o-auto-1-exec-9] c.c.r.exception.GlobalExceptionHandler   : Rejected GET /actuator/env with status 404
+[NFR-03] /actuator/health (10 probes) p95=8.88 ms | status=UP | details_hidden=true | /actuator/env=404 (Threshold: p95<=100 ms)
+[NFR-01] Dataset=50 rooms / 1000 reservations | GET(20 concurrent) p95=31.31 ms | POST(20 concurrent) p95=17.43 ms | 5xx=0 (Threshold: p95<=250 ms, 5xx=0)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.072 s -- in com.campus.reservation.nfr.NfrVerificationIntegrationTest
+[INFO] Running com.campus.reservation.repository.DomainRepositorySmokeTest
+2026-12-26T14:47:18.799+03:00  INFO 14600 --- [study-room-reservation] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campus.reservation.repository.DomainRepositorySmokeTest]: DomainRepositorySmokeTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-26T14:47:18.807+03:00  INFO 14600 --- [study-room-reservation] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campus.reservation.ReservationApplication for test class com.campus.reservation.repository.DomainRepositorySmokeTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in com.campus.reservation.repository.DomainRepositorySmokeTest
+[INFO] Running com.campus.reservation.ReservationApplicationTests
+2026-12-26T14:47:18.837+03:00  INFO 14600 --- [study-room-reservation] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campus.reservation.ReservationApplicationTests]: ReservationApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-26T14:47:18.844+03:00  INFO 14600 --- [study-room-reservation] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campus.reservation.ReservationApplication for test class com.campus.reservation.ReservationApplicationTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.campus.reservation.ReservationApplicationTests
+[INFO] Running com.campus.reservation.service.AdminServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.759 s -- in com.campus.reservation.service.AdminServiceTest
+[INFO] Running com.campus.reservation.service.ReservationCancellationServiceTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.260 s -- in com.campus.reservation.service.ReservationCancellationServiceTest
+[INFO] Running com.campus.reservation.service.ReservationConcurrencyIntegrationTest
+2026-12-26T14:47:19.888+03:00  INFO 14600 --- [study-room-reservation] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campus.reservation.service.ReservationConcurrencyIntegrationTest]: ReservationConcurrencyIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-26T14:47:19.918+03:00  INFO 14600 --- [study-room-reservation] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campus.reservation.ReservationApplication for test class com.campus.reservation.service.ReservationConcurrencyIntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.366 s -- in com.campus.reservation.service.ReservationConcurrencyIntegrationTest
+[INFO] Running com.campus.reservation.service.ReservationOverlapValidatorTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in com.campus.reservation.service.ReservationOverlapValidatorTest
+[INFO] Running com.campus.reservation.service.ReservationServiceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.313 s -- in com.campus.reservation.service.ReservationServiceTest
+[INFO] Running com.campus.reservation.service.ReservationTimeValidatorTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in com.campus.reservation.service.ReservationTimeValidatorTest
+[INFO] Running com.campus.reservation.service.RoomServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in com.campus.reservation.service.RoomServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 125, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ reservation ---
+[INFO] Loading execution data file C:\Dev\study-room-reservation\target\jacoco.exec
+[INFO] Analyzed bundle '' with 31 classes
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ reservation ---
+[INFO] Building jar: C:\Dev\study-room-reservation\target\reservation-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.2.1:repackage (repackage) @ reservation ---
+[INFO] Replacing main artifact C:\Dev\study-room-reservation\target\reservation-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Dev\study-room-reservation\target\reservation-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.12:check (jacoco-check) @ reservation ---
+[INFO] Loading execution data file C:\Dev\study-room-reservation\target\jacoco.exec
+[INFO] Analyzed bundle 'reservation' with 31 classes
+[INFO] All coverage checks have been met.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  27.159 s
+[INFO] Finished at: 2026-12-26T14:47:23+03:00
+[INFO] ------------------------------------------------------------------------

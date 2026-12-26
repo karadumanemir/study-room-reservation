@@ -2,7 +2,7 @@ param(
     [string]$OutputDir = "docs/evidence/nfr"
 )
 
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"
 $utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $root = (Get-Location).Path
 $outPath = Join-Path $root $OutputDir
