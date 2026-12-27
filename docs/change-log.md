@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Document Status** | `v1.0` — Approved for Day 6 Implementation (`TDD-6` / `RES-14`) |
+| **Document Status** | `v1.1` — Enacted & Verified (`v0.2.0` — PR #28 `8d6cea2`) |
 | **Source Checkpoint** | `docs/client-cr-feedback.md` (Simulated Client Checkpoint #2, `2026-12-25`) |
 | **Baseline Release** | `v0.1.0` (`214f903ea5de5d41d4aaf26a47b37b19680909d6`; current `main` `b7d3309`) |
 | **Target Release** | `v0.2.0` (Day 6 — `TDD-6` + NFR verification + JaCoCo ≥80%) |
@@ -20,8 +20,8 @@
 
 | CR ID | Title | Origin / Prior Open Question | Approval Date | Owner / Jira | Target Release | Status |
 | :---: | :--- | :--- | :---: | :--- | :---: | :--- |
-| **`CR-01`** | Laboratory Reservation Approval Workflow (`PENDING_APPROVAL` & `REJECTED`) | `OQ-01`, `CAND-13`, `docs/client-cr-feedback.md` §2 | `2026-12-25` | Muhammet Topcu (`RES-14` / `TDD-6`) | `v0.2.0` | **Implemented via `TDD-6` (`RES-14` — PR pending merge)** |
-| **`CR-02`** | Student 15-Minute Pre-Start Cancellation Cutoff Policy | `OQ-02`, `docs/client-cr-feedback.md` §2 | `2026-12-25` | Muhammet Topcu (`RES-14` / `TDD-6`) | `v0.2.0` | **Implemented via `TDD-6` (`RES-14` — PR pending merge)** |
+| **`CR-01`** | Laboratory Reservation Approval Workflow (`PENDING_APPROVAL` & `REJECTED`) | `OQ-01`, `CAND-13`, `docs/client-cr-feedback.md` §2 | `2026-12-25` | Muhammet Topcu (`RES-14` / `TDD-6`) | `v0.2.0` | **Implemented & Verified (PR #28 `8d6cea2`, `v0.2.0`)** |
+| **`CR-02`** | Student 15-Minute Pre-Start Cancellation Cutoff Policy | `OQ-02`, `docs/client-cr-feedback.md` §2 | `2026-12-25` | Muhammet Topcu (`RES-14` / `TDD-6`) | `v0.2.0` | **Implemented & Verified (PR #28 `8d6cea2`, `v0.2.0`)** |
 
 ---
 
@@ -144,4 +144,4 @@ To respect `docs/kanban-policies.md` `v1.1` (single-owner, `<= 1 day` Pre-Slicin
 | Version | Date | Author | Summary of Changes | Related IDs |
 | :--- | :--- | :--- | :--- | :--- |
 | `1.0` | 2026-12-25 | Muhammet Topcu | Created formal Change Log with full technical, API, requirement, UML, risk, and impacted-test analysis for approved `CR-01` and `CR-02` based on `docs/client-cr-feedback.md`. | `RES-19`, `CR-01`, `CR-02` |
-| `1.1` | 2026-12-26 | Muhammet Topcu | Enacted `CR-01` and `CR-02` via `TDD-6` (`RES-14` Red `30ce630` → Green `e0ac564` → Refactor), added `ReservationOverlapValidatorTest` to §2.5 replaced tests table, and synced `SRS.md` v1.1 & `api-contract.md`. | `RES-14`, `TDD-6`, `CR-01`, `CR-02` |
+| `1.1` | 2026-12-26 | Muhammet Topcu | Enacted `CR-01` and `CR-02` via `TDD-6` (`RES-14` Red `30ce630` → Green `e0ac564` → Refactor `1e7aabb`, merged in PR #28 `8d6cea2` for `v0.2.0`), added `ReservationOverlapValidatorTest` to §2.5 replaced tests table, and synced `SRS.md` v1.1 & `api-contract.md`. | `RES-14`, `TDD-6`, `CR-01`, `CR-02` |
