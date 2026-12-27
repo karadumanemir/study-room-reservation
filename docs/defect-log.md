@@ -12,7 +12,7 @@
 | :---: | :---: | :--- | :--- | :---: | :--- | :--- | :---: | :--- | :--- |
 | **`DEF-01`** | **`RES-29`** | Emir Karaduman | Genuine Defect | High | Input Validation / Persistence (`SYS-03`, `NFR-04`) | `SYS-03`, `NFR-04` | **Closed** | `69a37d2` | Schema-to-service max-length validation rule before DB lock + `N+1` overlength boundary negative-test standard |
 | **`DEF-02`** | **`RES-27`** | Abdul Samet Küçük | Genuine Defect | High | Error Handling / Security (`NFR-04`) | `NFR-04`, `SYS-12` | **Closed** | `2dfcb71` (PR #20, merge `d8a7b95`) | Mandatory sanitized-error assertion rule added for all malformed-input negative tests & `GlobalExceptionHandler` review guideline |
-| **`DEF-03`** | **`RES-28`** | Muhammet Topcu | Genuine Defect | Medium | Concurrency / State Integrity (`SYS-10`, `REV-03`) | `SYS-10`, `REV-03`, `UR-03` | **Fixed (Pending Merge)** | `2c06018` (`feat/RES-19-def03-and-change-log`) | Mandatory `PESSIMISTIC_WRITE` lock (`findByIdForUpdate`) + concurrency regression rule for all read-check-write state transitions (incl. `CR-01`) |
+| **`DEF-03`** | **`RES-28`** | Muhammet Topcu | Genuine Defect | Medium | Concurrency / State Integrity (`SYS-10`, `REV-03`) | `SYS-10`, `REV-03`, `UR-03` | **Closed** | `2c06018` (PR #24, merge `65f8cc8`) | Mandatory `PESSIMISTIC_WRITE` lock (`findByIdForUpdate`) + concurrency regression rule for all read-check-write state transitions (incl. `CR-01`) |
 
 ---
 
@@ -99,7 +99,7 @@ To prevent future `NFR-04` regressions across all endpoints, **`DEF-02` produced
 ---
 
 ### DEF-03 — Concurrent `DELETE /api/reservations/{id}` Requests Both Succeed (`200 OK`) Instead of Returning `200` + `409 Conflict`
-* **Jira Bug Key:** `RES-28` (`Bug`, Priority: `Medium`, Status: `Ready` -> `Done` upon merge)
+* **Jira Bug Key:** `RES-28` (`Bug`, Priority: `Medium`, Status: `Done`)
 * **Discovery Date:** 2026-12-25 (Day 5)
 * **Discovered & Fixed By:** Muhammet Topcu (`RES-19` / `RES-28`)
 * **Classification:** Genuine Defect (caught during Integration Test #3 concurrency hardening)
