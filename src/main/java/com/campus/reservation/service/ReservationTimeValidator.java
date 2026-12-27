@@ -14,7 +14,7 @@ public class ReservationTimeValidator {
     public static final LocalTime OPENING_TIME = LocalTime.of(8, 0);
     public static final LocalTime CLOSING_TIME = LocalTime.of(20, 0);
     public static final Duration MIN_DURATION = Duration.ofMinutes(30);
-    public static final Duration MAX_DURATION = Duration.ofMinutes(90);
+    public static final Duration MAX_DURATION = Duration.ofMinutes(120);
 
     private final Clock clock;
 
