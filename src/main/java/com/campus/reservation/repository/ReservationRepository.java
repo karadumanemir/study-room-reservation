@@ -3,16 +3,22 @@ package com.campus.reservation.repository;
 import com.campus.reservation.domain.Reservation;
 import com.campus.reservation.domain.ReservationStatus;
 import jakarta.persistence.LockModeType;
+import jakarta.persistence.criteria.Predicate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-public interface ReservationRepository extends JpaRepository<Reservation, Long> {
+public interface ReservationRepository
+        extends JpaRepository<Reservation, Long>, JpaSpecificationExecutor<Reservation> {
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT r FROM Reservation r WHERE r.id = :id")
@@ -50,18 +56,28 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
             @Param("statuses") Collection<ReservationStatus> statuses
     );
 
-    @Query("""
-            SELECT r FROM Reservation r
-            WHERE (:roomId IS NULL OR r.roomId = :roomId)
-              AND (:status IS NULL OR r.status = :status)
-              AND (:dayStart IS NULL OR r.startTime >= :dayStart)
-              AND (:dayEnd IS NULL OR r.startTime < :dayEnd)
-            ORDER BY r.startTime ASC
-            """)
-    List<Reservation> findByAdminFilters(
-            @Param("roomId") Long roomId,
-            @Param("status") ReservationStatus status,
-            @Param("dayStart") LocalDateTime dayStart,
-            @Param("dayEnd") LocalDateTime dayEnd
-    );
+    default List<Reservation> findByAdminFilters(
+            Long roomId,
+            ReservationStatus status,
+            LocalDateTime dayStart,
+            LocalDateTime dayEnd
+    ) {
+        Specification<Reservation> spec = (root, query, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+            if (roomId != null) {
+                predicates.add(cb.equal(root.get("roomId"), roomId));
+            }
+            if (status != null) {
+                predicates.add(cb.equal(root.get("status"), status));
+            }
+            if (dayStart != null) {
+                predicates.add(cb.greaterThanOrEqualTo(root.get("startTime"), dayStart));
+            }
+            if (dayEnd != null) {
+                predicates.add(cb.lessThan(root.get("startTime"), dayEnd));
+            }
+            return cb.and(predicates.toArray(Predicate[]::new));
+        };
+        return findAll(spec, Sort.by(Sort.Direction.ASC, "startTime"));
+    }
 }
