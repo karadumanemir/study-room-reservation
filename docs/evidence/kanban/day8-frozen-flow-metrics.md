@@ -1,0 +1,110 @@
+# Day 8 Frozen Jira Kanban Flow Metrics & Process Improvement Verification (`RES-25`)
+
+| Field | Value |
+| :--- | :--- |
+| **Checkpoint** | Day 8 — Final `v1.0.0` Code Freeze Board Snapshot & Flow Metrics Export |
+| **Freeze Timestamp** | `2026-12-28 11:43 +03:00` (immediately after `RES-24` & `RES-26` moved to `Done`) |
+| **Work Item** | `RES-25` (Execute Independent Setup Attempt, record client acceptance, and export frozen Jira Kanban metrics) |
+| **Author** | Abdul Samet Küçük |
+| **Code Freeze Tag** | `v1.0.0` (`b98861295ab468c1f53fcd090e2a819d61f8573e` / `b988612`); `origin/main` synced at `2c485cb` (incl. PR #38 `RES-26` SHA sync) |
+| **Active Policy** | [`docs/kanban-policies.md`](../../kanban-policies.md) `v1.2` (Process Improvement #2) |
+| **Raw Export & Visuals** | [`day8-jira-export.csv`](./day8-jira-export.csv) · [`day8-kanban-flow-charts.png`](./day8-kanban-flow-charts.png) · [`day8-kanban-snapshot.png`](./day8-kanban-snapshot.png), [`-1.png`](./day8-kanban-snapshot-1.png), [`-2.png`](./day8-kanban-snapshot-2.png) |
+
+---
+
+> **Incomplete Work Honesty Notice (Course Guide §15 & `ORG-06`):**  
+> The Jira Kanban board was frozen **truthfully** at `2026-12-28 11:43 +03:00` without artificially moving unfinished items to `Done`. Specifically, **`RES-25`** remained honestly in **`In Progress`** (since this PR had not yet been reviewed and merged) and **`RES-16`** (Days 9–11 final `README.md`, `docs/ai-usage-log.md`, and submission checklist) remained in **`Backlog`**.
+
+---
+
+## 1. Frozen Board State & WIP Compliance (`2026-12-28 11:43 +03:00`)
+
+| Column | Policy WIP Limit | Frozen Board Cards (`28` Top-Level) | Status | Active / Open Keys |
+| :--- | :---: | :---: | :---: | :--- |
+| **Backlog** | Unbounded | **1** | Compliant | `RES-16` (Days 9–11 final packaging) |
+| **Ready** | **3** | **0** | Compliant | — |
+| **In Progress** | **3** | **1** | Compliant | `RES-25` (Active Day 8 PR in progress) |
+| **In Review** | **2** | **0** | Compliant | — |
+| **Done** | Unbounded | **26** *(+ `2` subtasks `RES-11`/`RES-12` = `28` total issues)* | Verified | `RES-1`–`RES-10`, `RES-13`–`RES-15`, `RES-17`–`RES-24`, `RES-26`–`RES-30` |
+| **Total** | — | **28** *(`30` incl. subtasks)* | **0 WIP Limit Breaches (Days 1–8)** | — |
+
+### Team Workload Distribution at Freeze
+
+| Team Member | Top-Level Cards Assigned | Done at Freeze | Open at Freeze | All Jira Issues (Incl. Subtasks) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Emir Karaduman** | 9 | **9** | 0 | 9 Done / 9 |
+| **Muhammet Topcu** | 9 | **9** | 0 | 10 Done / 10 *(incl. `RES-12`)* |
+| **Abdul Samet Küçük** | 10 | **8** | 2 *(`RES-25` In Progress, `RES-16` Backlog)* | 9 Done / 11 *(incl. `RES-11`)* |
+| **Total** | **28** | **26** | **2** | **28 Done / 30** |
+
+---
+
+## 2. Core Flow Metrics (`day8-jira-export.csv`, Days 1–8)
+
+![Frozen Jira Kanban Flow Charts](./day8-kanban-flow-charts.png)
+
+### 2.1 Daily & Cumulative Throughput (`26` Done Board Cards)
+
+| Project Day | Calendar Date | Completed Board Cards | Daily Throughput | Cumulative Done |
+| :---: | :---: | :--- | :---: | :---: |
+| **Day 1** | 2026-12-21 | `RES-1`, `RES-2`, `RES-3` | 3 | 3 |
+| **Day 2** | 2026-12-22 | `RES-4` *(+ `RES-11`/`RES-12`)*, `RES-5` | 2 | 5 |
+| **Day 3** | 2026-12-23 | `RES-7`, `RES-8` | 2 | 7 |
+| **Day 4** | 2026-12-24 | `RES-6`, `RES-9`, `RES-10`, `RES-13` | 4 | 11 |
+| **Day 5** | 2026-12-25 | `RES-17`, `RES-18`, `RES-19`, `RES-27`, `RES-28`, `RES-29` | 6 | 17 |
+| **Day 6** | 2026-12-26 | `RES-14`, `RES-15`, `RES-20`, `RES-30` | 4 | 21 |
+| **Day 7** | 2026-12-27 | `RES-21`, `RES-22`, `RES-23` | 3 | 24 |
+| **Day 8** *(at 11:43 freeze)* | 2026-12-28 | `RES-24`, `RES-26` | 2 | **26** |
+
+- **Throughput Summary (8 days):** Total = **`26` board cards** (`28` issues incl. subtasks), Mean = **`3.25` cards/day**, Median = **`3.00` cards/day**, Min = `2`, Max = `6` (Day 5 integration + 3 defect cards), Std Dev = `1.39`.
+
+### 2.2 Cycle Time (`In Progress → Done`) & Lead Time (`Created → Resolved`)
+
+| Metric | Scope | Mean | Median | Min | Max | Std Dev |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Active Cycle Time** (`In Progress → Done`) | All `26` Done board cards | **`5.94 h`** (`0.25 d`) | **`5.75 h`** (`0.24 d`) | `0.3 h` | `28.6 h` (`RES-6`) | `5.26 h` |
+| **Active Cycle Time — Era 1** (Days 1–4, Pre-Imp #1) | `11` cards | `8.56 h` (`0.36 d`) | `6.20 h` | `4.8 h` | `28.6 h` (`1.19 d`) | — |
+| **Active Cycle Time — Era 2** (Days 5–6, Post-Imp #1) | `10` cards | `3.71 h` (`0.15 d`) | `5.15 h` | `0.3 h` | `6.5 h` (`0.27 d`) | — |
+| **Active Cycle Time — Era 3** (Days 7–8, Post-Imp #2) | `5` cards | `4.64 h` (`0.19 d`) | `5.70 h` | `1.9 h` | `7.2 h` (`0.30 d`) | — |
+| **Total Lead Time** (`Created → Resolved` CSV) | All `26` Done board cards | **`1.70 d`** (`40.8 h`) | **`1.53 d`** | `0.00 d` | `3.78 d` | `1.29 d` |
+
+*Note:* Total Lead Time includes intentional multi-day queue wait time in `Backlog`/`Ready` because Day 5–8 cards (`RES-17`–`RES-26`) were planned upfront on Day 4 (`2026-12-24 16:55–17:00`) to maintain a disciplined pull-based backlog.
+
+### 2.3 Work Item Age at Honest Code Freeze (`2026-12-28 11:43 +03:00`)
+
+| Issue Key | Status at Freeze | Assignee | Created | Entered Current Status | Active WIP Age | Total Age Since Created | Assessment |
+| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
+| **`RES-25`** | **`In Progress`** | Abdul Samet Küçük | 2026-12-24 17:00 | 2026-12-28 10:39 | **`1.07 h` (`64 min`)** | `3.78 d` (`90.7 h`) | Healthy — well below `24 h` 1-day SLE |
+| **`RES-16`** | **`Backlog`** | Abdul Samet Küçük | 2026-12-23 16:23 | 2026-12-23 16:23 | `0 h` *(not pulled)* | `4.81 d` (`115.3 h`) | Planned for Days 9–11 final packaging |
+
+---
+
+## 3. Before-and-After Verification of Both Process Improvements (`ORG-06`)
+
+### 3.1 Process Improvement #1 (`kanban-policies.md` `v1.1`, Enacted Day 4)
+- **Intervention:** Enforced `In Review` WIP limit `= 2`, explicit PR Review Checklist, and mandatory Definition of Done (DoD) verification before moving cards to `Done` (remediating Day 3–4 `RES-6` multi-day split PR `#9` + `#15`).
+- **Before (Days 1–4, `11` cards):** Max Active Cycle Time **`28.6 h` (`1.19 d`)** with `1` card exceeding `24 h` SLE; `1` post-`Done`/split-endpoint follow-up PR (`PR #15`).
+- **After (Days 5–8, `15` cards):** **`15 / 15` (`100%`)** completed within **`<= 7.2 h` (`<= 0.30 d`, well below 1-day SLE)**; **`0`** post-`Done` follow-up PRs; **`0`** `Changes Requested` rework rounds; **`0`** WIP limit breaches.
+
+### 3.2 Process Improvement #2 (`kanban-policies.md` `v1.2`, Enacted End of Day 7)
+- **Intervention:** Added five targeted flow controls to address Days 5–6 multi-PR splitting (`1.57 PR/task`), afternoon review clustering (`15:11–16:38`), and retroactive defect logging (`1` Day 5 bug logged at `0.00 h` post-fix, plus `2` opened during fix):
+  1. **Defect Card Entry Gate** (log `Bug` card *before* fix commit),
+  2. **Single-PR Bundling per Card**,
+  3. **`13:00` Mid-Day Review Cutover**,
+  4. **Shared-File Stagger Rule**,
+  5. **Mandatory Local `clean verify` Gate**.
+
+| Process Improvement #2 Indicator | Baseline (Days 5–6, Pre-`v1.2`) | Transition (Day 7) | Verified Post-`v1.2` (Day 8) | Verdict |
+| :--- | :---: | :---: | :---: | :---: |
+| **PRs Opened & Merged Before `13:00` Cutover** | Late-afternoon clusters (`14:00–16:00`) | `0 / 4` (all merged `15:11–16:38`) | **`3 / 3` (`100%`: PR #36 `11:01`, #37 `11:17`, #38 `11:35`)** | **IMPROVED** |
+| **Active Cycle Time on Day 8 Closed Cards** | `4.8–6.5 h` (feature tasks) | `5.7–7.2 h` | **`1.9–2.1 h`** (`RES-24`, `RES-26`) | **IMPROVED** |
+| **Single-PR Card Bundling Compliance** | `1.57 PR/task` (`RES-15` & `RES-20` split) | `1.33 PR/card` (`RES-21` split pre-`v1.2`) | **`RES-24` = `1` PR (#37); `RES-25` = `1` PR (#39)** *(`RES-26` had planned pre/post-`v1.0.0` tag SHA sync `#36`+`#38`, kept `In Progress` until final merge)* | **IMPROVED** |
+| **Retroactive Bug Cards Created After Fix** | `1` retroactive (`RES-27`, `0.00 h`) + `2` opened during fix (`RES-28`, `RES-29`) | `0` | **`0`** | **IMPROVED** |
+| **Shared-File Merge Conflicts & Post-`Done` PRs** | `0` conflicts / `0` post-`Done` | `0` / `0` | **`0` conflicts / `0` post-`Done` PRs** | **SUSTAINED** |
+| **Git Integration & CI Gate Compliance** | `100%` Merge Commit ONLY | `100%` (`35/35` PRs) | **`100%` (`38/38` PRs merged, `127/127` tests + JaCoCo PASS)** | **SUSTAINED** |
+
+---
+
+## 4. Verification Summary
+
+Both quantitative flow improvements (`v1.1` and `v1.2`) are supported by auditable before-and-after metrics across `day4`, `day6`, `day7`, and `day8` Jira CSV exports and board snapshots. At `v1.0.0` Code Freeze, **`26 / 28`** top-level board cards (**`28 / 30`** total Jira issues) are verified `Done`, WIP limits were respected on every single day (**`0` breaches**), and the remaining `2` open items (`RES-25` and `RES-16`) are disclosed honestly.
