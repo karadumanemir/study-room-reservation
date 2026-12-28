@@ -3,9 +3,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Document Status** | Approved Baseline (`v1.1` — Post-`CR-01` & `CR-02` Enactment via `TDD-6` / `RES-14`) |
+| **Document Status** | Frozen Baseline (`v1.1.1` — Synced with `v1.0.0` Code Freeze) |
 | **Target Release Tag** | `v0.1.0` (MVP Baseline) → `v0.2.0` (Post-CR & NFR) → `v1.0.0` (Code Freeze) |
-| **Base Commit SHA** | `214f903` (`v0.1.0` MVP Baseline — `RES-1`–`RES-10`, `TDD-1`–`TDD-5` merged; next sync at `v1.0.0`) |
+| **Base Commit SHA** | `b98861295ab468c1f53fcd090e2a819d61f8573e` (`v1.0.0` Code Freeze; annotated tag object `8530e10ba048768d9c6bc24ada266a60e1fb96e8`, `2026-12-28`) |
 | **Maintainer** | Muhammet Topcu (with contributions from Emir Karaduman & Samet Küçük) |
 | **Reference Structure** | Ian Sommerville, *Software Engineering* Chapter 4 (educational adaptation) & ISO/IEC/IEEE 29148:2018 principles |
 
@@ -775,3 +775,4 @@ Unlike the product NFRs above (which measure runtime system behavior), the follo
 | `1.0` | 2026-12-23 | Muhammet Topcu & Samet Küçük | Integrated Samet Küçük's Detailed Scenarios #1–#2 (§6.4), merged Emir Karaduman's Sequence Diagram #2 (§8.1.4) & Architecture Trade-Offs (§8.2) from PR #12 (`c6dfdf4`), reconciled `NFR-04` / `SYS-06` / `dto` package notes, and finalized SRS `v1.0` baseline with zero remaining TBDs. | `RES-4` |
 | `1.0.1` | 2026-12-24 | Muhammet Topcu | Synced SRS header Base Commit SHA with annotated MVP release tag `v0.1.0` (`214f903ea5de5d41d4aaf26a47b37b19680909d6`). | `RES-13` / `v0.1.0` |
 | `1.1` | 2026-12-26 | Muhammet Topcu | Enacted `CR-01` (`LABORATORY` `PENDING_APPROVAL` + `ADMIN` approve/reject + `REJECTED`) and `CR-02` (15-min student cancellation cutoff via `Clock`) across §6.3 Decision Table, §6.4 Scenario #3, §8.1.1/8.1.2/8.1.3/8.1.5 UML diagrams, §8.3 Model Evolution, and §10.2 `OQ-01`/`OQ-02`. | `RES-14` / `CR-01`, `CR-02` |
+| `1.1.1` | 2026-12-28 | Muhammet Topcu | Synced SRS header Base Commit SHA with annotated Code Freeze release tag `v1.0.0` (`b98861295ab468c1f53fcd090e2a819d61f8573e`, tag object `8530e10ba048768d9c6bc24ada266a60e1fb96e8`). | `RES-26` / `v1.0.0` |
