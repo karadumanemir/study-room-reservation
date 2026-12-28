@@ -1,20 +1,21 @@
-# Requirement Traceability Matrix (v1.3 — Day 8 Pre-`v1.0.0` Sync)
+# Requirement Traceability Matrix (v1.4 — v1.0.0 Code Freeze Sync)
 
 | Field | Value |
 | :--- | :--- |
-| **Document Status** | `v1.3` (Day 8 Pre-`v1.0.0` Sync — All Day 7 Deliverables, `docs/tdd-evidence.md` & `docs/unresolved-limitations.md` Integrated) |
-| **Work Item** | `RES-13` (`v1.0`) → `RES-14` (`v1.1`) → `RES-23` (`v1.2`) → `RES-26` (`v1.3`) |
+| **Document Status** | `v1.4` (Day 8 — Synced with `v1.0.0` Code Freeze Release Tag) |
+| **Work Item** | `RES-13` (`v1.0`) → `RES-14` (`v1.1`) → `RES-23` (`v1.2`) → `RES-26` (`v1.3`–`v1.4`) |
 | **Release Tag (`v0.1.0`)** | `v0.1.0` (`214f903ea5de5d41d4aaf26a47b37b19680909d6`, annotated tag by Emir Karaduman, `2026-12-24`) |
 | **Release Tag (`v0.2.0`)** | `v0.2.0` (`9790ab6a9223979eb43ce72cd320c11781fb5def`, annotated tag by Emir Karaduman, `2026-12-26`) |
-| **Base Commit SHA (`main`)** | `0359cd5` (Merge PR #35; final `v1.0.0` full SHA sync pending Emir's `RES-24` tag) |
-| **Target Releases** | `v0.1.0` (Released) → `v0.2.0` (Released) → `v1.0.0` (Code Freeze — Day 8) |
+| **Release Tag (`v1.0.0`)** | `v1.0.0` (`b98861295ab468c1f53fcd090e2a819d61f8573e`, tag object `8530e10ba048768d9c6bc24ada266a60e1fb96e8`, annotated tag by Emir Karaduman, `2026-12-28`) |
+| **Base Commit SHA (`main`)** | `b988612` (`v1.0.0` Code Freeze — Merge PR #37) |
+| **Target Releases** | `v0.1.0` (Released) → `v0.2.0` (Released) → `v1.0.0` (Released — Code Freeze) |
 | **Maintainer** | Muhammet Topcu (with contributions from Emir Karaduman & Abdul Samet Küçük) |
 | **Technology Stack** | Java 21, Spring Boot `4.2.1`, Maven Wrapper, JUnit 5, Mockito, AssertJ, MockMvc, JaCoCo `0.8.12`, H2 (Test/CI), PostgreSQL (Docker Runtime) |
 
 ---
 
 > **Transparency Notice (`ORG-04` — Simulated Client & Synthetic Data):**  
-> This project uses an explicitly identified **Simulated Client** (*University Library & Academic Laboratory Operations Coordinator*) and strictly **synthetic** room codes (`SR-101`, `LAB-201`, etc.), user IDs, and reservation records. No external institutional records or personal data are represented below. The `v0.1.0` MVP baseline, `v0.2.0` post-CR/acceptance/NFR milestone, and all Day 7 deliverables (`RES-21` Docker Compose / PostgreSQL 16 / `docs/SETUP.md` / Controlled CI Failure `#153`–`#154`, `RES-22` Controlled Fault Injection / Process Improvement #2 `v1.2`, and `RES-23` `docs/user-guide.md`) are complete on `main`. Remaining Day 8–10 items (`RES-24` Rollback Demo & `v1.0.0` tag, `RES-25` Independent Setup Attempt & frozen Jira export, `RES-26` final `v1.0.0` SHA sync across `SRS.md`/`traceability-matrix.md`/`tdd-evidence.md`, `RES-16` final audit, and `docs/ai-usage-log.md`) remain explicitly marked as pending.
+> This project uses an explicitly identified **Simulated Client** (*University Library & Academic Laboratory Operations Coordinator*) and strictly **synthetic** room codes (`SR-101`, `LAB-201`, etc.), user IDs, and reservation records. No external institutional records or personal data are represented below. The `v0.1.0` MVP baseline, `v0.2.0` post-CR/acceptance/NFR milestone, all Day 7 deliverables (`RES-21`, `RES-22`, `RES-23`), and **`v1.0.0` Code Freeze** (`RES-24` refined `docs/SETUP.md`, `v0.2.0` Rollback Demo & `v1.0.0` tag; `RES-26` unified `docs/tdd-evidence.md`, `docs/unresolved-limitations.md` & `v1.0.0` SHA sync) are complete on `main`. Remaining Day 8–11 packaging items (`RES-25` Independent Setup Attempt / Client Acceptance / frozen Jira export PR, `RES-16` final audit, and `docs/ai-usage-log.md`) remain explicitly marked as pending.
 
 ---
 
@@ -71,11 +72,11 @@
 
 | ORG ID | Requirement Summary | Source | Verification Artifact / Mechanism | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **`ORG-01`** | Protected `main` branch, short-lived `feat/RES-<id>-*` branches, ≥1 substantive peer review, **Merge Commit ONLY** | `SRS.md` §9.1, `docs/kanban-policies.md` `v1.2` §3 & §5 | GitHub branch protection & `PR #1`–`#35` merge history (`100%` Merge Commit ONLY) | Active & Verified (`35/35` PRs) |
+| **`ORG-01`** | Protected `main` branch, short-lived `feat/RES-<id>-*` branches, ≥1 substantive peer review, **Merge Commit ONLY** | `SRS.md` §9.1, `docs/kanban-policies.md` `v1.2` §3 & §5 | GitHub branch protection & `PR #1`–`#37` merge history (`100%` Merge Commit ONLY) | Active & Verified (`37/37` PRs) |
 | **`ORG-02`** | Automated CI gate (`./mvnw -B clean verify`, JDK 21 Temurin) with uploaded JUnit & JaCoCo artifacts + failure/recovery proof | `SRS.md` §9.1, `docs/proposal.md` | `.github/workflows/ci.yml` (`build-and-test`, `package-release`); Controlled CI Failure `#153` (`b9a867e`, `package-release` skipped) & Recovery `#154` (`89a86b9`, `3` artifacts) in `docs/evidence/ci/ci-failure-evidence.md` (PR #34 `09a3374`) | **Verified (`v0.2.0` → Pre-`v1.0.0`)** |
 | **`ORG-03`** | Core business logic (`com.campus.reservation.service`) achieves **≥80% line coverage** via JaCoCo `0.8.12` | `SRS.md` §9.1, `docs/proposal.md` | `pom.xml` (`jacoco-check`, unfiltered `BUNDLE >= 0.80`); `31`-class archive `91.74%` (`docs/evidence/jacoco-coverage-report.md`, PR #29/#30); `32`-class Day 8 verify **`92.00%`** (`345/375` lines) / **`100.00%`** `service/` | **Verified (Pre-`v1.0.0`)** |
 | **`ORG-04`** | Synthetic data only, zero committed secrets, transparent simulated client & AI usage logging | `SRS.md` §9.1, Course Guide §15 | Transparency notices across `docs/*.md`; `.env` gitignored (`.env.example` placeholders only, PR #33); `docs/unresolved-limitations.md`; `docs/ai-usage-log.md` *(pending creation before Day 10)* | Partially Complete (`ai-usage-log.md` pending) |
-| **`ORG-05`** | Requirements remain traceable to code/tests and aligned with `docs/api-contract.md`, `docs/user-guide.md`, and `docs/tdd-evidence.md` | `SRS.md` §9.1 | `docs/traceability-matrix.md` (`v1.3`, `RES-26`), `docs/api-contract.md`, `docs/user-guide.md` (`RES-23`), `docs/SETUP.md` (`RES-21`), `docs/tdd-evidence.md` (`RES-26`), `docs/unresolved-limitations.md` (`RES-26`) | Active & Verified (`v1.3` Pre-`v1.0.0`) |
+| **`ORG-05`** | Requirements remain traceable to code/tests and aligned with `docs/api-contract.md`, `docs/user-guide.md`, and `docs/tdd-evidence.md` | `SRS.md` §9.1 | `docs/traceability-matrix.md` (`v1.4`, `RES-26`), `docs/api-contract.md`, `docs/user-guide.md` (`RES-23`), `docs/SETUP.md` (`RES-21`/`RES-24`), `docs/tdd-evidence.md` (`v1.0.1`), `docs/unresolved-limitations.md` (`v1.0.1`) | Active & Verified (`v1.4` / `v1.0.0`) |
 | **`ORG-06`** | Jira Kanban WIP limits (`Ready [3]`, `In Progress [3]`, `Review [2]`), Cycle Time (`In Progress → Done`), DoD, English repo artifacts | `SRS.md` §9.1, `docs/kanban-policies.md` `v1.2` | Day 4, Day 6 & Day 7 metrics (`PR #19` `31272ca`, `PR #31` `c818b34`, `PR #35` `0359cd5`); **Process Improvement #1 verified** & **Process Improvement #2 (`v1.2`) enacted** (final verification in Day 8 `RES-25`) | Active & Verified (`v1.2` policies) |
 
 ---
@@ -114,7 +115,7 @@
 
 ---
 
-## 3. Merged Pull Requests (`PR #1`–`PR #35`) & Release Tag Tracking
+## 3. Merged Pull Requests (`PR #1`–`PR #37`) & Release Tag Tracking
 
 ### 3.1 Pull Requests Merged to `main` (Merge Commit Only — `ORG-01`)
 
@@ -155,6 +156,8 @@
 | **#33** | `fc2b5bc` | 2026-12-27 | `RES-21` | `feat/RES-21-docker-postgres-setup` | `Dockerfile`, `docker-compose.yml` (PostgreSQL 16 + seed SQL), `.env.example`, `docs/SETUP.md` (`10.31s` cold start), `ReservationRepository` Criteria `Specification` fix |
 | **#34** | `09a3374` | 2026-12-27 | `RES-21` | `chore/RES-21-ci-failure-evidence` | Controlled CI Failure (`#153`, `package-release` skipped) & Green Recovery (`#154`) logs, screenshots & SHA-256 digests (`docs/evidence/ci/`) |
 | **#35** | `0359cd5` | 2026-12-27 | `RES-22` | `feat/RES-22-fault-injection-and-improvement-2` | Controlled Fault Injection (`SYS-06`, 5-layer catch), `docs/kanban-policies.md` `v1.2` (Process Improvement #2), Day 7 Kanban metrics (`day7-*`) |
+| **#36** | `3994d76` | 2026-12-28 | `RES-26` | `feat/RES-26-tdd-evidence-and-limitations` | Unified `docs/tdd-evidence.md` (`TDD-1`–`TDD-6`), `docs/unresolved-limitations.md` (`UL-01`–`UL-08`), and `docs/traceability-matrix.md` `v1.3` |
+| **#37** | `b988612` | 2026-12-28 | `RES-24` | `feat/RES-24-setup-refinement-and-rollback-demo` | Refined `docs/SETUP.md` from `RES-25` feedback, `docker-compose.yml` image tag, `v0.2.0` Rollback Demo evidence (`docs/evidence/rollback-demo-*`) |
 
 ### 3.2 Release Tag Tracking
 
@@ -162,26 +165,25 @@
 | :--- | :--- | :---: | :---: | :---: |
 | **`v0.1.0`** | MVP baseline (`RES-1`–`RES-10`, `TDD-1`–`TDD-5`, `SRS v1.0`) | 2026-12-24 (Day 4) | `214f903ea5de5d41d4aaf26a47b37b19680909d6` | Released |
 | **`v0.2.0`** | Integration Tests #1–#3, `DEF-01`–`DEF-03`, `CR-01`/`CR-02` (`TDD-6`), `AT #1–#2`, JaCoCo `>= 80%` gate, `NFR-01`–`NFR-04` evidence | 2026-12-26 (Day 6) | `9790ab6a9223979eb43ce72cd320c11781fb5def` *(PR #30)*\* | Released |
-| **`v1.0.0`** | Code Freeze (Docker Compose, `SETUP.md`, `user-guide.md`, `tdd-evidence.md`, Fault Injection, Rollback Demo, final traceability) | 2026-12-28 (Day 8) | *Pending* | Pending |
+| **`v1.0.0`** | Code Freeze (Docker Compose, `SETUP.md`, `user-guide.md`, `tdd-evidence.md`, Fault Injection, Rollback Demo, final traceability) | 2026-12-28 (Day 8) | `b98861295ab468c1f53fcd090e2a819d61f8573e` *(tag object `8530e10ba048768d9c6bc24ada266a60e1fb96e8`)* | **Released (Code Freeze)** |
 
 *\*Note on post-`v0.2.0` Day 6 merges:* Two non-code documentation/test PRs merged immediately after annotated tag `v0.2.0` (`9790ab6`, PR #30) on Day 6: **PR #29 (`b80bbdf`)** adding Acceptance Test #3 & the detailed JaCoCo coverage report (`RES-30`), and **PR #31 (`c818b34`)** adding Day 6 Kanban flow metrics (`RES-20`). Both are already on `main` and will be included in release tag **`v1.0.0`**.
 
 ---
 
-## 4. Day 8 (`v1.3` Pre-`v1.0.0`) Audit Summary & Final Roadmap
+## 4. Day 8 (`v1.4` — `v1.0.0` Code Freeze) Audit Summary & Remaining Packaging
 
-- **Verified Test Baseline on `main` (`0359cd5`):** **`127 / 127` tests passing** (`0` failures, `0` errors, `0` skipped, `All coverage checks have been met.` across **`32` compiled classes**, **`92.00%` line coverage** / **`100.00%` core `service/`**, `BUILD SUCCESS`) across **`20` test classes**:
+- **Verified Test Baseline on `main` (`b988612`, `v1.0.0`):** **`127 / 127` tests passing** (`0` failures, `0` errors, `0` skipped, `All coverage checks have been met.` across **`32` compiled classes**, **`92.00%` line coverage** / **`100.00%` core `service/`**, `BUILD SUCCESS`) across **`20` test classes**; `v0.2.0` Rollback Demo verified in [`docs/evidence/rollback-demo-report.md`](./evidence/rollback-demo-report.md) (PR #37 `b988612`).
   - **Acceptance (`2` classes, `4` tests):** `CoreUserJourneysAcceptanceTest` (`2`), `CancellationAndChangeRequestAcceptanceTest` (`2`).
   - **Integration (`4` classes, `21` tests):** `AdminAvailabilityEndToEndIntegrationTest` (`5`), `ChangeRequestTdd6IntegrationTest` (`5`), `ReservationBookingConcurrencyIntegrationTest` (`5`), `ReservationCancellationEndToEndIntegrationTest` (`6`).
   - **NFR (`1` class, `4` tests):** `NfrVerificationIntegrationTest` (`4`).
   - **Controller (`4` classes, `25` tests):** `AdminControllerIntegrationTest` (`7`), `ReservationCancellationControllerTest` (`7`), `ReservationControllerIntegrationTest` (`6`), `RoomControllerIntegrationTest` (`5`).
   - **Service & Concurrency (`7` classes, `69` tests):** `AdminServiceTest` (`9`), `ReservationCancellationServiceTest` (`19`), `ReservationConcurrencyIntegrationTest` (`1`), `ReservationOverlapValidatorTest` (`12`), `ReservationServiceTest` (`10`), `ReservationTimeValidatorTest` (`14`), `RoomServiceTest` (`4`).
   - **Repository & Context (`2` classes, `4` tests):** `DomainRepositorySmokeTest` (`3`), `ReservationApplicationTests` (`1`).
-- **Remaining Day 8–10 Items (`v1.0.0` Code Freeze & Final Packaging):**
-  - **`RES-24`** (Emir — Day 8): `SETUP.md` refinements (after `RES-25`), `v0.2.0` Rollback Demo log, and annotated **`v1.0.0`** Code Freeze tag.
-  - **`RES-25`** (Samet — Day 8): Independent Setup Attempt, simulated client acceptance feedback, Process Improvement #2 final verification, and frozen Jira export.
-  - **`RES-26`** (Muhammet — Day 8 Order 3): Final **`v1.0.0`** tag & full commit SHA sync across `docs/SRS.md`, `docs/traceability-matrix.md`, and `docs/tdd-evidence.md` once `RES-24` pushes `v1.0.0`.
+- **Remaining Day 8–11 Packaging Items (Post-`v1.0.0` Code Freeze):**
+  - **`RES-25`** (Samet — Day 8): Independent Setup Attempt log, simulated client acceptance feedback, Process Improvement #2 final verification, and frozen Jira export.
   - **`RES-16`** (Samet — Day 8–11): Final `README.md`, Git/Kanban audit, submission archive, and **`docs/ai-usage-log.md`** (`ORG-04` — due before Day 10).
+  - **Days 9–12** (Team / Muhammet merge): Final Report, single-page `Evidence Index`, PDF/DOCX exports, §15 Checklist audit, demo rehearsal, and final submission.
 
 ---
 
@@ -194,3 +196,4 @@
 | `1.1` | 2026-12-26 | Muhammet Topcu | Enacted `CR-01` & `CR-02` traceability (`TDD-6` / `RES-14`: Red `30ce630`, Green `e0ac564`, Refactor, `123/123` passing + JaCoCo >=80% PASS), indexed merged PR #18–#26, and recorded `OQ-01`/`OQ-02` closure. | `RES-14` / `TDD-6` |
 | `1.2` | 2026-12-27 | Muhammet Topcu | Synced full `v0.2.0` (`9790ab6a9223979eb43ce72cd320c11781fb5def`) & post-tag Day 6 merges (`b80bbdf` PR #29, `c818b34` PR #31); updated `UR`/`SYS`/`NFR`/`ORG`/`CR` rows with `IT #1–#3`, `AT #1–#3`, JaCoCo `91.74%` / `100.00%`, and `NFR-01`–`04` measurements; added §1.6 Defect Traceability (`DEF-01`–`DEF-03`); recorded `127/127` tests across `20` test classes and linked `docs/user-guide.md`. | `RES-23` / `v0.2.0` |
 | `1.3` | 2026-12-28 | Muhammet Topcu | Integrated Day 7 merges (`PR #32`–`#35`: `docs/user-guide.md`, Docker Compose PostgreSQL 16 + `NFR-03` `10.31s` cold start + `ReservationRepository` Criteria `Specification`, Controlled CI Failure `#153`/`#154`, Controlled Fault Injection, Process Improvement #2 `v1.2`), recorded `32`-class JaCoCo `92.00%` / `100.00%` `service/`, and linked unified `docs/tdd-evidence.md` & `docs/unresolved-limitations.md` (final `v1.0.0` SHA sync pending `RES-24`). | `RES-26` *(Pre-`v1.0.0`)* |
+| `1.4` | 2026-12-28 | Muhammet Topcu | Synced full annotated Code Freeze tag `v1.0.0` (`b98861295ab468c1f53fcd090e2a819d61f8573e`, tag object `8530e10ba048768d9c6bc24ada266a60e1fb96e8`), indexed PR #36 (`RES-26`) & PR #37 (`RES-24` refined `SETUP.md` + `v0.2.0` Rollback Demo), and updated `ORG-01` (`37/37` PRs) & `ORG-05`. | `RES-26` / `v1.0.0` |

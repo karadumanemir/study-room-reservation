@@ -2,9 +2,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Document Version** | `v1.0` (Day 8 — Pre-`v1.0.0` Code Freeze) |
+| **Document Version** | `v1.0.1` (Day 8 — Synced with `v1.0.0` Code Freeze) |
 | **Work Item** | `RES-26` (`Compile unified docs/tdd-evidence.md (TDD-1..6), Unresolved Limitations, and sync docs to v1.0.0`) |
-| **Base Commit SHA (`main`)** | `0359cd5` (Merge PR #35) |
+| **Base Commit SHA (`main`)** | `b98861295ab468c1f53fcd090e2a819d61f8573e` (`v1.0.0` Code Freeze — Merge PR #37) |
 | **Maintainer** | Muhammet Topcu |
 | **Transparency Policy** | `ORG-04` / Course Guide §11 & §15 — honest disclosure of current constraints, practical effects, and deferred items |
 
@@ -26,7 +26,7 @@
 | **`UL-05`** | Operations / DB | Schema managed by Hibernate `ddl-auto=update` instead of versioned migrations (Flyway/Liquibase) | Medium | Rolling back an application image does **not** automatically revert schema changes if future versions alter columns or enums | Safe between `v0.1.0` and `v0.2.0`/`v1.0.0` (`Reservation.status` is `VARCHAR(32)` string enum); introduce Flyway migrations before incompatible schema changes (`RES-24` rollback note) |
 | **`UL-06`** | Functional Scope | Single-day, single-timezone (`Europe/Istanbul`, `A-01`) & deferred features | Low *(Explicitly deferred)* | Overnight bookings crossing midnight, recurring weekly bookings, external calendar sync, email/SMS reminders, room CRUD (`POST`/`DELETE /rooms`), booking quotas, and waitlists are not implemented | Explicitly out of MVP boundary (`docs/proposal.md`, `E2-CAND-01`, `REV-05`); add incrementally after client prioritization |
 | **`UL-07`** | Test Coverage | `30` non-business lines remain uncovered in unfiltered `32`-class JaCoCo bundle | Low | Unused JPA setters (`Room`, `Reservation`), defensive `@PrePersist` branches, `ReservationApplication.main`, and secondary error handlers are unexecuted (`92.00%` bundle / `100.00%` core `service/` line coverage) | Core business rules have `100.00%` line and `97.83%` branch coverage; zero exclusions configured (`docs/evidence/jacoco-coverage-report.md`) |
-| **`UL-08`** | Schedule / Packaging | Remaining Day 8–10 Code Freeze & final submission artifacts pending at `0359cd5` | Informational *(In progress)* | `v1.0.0` tag, Rollback Demo log, Independent Setup Attempt, frozen Jira export, `docs/ai-usage-log.md`, Final Report, and Evidence Index are not yet merged as of `0359cd5` | Scheduled directly under `RES-24`, `RES-25`, `RES-26` (final `v1.0.0` SHA sync), `RES-16`, and Day 9–12 report assembly |
+| **`UL-08`** | Schedule / Packaging | Remaining post-`v1.0.0` submission-prep artifacts pending | Informational *(In progress)* | `v1.0.0` Code Freeze (`b988612`), Rollback Demo, and core doc SHA sync are complete; `RES-25` (Independent Setup Attempt, Client Acceptance, frozen Jira export PR), `RES-16`, `docs/ai-usage-log.md`, Final Report, and Evidence Index remain in progress | Tracked under `RES-25`, `RES-16`, and Day 9–12 Final Report / Evidence Index assembly |
 
 ---
 
@@ -50,6 +50,6 @@ As of `0359cd5` (`.\mvnw.cmd clean verify`, `32` compiled production classes, ze
 No assertion-free tests were added to chase `100%` on `ReservationApplication.main` or unused entity setters (`Room`, `Reservation`). Two secondary handlers in `GlobalExceptionHandler` (`MethodArgumentNotValidException`, `MissingServletRequestParameterException`, `IllegalArgumentException`, and the unexpected `500` catch-all) remain untested because normal endpoints use custom domain exceptions and `@RequestBody`/`@RequestParam` validation mappings.
 
 ### 2.5 Minor Document Synchronization Note (`UL-08`)
-- `docs/SRS.md` header `Base Commit SHA` still reflects `214f903` (`v0.1.0` baseline) pending final Day 8 synchronization to the exact **`v1.0.0`** annotated tag SHA once Emir pushes `v1.0.0` (`RES-24`).
+- `docs/SRS.md` (`v1.1.1`), `docs/traceability-matrix.md` (`v1.4`), `docs/tdd-evidence.md` (`v1.0.1`), and `docs/unresolved-limitations.md` (`v1.0.1`) are synchronized to annotated Code Freeze release tag **`v1.0.0`** (`b98861295ab468c1f53fcd090e2a819d61f8573e`, tag object `8530e10ba048768d9c6bc24ada266a60e1fb96e8`).
 - `docs/ai-usage-log.md` (`ORG-04`) is not yet present in `docs/` and is tracked for creation prior to Day 10 Final Report packaging.
 - Default H2 `spring-boot:run` starts with an empty `rooms` table; synthetic room seed data (`12` rooms) is loaded automatically only under the `docker` profile (`src/main/resources/db/seed-postgres.sql`).

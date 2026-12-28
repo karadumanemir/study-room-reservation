@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Document Version** | `v1.0` (Day 8 — Pre-`v1.0.0` Code Freeze; final `v1.0.0` SHA sync pending `RES-24`) |
+| **Document Version** | `v1.0.1` (Day 8 — Synced with `v1.0.0` Code Freeze) |
 | **Work Item** | `RES-26` (`Compile unified docs/tdd-evidence.md (TDD-1..6), Unresolved Limitations, and sync docs to v1.0.0`) |
-| **Base Commit SHA (`main`)** | `0359cd5` (Merge PR #35) |
-| **Release Tags** | `v0.1.0` (`214f903ea5de5d41d4aaf26a47b37b19680909d6`), `v0.2.0` (`9790ab6a9223979eb43ce72cd320c11781fb5def`), `v1.0.0` *(Pending `RES-24`)* |
+| **Base Commit SHA (`main`)** | `b98861295ab468c1f53fcd090e2a819d61f8573e` (`v1.0.0` Code Freeze — Merge PR #37) |
+| **Release Tags** | `v0.1.0` (`214f903ea5de5d41d4aaf26a47b37b19680909d6`), `v0.2.0` (`9790ab6a9223979eb43ce72cd320c11781fb5def`), `v1.0.0` (`b98861295ab468c1f53fcd090e2a819d61f8573e`, tag object `8530e10ba048768d9c6bc24ada266a60e1fb96e8`) |
 | **Maintainer** | Muhammet Topcu |
 | **Contributors** | Emir Karaduman (`TDD-1`, `TDD-2`), Abdul Samet Küçük (`TDD-3`, `TDD-4`), Muhammet Topcu (`TDD-5`, `TDD-6`) |
 | **Git Integration Policy** | **`100%` Merge Commit ONLY** (`ORG-01`, Squash Merge disabled) — every Red commit remains directly auditable on `main` |
@@ -214,6 +214,7 @@ Full regression suite confirmed **`123/123` passing** at `TDD-6` Refactor (`tdd6
 | **Defect Log (`DEF-01`–`DEF-03`)** | [`defect-log.md`](./defect-log.md), [`def01`](./evidence/def01-reproduction.txt), [`def02`](./evidence/def02-reproduction.txt), [`def03`](./evidence/def03-reproduction.txt) / [`fix`](./evidence/def03-fix-pass.txt) | 3 genuine defects reproduced, fixed, closed with preventive policy rules |
 | **Controlled Fault Injection** | [`fault-injection-report.md`](./evidence/fault-injection-report.md), [`fail`](./evidence/fault-injection-fail.txt), [`pass`](./evidence/fault-injection-pass.txt) | `SYS-06` `<`/`>` → `<=`/`>=` caught across `5` test layers (`5` failures → `127/127` restored) |
 | **Controlled CI Failure & Recovery** | [`ci/ci-failure-evidence.md`](./evidence/ci/ci-failure-evidence.md), [`#153`](./evidence/ci/ci-failure-153-log.txt), [`#154`](./evidence/ci/ci-recovery-154-log.txt) | `SYS-02` break failed `#153` (`package-release` skipped), revert recovered `#154` |
+| **`v0.2.0` Rollback Demo** | [`rollback-demo-report.md`](./evidence/rollback-demo-report.md), [`rollback-demo-log.txt`](./evidence/rollback-demo-log.txt) | Verified rollback & recovery between `v0.2.0` and latest image (`RES-24`, PR #37 `b988612`) |
 | **JaCoCo `0.8.12` Coverage Report** | [`jacoco-coverage-report.md`](./evidence/jacoco-coverage-report.md), [`jacoco-summary.csv`](./evidence/jacoco-summary.csv) | `31`-class archive: `91.74%` bundle / `100.00%` `service/`; `32`-class Day 8 verify: `92.00%` bundle (`345/375`) / `100.00%` `service/` |
 | **Unresolved Limitations** | [`unresolved-limitations.md`](./unresolved-limitations.md) | Transparent `UL-01`–`UL-08` register (`ORG-04`) |
 
