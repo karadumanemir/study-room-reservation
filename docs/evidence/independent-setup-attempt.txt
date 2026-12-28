@@ -1,0 +1,221 @@
+=== INDEPENDENT SETUP ATTEMPT — FULL VERIFICATION (SETUP.md §1–§6) ===
+Timestamp: 2026-12-28 11:02:04 +03:00
+Branch: feat/RES-25-independent-setup-and-acceptance | HEAD: 0359cd5
+PowerShell: 5.1.26100.9818
+Docker: Docker version 29.10.2, build 57d3ebd | Docker Compose version v5.8.1
+
+--- 1. Container Status & Startup Logs (§3) ---
+NAME                  IMAGE                        COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+study-room-app        study-room-reservation-app   "java -jar /app/app.ÔÇĞ"   app        3 minutes ago   Up 3 minutes (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+study-room-postgres   postgres:16-alpine           "docker-entrypoint.sÔÇĞ"   postgres   3 minutes ago   Up 3 minutes (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+
+
+study-room-app  | 2026-12-28T10:58:23.868+03:00  INFO 1 --- [study-room-
+reservation] [           main] com.zaxxer.hikari.pool.HikariPool        
+: HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7bb25
+046
+study-room-app  | 	Database JDBC URL [jdbc:postgresql://postgres:5432/re
+servation_db]
+study-room-app  | 	Database driver: PostgreSQL JDBC Driver
+study-room-app  | 	Database dialect: PostgreSQLDialect
+study-room-app  | 2026-12-28T10:58:25.230+03:00  WARN 1 --- [study-room-
+reservation] [           main] org.hibernate.orm.jdbc.warn              
+: HHH000247: ErrorCode: 0, SQLState: 00000
+study-room-app  | 2026-12-28T10:58:25.230+03:00  WARN 1 --- [study-room-
+reservation] [           main] org.hibernate.orm.jdbc.warn              
+: constraint "ukpwsjifwofg0y1ux7gtd8sveqq" of relation "rooms" does not 
+exist, skipping
+study-room-app  | 2026-12-28T10:58:25.243+03:00  INFO 1 --- [study-room-
+reservation] [           main] j.LocalContainerEntityManagerFactoryBean 
+: Initialized JPA EntityManagerFactory for persistence unit 'default'
+study-room-app  | 2026-12-28T10:58:27.276+03:00  INFO 1 --- [study-room-
+reservation] [           main] c.c.reservation.ReservationApplication   
+: Started ReservationApplication in 7.285 seconds (process running for 7
+.985)
+
+
+
+--- 2. Friction Proof: PowerShell 5.1 literal 'curl -s' (§3) ---
+powershell : Invoke-WebRequest : Cannot process command because of one o
+r more missin
+At line:17 char:6
++ Log (powershell -NoProfile -NonInteractive -Command "curl -s http://l 
+...
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Invoke-WebReque... or more 
+    missin:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+g mandatory parameters: Uri.
+At line:1 char:1
++ curl -s http://localhost:8080/actuator/health
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Invoke-WebRequest], 
+    ParameterBindingException
+    + FullyQualifiedErrorId : MissingMandatoryParameter,Microsoft.Power 
+   Shell.Commands.InvokeWebRequestCommand
+ 
+
+--- 3. Health Check via curl.exe + Latency (§3 / NFR-03) ---
+Health latency: 63,0 ms
+HTTP/1.1 200 
+Content-Type: application/vnd.spring-boot.actuator.v3+json
+Transfer-Encoding: chunked
+Date: Mon, 28 Dec 2026 08:02:07 GMT
+
+{"groups":["liveness","readiness"],"status":"UP"}
+
+--- 4. Friction Proof: Hardcoded Past Timestamp in SETUP.md §5.3 (2026-12-28T10:00:00) ---
+HTTP/1.1 400 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 28 Dec 2026 08:02:07 GMT
+Connection: close
+
+{"timestamp":"2026-12-28T08:02:07.320182322Z","status":400,"error":"Bad Request","message":"Reservation start time must not be in the past.","path":"/api/reservations"}
+
+--- 5. Core API Smoke Tests (8/8 Flows with Dynamic Future Date: 2026-12-29) ---
+
+[5.1] GET /api/rooms (expect 12 rooms, 10 active):
+HTTP OK | Total rooms=12, Active=10, First=LAB-201, Lab9=SR-105 (id=5)
+
+[5.2] GET /api/rooms/available?date=2026-12-29&start=10:00&end=11:00:
+Available count=10
+
+[5.3] POST /api/reservations (STUDY_ROOM id=1 -> expect 201 CONFIRMED):
+HTTP/1.1 201 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 28 Dec 2026 08:02:07 GMT
+
+{"id":1,"roomId":1,"userId":"student-101","startTime":"2026-12-29T10:00:00","endTime":"2026-12-29T11:00:00","status":"CONFIRMED","createdAt":"2026-12-28T11:02:07.827851305"}
+
+[5.4] POST /api/reservations (LABORATORY id=9, CR-01 -> expect 201 PENDING_APPROVAL):
+HTTP/1.1 201 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 28 Dec 2026 08:02:07 GMT
+
+{"id":2,"roomId":9,"userId":"student-101","startTime":"2026-12-29T11:00:00","endTime":"2026-12-29T12:00:00","status":"PENDING_APPROVAL","createdAt":"2026-12-28T11:02:07.901983455"}
+
+[5.5] GET /api/admin/reservations (unfiltered & filtered on PostgreSQL):
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 350
+Date: Mon, 28 Dec 2026 08:02:07 GMT
+
+[{"id":1,"roomId":1,"userId":"student-101","startTime":"2026-12-29T10:00:00","endTime":"2026-12-29T11:00:00","status":"CONFIRMED","createdAt":"2026-12-28T11:02:07.827851"},{"id":2,"roomId":9,"userId":"student-101","startTime":"2026-12-29T11:00:00","endTime":"2026-12-29T12:00:00","status":"PENDING_APPROVAL","createdAt":"2026-12-28T11:02:07.901983"}]
+
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 179
+Date: Mon, 28 Dec 2026 08:02:08 GMT
+
+[{"id":2,"roomId":9,"userId":"student-101","startTime":"2026-12-29T11:00:00","endTime":"2026-12-29T12:00:00","status":"PENDING_APPROVAL","createdAt":"2026-12-28T11:02:07.901983"}]
+
+[5.6] PATCH /api/admin/reservations/2/approve (CR-01 -> expect 200 CONFIRMED):
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 170
+Date: Mon, 28 Dec 2026 08:02:08 GMT
+
+{"id":2,"roomId":9,"userId":"student-101","startTime":"2026-12-29T11:00:00","endTime":"2026-12-29T12:00:00","status":"CONFIRMED","createdAt":"2026-12-28T11:02:07.901983"}
+
+[5.7] DELETE /api/reservations/1 (CR-02 >=15m -> expect 200 CANCELLED):
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 28 Dec 2026 08:02:08 GMT
+
+{"id":1,"roomId":1,"userId":"student-101","startTime":"2026-12-29T10:00:00","endTime":"2026-12-29T11:00:00","status":"CANCELLED","createdAt":"2026-12-28T11:02:07.827851"}
+
+[5.8] PATCH /api/admin/rooms/1/status active=false (REV-01 -> expect 200 active=false):
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 102
+Date: Mon, 28 Dec 2026 08:02:08 GMT
+
+{"id":1,"code":"SR-101","name":"Quiet Study Room 101","type":"STUDY_ROOM","capacity":4,"active":false}
+
+--- 6. Friction Proof: PowerShell 5.1 '&&' Operator (§6) ---
+powershell : At line:1 char:8
+At line:69 char:6
++ Log (powershell -NoProfile -NonInteractive -Command "echo a && echo b 
+...
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (At line:1 char:8:String) [ 
+   ], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
++ echo a && echo b
++        ~~
+The token '&&' is not a valid statement separator in this version.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorR 
+   ecordException
+    + FullyQualifiedErrorId : InvalidEndOfLine
+ 
+
+--- 7. Repeatable Cold Reset Benchmark (§6 / NFR-03 <= 20s) ---
+docker :  Container study-room-app Stopping 
+At line:73 char:6
++ Log (docker compose down -v 2>&1 | Out-String)
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container study-room-app  
+   Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container study-room-app Stopped 
+ Container study-room-app Removing 
+ Container study-room-app Removed 
+ Container study-room-postgres Stopping 
+ Container study-room-postgres Stopped 
+ Container study-room-postgres Removing 
+ Container study-room-postgres Removed 
+ Volume study-room-reservation_postgres_data Removing 
+ Network study-room-reservation_default Removing 
+ Volume study-room-reservation_postgres_data Removed 
+ Network study-room-reservation_default Removed 
+
+docker :  Network study-room-reservation_default Creating 
+At line:74 char:6
++ Log (docker compose up -d 2>&1 | Out-String)
++      ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Network study-...fault Cr 
+   eating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Volume study-room-reservation_postgres_data Creating 
+ Volume study-room-reservation_postgres_data Created 
+ Network study-room-reservation_default Created 
+ Container study-room-postgres Creating 
+ Container study-room-postgres Created 
+ Container study-room-app Creating 
+ Container study-room-app Created 
+ Container study-room-postgres Starting 
+ Container study-room-postgres Started 
+ Container study-room-postgres Waiting 
+ Container study-room-postgres Healthy 
+ Container study-room-app Starting 
+ Container study-room-app Started 
+
+Cold reset (down -v; up -d) to HTTP 200 /actuator/health: 20,25 s (ready=True, NFR-03 threshold <= 20.00 s)
+Post-reset DB state: rooms=12 (SR-101 active=True), reservations=0
+
+--- 8. Clean Shutdown ---
+docker :  Container study-room-app Stopping 
+At line:94 char:6
++ Log (docker compose down 2>&1 | Out-String)
++      ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container study-room-app  
+   Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container study-room-app Stopped 
+ Container study-room-app Removing 
+ Container study-room-app Removed 
+ Container study-room-postgres Stopping 
+ Container study-room-postgres Stopped 
+ Container study-room-postgres Removing 
+ Container study-room-postgres Removed 
+ Network study-room-reservation_default Removing 
+ Network study-room-reservation_default Removed 

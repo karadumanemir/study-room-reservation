@@ -1,0 +1,160 @@
+=== INDEPENDENT SETUP POST-FIX RE-VERIFICATION (RES-25 / SETUP.md v2) ===
+Timestamp: 2026-12-28 11:21:14 +03:00
+Branch: feat/RES-25-independent-setup-and-acceptance | Merged main HEAD: b988612
+Latest main merges:
+b988612 | 2026-12-28 11:17 | Merge pull request #37 from karadumanemir/feat/RES-24-setup-refinement-and-rollback-demo
+3994d76 | 2026-12-28 11:01 | Merge pull request #36 from karadumanemir/feat/RES-26-tdd-evidence-and-limitations
+0359cd5 | 2026-12-27 16:38 | Merge pull request #35 from karadumanemir/feat/RES-22-fault-injection-and-improvement-2
+09a3374 | 2026-12-27 15:44 | Merge pull request #34 from karadumanemir/chore/RES-21-ci-failure-evidence
+3d2b151 | 2026-12-27 15:13 | Merge pull request #32 from karadumanemir/feat/RES-23-user-guide-and-traceability
+
+--- 1. Verify SETUP.md ASCII & Updated Sections ---
+Checks => EnDashPresent=False (expect False) | WinInstall=True | CurlExe=True | FutureDatePlaceholder=True | PsSemicolon=True | RollbackSection=True
+
+--- 2. Clean Teardown (docker compose down -v) ---
+docker :  Volume study-room-reservation_postgres_data Removing 
+At line:26 char:6
++ Log (docker compose down -v 2>&1 | Out-String)
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Volume study-r..._data Removing :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Volume study-room-reservation_postgres_data Removed 
+
+--- 3. Cold Startup Only (docker compose up -d -> HTTP 200 /actuator/health, NFR-03 <= 20s) ---
+docker :  Image study-room-reservation:latest Pulling 
+At line:30 char:6
++ Log (docker compose up -d 2>&1 | Out-String)
++      ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Image study-ro...latest Pulling :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Image study-room-reservation:latest pull access denied for study-room-reservation, repository does not exist or may require 'docker login' 
+ Image study-room-reservation:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 586B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 870B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#3 DONE 1.2s
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:21-jdk-alpine
+#4 DONE 1.2s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 116B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [builder 1/7] FROM docker.io/library/eclipse-temurin:21-jdk-alpine@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13
+#7 resolve docker.io/library/eclipse-temurin:21-jdk-alpine@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13 0.1s done
+#7 DONE 0.1s
+
+#8 [stage-1 1/5] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#8 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#8 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.1s done
+#8 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 6.50kB 0.0s done
+#6 DONE 0.0s
+
+#9 [stage-1 2/5] RUN apk add --no-cache curl tzdata     && addgroup -S appgroup     && adduser -S appuser -G appgroup
+#9 CACHED
+
+#10 [builder 2/7] WORKDIR /workspace
+#10 CACHED
+
+#11 [builder 3/7] COPY .mvn/ .mvn/
+#11 CACHED
+
+#12 [builder 5/7] RUN sed -i 's/\r$//' mvnw && chmod +x mvnw && ./mvnw -B dependency:go-offline
+#12 CACHED
+
+#13 [builder 7/7] RUN ./mvnw -B package -DskipTests
+#13 CACHED
+
+#14 [stage-1 4/5] COPY --from=builder /workspace/target/reservation-*.jar /app/app.jar
+#14 CACHED
+
+#15 [stage-1 3/5] WORKDIR /app
+#15 CACHED
+
+#16 [builder 4/7] COPY mvnw pom.xml ./
+#16 CACHED
+
+#17 [builder 6/7] COPY src/ src/
+#17 CACHED
+
+#18 [stage-1 5/5] RUN chown appuser:appgroup /app/app.jar
+#18 CACHED
+
+#19 exporting to image
+#19 exporting layers done
+#19 exporting manifest sha256:d156d806b05694550cb702ba30b48197a48c18e2047b19150639c5b934391588 done
+#19 exporting config sha256:50afe804c7d39afc3d4e62afa0ead6ec85392c117cbb145317d3d4e3f9564152 done
+#19 exporting attestation manifest sha256:341ee90b7fb9fd0ce34a8c0a71da0ab26f6ab76a371718998ff56da760180246
+#19 exporting attestation manifest sha256:341ee90b7fb9fd0ce34a8c0a71da0ab26f6ab76a371718998ff56da760180246 0.0s done
+#19 exporting manifest list sha256:fb056c2ff89245456423b82098150c5d795a9f4ce9a71a6264a5a584b1d91e0e 0.0s done
+#19 naming to docker.io/library/study-room-reservation:latest done
+#19 unpacking to docker.io/library/study-room-reservation:latest 0.0s done
+#19 DONE 0.2s
+
+#20 resolving provenance for metadata file
+#20 DONE 0.0s
+ Image study-room-reservation:latest Built 
+ Network study-room-reservation_default Creating 
+ Volume study-room-reservation_postgres_data Creating 
+ Volume study-room-reservation_postgres_data Created 
+ Network study-room-reservation_default Created 
+ Container study-room-postgres Creating 
+ Container study-room-postgres Created 
+ Container study-room-app Creating 
+ Container study-room-app Created 
+ Container study-room-postgres Starting 
+ Container study-room-postgres Started 
+ Container study-room-postgres Waiting 
+ Container study-room-postgres Healthy 
+ Container study-room-app Starting 
+ Container study-room-app Started 
+
+Cold startup (up -d only, excluding teardown) to HTTP 200: 20,26 s (ready=True, NFR-03 threshold <= 20.00 s)
+
+--- 4. Verify Updated §3 Health Command (curl.exe -s) ---
+Response (30,0 ms): {"groups":["liveness","readiness"],"status":"UP"}
+
+--- 5. Verify Updated §5 PowerShell 5.1 One-Liner (--data-binary @- with future date) ---
+HTTP/1.1 201 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 28 Dec 2026 08:21:44 GMT
+
+{"id":1,"roomId":1,"userId":"student-101","startTime":"2026-12-29T10:00:00","endTime":"2026-12-29T11:00:00","status":"CONFIRMED","createdAt":"2026-12-28T11:21:44.130934793"}
+
+--- 6. Verify Updated §6 PowerShell 5.1 Reset Command (docker compose down -v; docker compose up -d) ---
+Reset breakdown => teardown(down -v)=1,71 s | cold-start(up -d -> 200)=15,14 s (ready=True)
+Post-reset state => rooms=12 (SR-101 active=True), reservations=0
+
+--- 7. Clean Shutdown ---
+docker :  Container study-room-app Stopping 
+At line:74 char:6
++ Log (docker compose down 2>&1 | Out-String)
++      ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container study-room-app Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container study-room-app Stopped 
+ Container study-room-app Removing 
+ Container study-room-app Removed 
+ Container study-room-postgres Stopping 
+ Container study-room-postgres Stopped 
+ Container study-room-postgres Removing 
+ Container study-room-postgres Removed 
+ Network study-room-reservation_default Removing 
+ Network study-room-reservation_default Removed 
