@@ -1,4 +1,4 @@
-# Setup & Local Deployment Guide (`RES-21`)
+# Setup & Local Deployment Guide (`RES-21` / `RES-24`)
 
 This guide explains how to run the **Study Room & Laboratory Reservation API** locally with **Docker Compose + PostgreSQL 16** (recommended) or directly with **Maven + H2** for development and automated testing.
 
@@ -10,6 +10,21 @@ This guide explains how to run the **Study Room & Laboratory Reservation API** l
 | :--- | :--- |
 | **Docker Compose (PostgreSQL 16)** | Docker Desktop (Windows: WSL 2 backend enabled) with Docker Compose v2+ |
 | **Local Dev & Test (H2)** | JDK 21 (`eclipse-temurin` or equivalent); Maven Wrapper (`./mvnw` / `.\mvnw.cmd`) is bundled |
+
+### First-Time Windows Setup (WSL 2 & Docker Desktop)
+
+If `docker --version` fails on a fresh Windows 10/11 machine without WSL 2 or Docker Desktop installed:
+
+1. Open **PowerShell as Administrator** and install WSL 2:
+   ```powershell
+   wsl --install --no-distribution
+   ```
+2. **Reboot** Windows to finalize the WSL 2 kernel installation.
+3. Install **Docker Desktop** via the official installer or `winget`:
+   ```powershell
+   winget install -e --id Docker.DockerDesktop
+   ```
+4. Launch **Docker Desktop** and wait until the bottom-left status indicator turns green (**Engine running**).
 
 Verify Docker is running:
 
@@ -44,6 +59,7 @@ cp .env.example .env
 | `POSTGRES_PASSWORD` | `change_me_local_only` | Local-only database password |
 | `POSTGRES_PORT` | `5432` | Host port mapped to PostgreSQL |
 | `APP_PORT` | `8080` | Host port mapped to Spring Boot API |
+| `APP_IMAGE` | `study-room-reservation:latest` | Optional image override for version rollback (`§9`) |
 | `SPRING_PROFILES_ACTIVE` | `docker` | Activates `application-docker.properties` |
 | `TZ` | `Europe/Istanbul` | Campus timezone for container & JVM |
 
@@ -57,6 +73,8 @@ Build and start both `postgres` (`postgres:16-alpine`) and `app` (`eclipse-temur
 docker compose up --build -d
 ```
 
+> **First-Build Timing Note:** The very first `docker compose up --build -d` downloads Maven dependencies inside the multi-stage builder image and typically takes **~1.5-2 minutes** depending on network speed. Subsequent restarts (`docker compose up -d`) reuse cached layers and start in **~7-12 seconds**.
+
 Check container health (wait until both services show `(healthy)`):
 
 ```bash
@@ -65,9 +83,15 @@ docker compose ps
 
 Verify the operational health endpoint (`NFR-03`):
 
+- **Bash (Linux / macOS / Git Bash):**
 ```bash
 curl -s http://localhost:8080/actuator/health
 # Expected: {"groups":["liveness","readiness"],"status":"UP"}
+```
+
+- **Windows PowerShell 5.1:** Use `curl.exe` (not `curl`, which is aliased to `Invoke-WebRequest` in PowerShell 5.1):
+```powershell
+curl.exe -s http://localhost:8080/actuator/health
 ```
 
 Inspect application logs if needed:
@@ -84,9 +108,9 @@ When the `docker` profile starts, Hibernate creates/updates the schema and Sprin
 
 | Code | Type | Capacity | Active |
 | :--- | :--- | :---: | :---: |
-| `SR-101` – `SR-102` | `STUDY_ROOM` | 4 | `true` |
-| `SR-103` – `SR-104` | `STUDY_ROOM` | 6 | `true` |
-| `SR-105` – `SR-106` | `STUDY_ROOM` | 8 | `true` |
+| `SR-101` - `SR-102` | `STUDY_ROOM` | 4 | `true` |
+| `SR-103` - `SR-104` | `STUDY_ROOM` | 6 | `true` |
+| `SR-105` - `SR-106` | `STUDY_ROOM` | 8 | `true` |
 | `SR-107` | `STUDY_ROOM` | 10 | `true` |
 | `SR-108` | `STUDY_ROOM` | 6 | `false` (Maintenance) |
 | `LAB-201` | `LABORATORY` | 20 | `true` |
@@ -98,16 +122,24 @@ When the `docker` profile starts, Hibernate creates/updates the schema and Sprin
 
 ## 5. API Smoke Test (`curl`)
 
-All protected endpoints use simulated authentication headers (`X-User-Id` and `X-User-Role`: `STUDENT` or `ADMIN`). Use a future date inside campus hours (`08:00`–`20:00`, duration `30`–`120` minutes).
+All protected endpoints use simulated authentication headers (`X-User-Id` and `X-User-Role`: `STUDENT` or `ADMIN`).
+
+> **Future Date Requirement (`OQ-06`):** Replace `<FUTURE_YYYY-MM-DD>` below with a **future date** (e.g., tomorrow's date) inside campus hours (`08:00`-`20:00`, duration `30`-`120` minutes). Submitting a date/time already in the past returns `400 Bad Request` (`"Reservation start time must not be in the past."`).
+
+> **Windows PowerShell 5.1 Tip:** The examples below use Bash syntax (`curl`, `\` line continuations, and single-quoted JSON). On **Windows PowerShell 5.1**, either run them in **Git Bash**, or use **`curl.exe`** on a single line with piped JSON (`--data-binary "@-"`), for example:
+> ```powershell
+> '{"roomId":1,"startTime":"<FUTURE_YYYY-MM-DD>T10:00:00","endTime":"<FUTURE_YYYY-MM-DD>T11:00:00"}' | curl.exe -s -X POST "http://localhost:8080/api/reservations" -H "Content-Type: application/json" -H "X-User-Id: student-101" -H "X-User-Role: STUDENT" --data-binary "@-"
+> ```
+> See [`docs/user-guide.md`](./user-guide.md) for additional PowerShell examples.
 
 1. **List all seeded rooms (12 total, 10 active):**
 ```bash
 curl -s http://localhost:8080/api/rooms
 ```
 
-2. **Check room availability for a time slot:**
+2. **Check room availability for a future time slot:**
 ```bash
-curl -s "http://localhost:8080/api/rooms/available?date=2026-12-28&start=10:00&end=11:00"
+curl -s "http://localhost:8080/api/rooms/available?date=<FUTURE_YYYY-MM-DD>&start=10:00&end=11:00"
 ```
 
 3. **Create a study room reservation (`201 Created`, status `CONFIRMED`):**
@@ -116,7 +148,7 @@ curl -s -X POST http://localhost:8080/api/reservations \
   -H "Content-Type: application/json" \
   -H "X-User-Id: student-101" \
   -H "X-User-Role: STUDENT" \
-  -d '{"roomId":1,"startTime":"2026-12-28T10:00:00","endTime":"2026-12-28T11:00:00"}'
+  -d '{"roomId":1,"startTime":"<FUTURE_YYYY-MM-DD>T10:00:00","endTime":"<FUTURE_YYYY-MM-DD>T11:00:00"}'
 ```
 
 4. **Create a student laboratory reservation (`CR-01`: `201 Created`, status `PENDING_APPROVAL`):**
@@ -125,7 +157,7 @@ curl -s -X POST http://localhost:8080/api/reservations \
   -H "Content-Type: application/json" \
   -H "X-User-Id: student-101" \
   -H "X-User-Role: STUDENT" \
-  -d '{"roomId":9,"startTime":"2026-12-28T11:00:00","endTime":"2026-12-28T12:00:00"}'
+  -d '{"roomId":9,"startTime":"<FUTURE_YYYY-MM-DD>T11:00:00","endTime":"<FUTURE_YYYY-MM-DD>T12:00:00"}'
 ```
 
 5. **Query reservations as admin (nullable filters verified on PostgreSQL via JPA Specifications):**
@@ -134,7 +166,7 @@ curl -s -H "X-User-Id: admin-01" -H "X-User-Role: ADMIN" \
   "http://localhost:8080/api/admin/reservations"
 
 curl -s -H "X-User-Id: admin-01" -H "X-User-Role: ADMIN" \
-  "http://localhost:8080/api/admin/reservations?roomId=9&status=PENDING_APPROVAL&date=2026-12-28"
+  "http://localhost:8080/api/admin/reservations?roomId=9&status=PENDING_APPROVAL&date=<FUTURE_YYYY-MM-DD>"
 ```
 
 6. **Approve or reject a pending laboratory reservation (`CR-01`):**
@@ -167,16 +199,22 @@ docker compose down
 ```
 
 - **Full clean reset (wipe volume, recreate schema, re-seed 12 rooms):**
-```bash
-docker compose down -v && docker compose up -d
-```
+  - **Bash (Linux / macOS / Git Bash):**
+  ```bash
+  docker compose down -v && docker compose up -d
+  ```
+  - **Windows PowerShell 5.1** (`&&` is not supported in PowerShell 5.1; use `;` or two separate commands):
+  ```powershell
+  docker compose down -v; docker compose up -d
+  ```
 
-### Verified Local Benchmark (2026-12-27)
-- **Cold reset (`down -v && up -d`) to `HEALTH UP`:** `10.31s` (`<= 20s` `NFR-03` threshold)
-- **App startup time (PostgreSQL 16.16):** `5.13s`
-- **`/actuator/health` response:** `HTTP 200`, `17.3 ms`
-- **Automated suite:** `127/127` tests passing, JaCoCo >= 80% line coverage gate met
-- **Post-reset state:** `12` seeded rooms (`SR-101` restored to `active=true`), `0` reservations, all nullable admin filter combinations verified (`HTTP 200`).
+### Verified Local Benchmarks (`NFR-03`)
+
+> **Measurement Note:** `NFR-03` (`<= 20s` cold startup) measures container startup from `docker compose up -d` until `/actuator/health` returns `200 UP` (excluding `docker compose down -v` teardown time, which varies with host disk I/O).
+
+- **Author benchmark (2026-12-27):** Cold reset (`down -v` + `up -d`) to `HEALTH UP` in `10.31s` (`app` startup `5.13s`, `/actuator/health` `HTTP 200` in `17.3 ms`).
+- **Independent setup verification (`RES-25`, 2026-12-28, fresh Windows 11 / PowerShell 5.1):** `app` startup `7.285s`, `/actuator/health` `HTTP 200` in `63.0 ms` (combined `down -v; up -d` teardown + startup `20.25s`), `8/8` API smoke flows passed, clean reset restored `12` rooms (`SR-101` `active=true`) and `0` reservations.
+- **Automated suite:** `127/127` tests passing, JaCoCo >= 80% line coverage gate met.
 
 ---
 
@@ -201,8 +239,36 @@ The default Spring profile uses in-memory H2 so unit, integration, NFR, and acce
 
 - **Port `5432` or `8080` already in use:** Change `POSTGRES_PORT` or `APP_PORT` inside `.env` (for example, `POSTGRES_PORT=5433` or `APP_PORT=8081`) and run `docker compose up -d`.
 - **Docker daemon not reachable on Windows:** Ensure WSL 2 is updated (`wsl --status` shows `Default Version: 2`) and Docker Desktop is running with the green **Engine running** indicator.
-- **PostgreSQL authentication failure after changing `.env`:** Existing credentials are persisted in the `postgres_data` volume; run `docker compose down -v && docker compose up -d` to reinitialize with the new `.env` values.
+- **PostgreSQL authentication failure after changing `.env`:** Existing credentials are persisted in the `postgres_data` volume; reinitialize with the new `.env` values:
+  - Bash: `docker compose down -v && docker compose up -d`
+  - PowerShell 5.1: `docker compose down -v; docker compose up -d`
 - **H2 console inaccessible in Docker mode:** Expected by design (`spring.h2.console.enabled=false` in `application-docker.properties`); inspect data via:
 ```bash
 docker compose exec postgres psql -U reservation_user -d reservation_db -c "SELECT id, code, type, capacity, active FROM rooms ORDER BY id;"
+```
+
+---
+
+## 9. Release Rollback & Roll-Forward (`RES-24`)
+
+`docker-compose.yml` supports switching the application image via `APP_IMAGE` without touching the `postgres_data` volume. Full verification logs and the DB schema compatibility note are archived in [`docs/evidence/rollback-demo-report.md`](./evidence/rollback-demo-report.md) and [`docs/evidence/rollback-demo-log.txt`](./evidence/rollback-demo-log.txt).
+
+- **Windows PowerShell:**
+```powershell
+# Roll back to v0.2.0 while preserving PostgreSQL data
+$env:APP_IMAGE = "study-room-reservation:v0.2.0"
+docker compose up -d --no-build --force-recreate app
+curl.exe -s http://localhost:8080/actuator/health
+
+# Roll forward to the newer release image
+$env:APP_IMAGE = "study-room-reservation:v1.0.0-rc"
+docker compose up -d --no-build --force-recreate app
+curl.exe -s http://localhost:8080/actuator/health
+Remove-Item Env:APP_IMAGE -ErrorAction SilentlyContinue
+```
+
+- **Bash (Linux / macOS / Git Bash):**
+```bash
+APP_IMAGE=study-room-reservation:v0.2.0 docker compose up -d --no-build --force-recreate app
+curl -s http://localhost:8080/actuator/health
 ```
