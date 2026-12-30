@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Document Version** | `v1.0` (Aligned with release tag `v0.2.0` / `main` commit `c818b34`) |
+| **Document Version** | `v1.0.1` (Synced with `v1.0.0` Code Freeze — `b98861295ab468c1f53fcd090e2a819d61f8573e`) |
 | **Work Item** | `RES-23` (`Write Quick-Start User Guide (docs/user-guide.md) and update Traceability Matrix for v0.2.0 and CR-01/02`) |
 | **Maintainer** | Muhammet Topcu |
 | **Technology Stack** | Java 21, Spring Boot `4.2.1`, Maven Wrapper, REST JSON API, Campus Timezone `Europe/Istanbul` |
@@ -11,7 +11,7 @@
 ---
 
 > **Transparency Notice (`ORG-04` — Simulated Auth & Synthetic Data):**  
-> This application uses **simulated HTTP header authentication** (`X-User-Id` and `X-User-Role`) instead of a live university SSO/LDAP server, and exclusively **synthetic** room codes (`SR-101`, `LAB-201`), user IDs (`student-01`, `admin-01`), and reservations. Zero real personal data is stored or processed. For containerized **PostgreSQL + synthetic seed data** startup, see `docs/SETUP.md` *(scheduled in `RES-21`)*.
+> This application uses **simulated HTTP header authentication** (`X-User-Id` and `X-User-Role`) instead of a live university SSO/LDAP server, and exclusively **synthetic** room codes (`SR-101`, `LAB-201`), user IDs (`student-01`, `admin-01`), and reservations. Zero real personal data is stored or processed. For containerized **PostgreSQL + synthetic seed data** startup, see [`docs/SETUP.md`](./SETUP.md).
 
 ---
 
@@ -30,7 +30,7 @@
 ```
 
 - **Default database:** In-memory H2 (`jdbc:h2:mem:reservationdb;DB_CLOSE_DELAY=-1`) with `spring.jpa.hibernate.ddl-auto=update` and `spring.jpa.open-in-view=false`.
-- **Important note on initial rooms:** Starting with the default H2 profile launches with an **empty database** (automated tests seed rooms automatically inside each test fixture). To work against pre-seeded rooms (`SR-*`, `LAB-*`) backed by PostgreSQL, follow the Docker Compose guide in `docs/SETUP.md` *(coming in `RES-21`)*.
+- **Important note on initial rooms:** Starting with the default H2 profile launches with an **empty database** (automated tests seed rooms automatically inside each test fixture). To work against pre-seeded rooms (`SR-*`, `LAB-*`) backed by PostgreSQL, follow the Docker Compose guide in [`docs/SETUP.md`](./SETUP.md).
 
 ### 1.2 Operational Health Check (`NFR-03`)
 
@@ -75,7 +75,7 @@ Protected endpoints rely on two simulated HTTP headers (`required = false` bindi
 
 ---
 
-## 3. Core Rules Summary (`v0.2.0`)
+## 3. Core Rules Summary (`v1.0.0`)
 
 - **Opening Hours & Same-Day Rule (`SYS-01`, `OQ-06`):** Reservations must start and end on the **same calendar day** (`Europe/Istanbul`) within **`08:00–20:00`**. On `POST /api/reservations`, `startTime` must not be in the past (`startTime >= now(clock)`).
 - **Duration (`SYS-02`):** Between **`30` and `120` minutes** inclusive (`endTime > startTime`).
@@ -310,8 +310,10 @@ All `4xx` / `5xx` errors return a sanitized JSON `ApiError` payload without inte
 ## 7. Related Documentation
 
 - API & Naming Contract: [`docs/api-contract.md`](./api-contract.md)
-- Software Requirements Specification (`v1.1`, UML & Decision Table): [`docs/SRS.md`](./SRS.md)
+- Software Requirements Specification (`v1.1.1`, UML & Decision Table): [`docs/SRS.md`](./SRS.md)
 - Change Log (`CR-01` & `CR-02`): [`docs/change-log.md`](./change-log.md)
-- Requirement Traceability Matrix (`v1.2`): [`docs/traceability-matrix.md`](./traceability-matrix.md)
+- Requirement Traceability Matrix (`v1.4`): [`docs/traceability-matrix.md`](./traceability-matrix.md)
 - Defect Log (`DEF-01`–`DEF-03`): [`docs/defect-log.md`](./defect-log.md)
-- Docker Compose & PostgreSQL Setup Guide: `docs/SETUP.md` *(scheduled in `RES-21`)*
+- Unified TDD Evidence (`TDD-1`–`TDD-6`): [`docs/tdd-evidence.md`](./tdd-evidence.md)
+- Unresolved Limitations (`UL-01`–`UL-08`): [`docs/unresolved-limitations.md`](./unresolved-limitations.md)
+- Docker Compose & PostgreSQL Setup Guide: [`docs/SETUP.md`](./SETUP.md)
