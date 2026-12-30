@@ -255,10 +255,10 @@ Before freezing the SRS baseline, [`docs/requirement-review-record.md`](./requir
 | **`REV-05`** | Validity & Classification | Moved process/CI/TDD rules (`CAND-10`) out of functional requirements into `ORG-01`–`ORG-06` (`SRS.md` §9.1); rejected email reminders & rich calendar UI (`E2-CAND-01`). |
 | **`REV-06`** | Comprehensibility & Verifiability | Locked strict half-open inequality `start1 < end2 && start2 < end1` so adjacent slots (`10:00–11:00` and `11:00–12:00`) are explicitly permitted (`SYS-06`). |
 
-### 3.3 Chapter 4 SRS (`v1.1.1`) & Traceability Matrix (`v1.4`)
-The consolidated [`docs/SRS.md`](./SRS.md) (`v1.1.1`, synced to `v1.0.0` `b988612`) adapts Sommerville Chapter 4 and ISO/IEC/IEEE 29148:2018 principles with zero TBDs remaining:
+### 3.3 Chapter 4 SRS (`v1.1.2`) & Traceability Matrix (`v1.4`)
+The consolidated [`docs/SRS.md`](./SRS.md) (`v1.1.2`, synced to `v1.0.0` `b988612`) adapts Sommerville Chapter 4 and ISO/IEC/IEEE 29148:2018 principles with zero TBDs remaining:
 - **Requirements Baseline:** `6` User Requirements (`UR-01`–`UR-06`), `12` System Requirements (`SYS-01`–`SYS-12`) with Given–When–Then acceptance criteria, `4` quantified Product NFRs (`NFR-01`–`NFR-04`), and `6` Organizational/Process Requirements (`ORG-01`–`ORG-06`).
-- **Detailed Specifications:** Form-Based Specs `FBS-01` (*Create Reservation*, Samet) & `FBS-02` (*Cancel Reservation*, Muhammet), the **7-rule Cancellation Decision Table** (§6.3, updated for `CR-01`/`CR-02`), and **Detailed Scenarios #1–#3** (§6.4).
+- **Detailed Specifications:** Form-Based Specs `FBS-01` (*Create Reservation*, Samet) & `FBS-02` (*Cancel Reservation*, Muhammet), the **8-rule Cancellation Decision Table** (§6.3, updated for `CR-01`/`CR-02`), and **Detailed Scenarios #1–#3** (§6.4).
 - **Open Questions Closed:** All six tracked questions (`OQ-01`–`OQ-06`) were resolved and closed transparently (`OQ-01` & `OQ-02` enacted via `CR-01`/`CR-02`; `OQ-03` via `REV-01`; `OQ-04` via `REV-03`; `OQ-05` `403` missing/blank headers vs. `400` invalid role; `OQ-06` injectable `Clock` past-time guard).
 - **End-to-End Traceability:** [`docs/traceability-matrix.md`](./traceability-matrix.md) (`v1.4`, `RES-13` → `RES-14` → `RES-23` → `RES-26`) maps every `UR-*`, `SYS-*`, `NFR-*`, `ORG-*`, and `CR-*` row from elicitation source → SRS/UML model → Jira card → merged PR → production class → automated test → `v1.0.0` release tag.
 

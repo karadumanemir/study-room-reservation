@@ -310,7 +310,7 @@ All `4xx` / `5xx` errors return a sanitized JSON `ApiError` payload without inte
 ## 7. Related Documentation
 
 - API & Naming Contract: [`docs/api-contract.md`](./api-contract.md)
-- Software Requirements Specification (`v1.1.1`, UML & Decision Table): [`docs/SRS.md`](./SRS.md)
+- Software Requirements Specification (`v1.1.2`, UML & Decision Table): [`docs/SRS.md`](./SRS.md)
 - Change Log (`CR-01` & `CR-02`): [`docs/change-log.md`](./change-log.md)
 - Requirement Traceability Matrix (`v1.4`): [`docs/traceability-matrix.md`](./traceability-matrix.md)
 - Defect Log (`DEF-01`–`DEF-03`): [`docs/defect-log.md`](./defect-log.md)

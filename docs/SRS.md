@@ -3,7 +3,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Document Status** | Frozen Baseline (`v1.1.1` — Synced with `v1.0.0` Code Freeze) |
+| **Document Status** | Frozen Baseline (`v1.1.2` — Synced with `v1.0.0` Code Freeze; Mermaid 11 & Decision Table count polish) |
 | **Target Release Tag** | `v0.1.0` (MVP Baseline) → `v0.2.0` (Post-CR & NFR) → `v1.0.0` (Code Freeze) |
 | **Base Commit SHA** | `b98861295ab468c1f53fcd090e2a819d61f8573e` (`v1.0.0` Code Freeze; annotated tag object `8530e10ba048768d9c6bc24ada266a60e1fb96e8`, `2026-12-28`) |
 | **Maintainer** | Muhammet Topcu (with contributions from Emir Karaduman & Samet Küçük) |
@@ -462,12 +462,12 @@ flowchart LR
     Admin --> UC6
     Admin --> UC9
 
-    UC2 -. "<<include>>" .-> UC7
-    UC2 -. "<<include>>" .-> UC8
-    UC3 -. "<<include>>" .-> UC8
-    UC4 -. "<<include>>" .-> UC8
-    UC5 -. "<<include>>" .-> UC8
-    UC9 -. "<<include>>" .-> UC8
+    UC2 -. "«include»" .-> UC7
+    UC2 -. "«include»" .-> UC8
+    UC3 -. "«include»" .-> UC8
+    UC4 -. "«include»" .-> UC8
+    UC5 -. "«include»" .-> UC8
+    UC9 -. "«include»" .-> UC8
 ```
 
 > *Note:* The **Academic Department Coordinator** is an indirectly affected stakeholder who does not operate the REST API directly (`docs/stakeholders-and-risks.md`); departmental maintenance closures and lab policy needs enter through the `ADMIN` actor (`UC-05` and post-MVP `CR-01`). Consistent with software engineering modeling principles, this diagram illustrates system boundary, actors, and core capabilities — exact validation boundaries, authorization matrices, and error codes are governed by Section 6 (`SYS-01`–`SYS-12`, `FBS-01`–`FBS-02`, and §6.3 Decision Table).
@@ -605,7 +605,7 @@ sequenceDiagram
         Svc-->>Ctrl: propagates ConflictException
     end
 
-    Note over Svc,RoomRepo: Transaction rolls back; no reservation saved; Room lock released
+    Note over Svc,RoomRepo: Transaction rolls back, no reservation saved, Room lock released
     Ctrl-->>ExHandler: Unhandled ConflictException routed to @RestControllerAdvice
     ExHandler-->>Client: HTTP 409 Conflict (sanitized ApiError JSON, NFR-04)
 ```
@@ -628,8 +628,8 @@ stateDiagram-v2
     CONFIRMED --> CANCELLED : DELETE [owner (now <= start - 15m) or ADMIN — CR-02]
     CONFIRMED --> COMPLETED : Session endTime elapsed [lifecycle progression]
 
-    CANCELLED --> [*] : Terminal state (audit row retained; slot released)
-    REJECTED --> [*] : Terminal state (audit row retained; slot released)
+    CANCELLED --> [*] : Terminal state (audit row retained, slot released)
+    REJECTED --> [*] : Terminal state (audit row retained, slot released)
     COMPLETED --> [*] : Terminal state (history retained)
 
     note right of PENDING_APPROVAL
@@ -709,7 +709,7 @@ The backend enforces a strict unidirectional dependency chain (`Controller → S
 | **Sequence Diagram #2 (`8.1.4`)** | Emir Karaduman | `SYS-03`, `SYS-04`, `SYS-06`, `SYS-07`, `NFR-02`, `NFR-04` | Conflict, inactive-room, and overlap rejection with `@Transactional` rollback, lock release, and sanitized `ApiError` response. | `v1.0` baseline — unchanged structure (`GlobalExceptionHandler` hardened in `DEF-02` / PR #20). |
 | **State Diagram (`8.1.5`)** | Muhammet Topcu | `UR-03`, `SYS-09`–`SYS-11`, `FBS-02`, `REV-03`, `CR-01`, `CR-02` | Deterministic lifecycle across `PENDING_APPROVAL`, `CONFIRMED`, `CANCELLED`, `COMPLETED`, and `REJECTED` with `PESSIMISTIC_WRITE` locking (`DEF-03`), `approve`/`reject` endpoints, and 15-min student cutoff guard. | `v1.1` updated — enacted `CR-01` & `CR-02` alongside §6.3 Decision Table (`TDD-6` / `RES-14`). |
 
-> **Consistency Statement:** All five UML diagrams (`8.1.1`–`8.1.5`), Section 8.2 Architecture & 4 justified trade-offs, all three Detailed Scenarios (§6.4), Form-Based Specifications #1–#2 (§6.2), the 7-rule Cancellation Decision Table (§6.3), `docs/api-contract.md`, and the merged `RES-5`/`RES-6`/`RES-7`/`RES-8` Java classes (`c6dfdf4`) use identical entity names, enum literals, endpoint paths, header rules (`OQ-05`), Clock-based temporal checks (`OQ-06`), and HTTP status codes (`200/201/400/403/404/409`).
+> **Consistency Statement:** All five UML diagrams (`8.1.1`–`8.1.5`), Section 8.2 Architecture & 4 justified trade-offs, all three Detailed Scenarios (§6.4), Form-Based Specifications #1–#2 (§6.2), the 8-rule Cancellation Decision Table (§6.3), `docs/api-contract.md`, and the merged `RES-5`/`RES-6`/`RES-7`/`RES-8` Java classes (`c6dfdf4`) use identical entity names, enum literals, endpoint paths, header rules (`OQ-05`), Clock-based temporal checks (`OQ-06`), and HTTP status codes (`200/201/400/403/404/409`).
 
 ---
 
@@ -776,3 +776,4 @@ Unlike the product NFRs above (which measure runtime system behavior), the follo
 | `1.0.1` | 2026-12-24 | Muhammet Topcu | Synced SRS header Base Commit SHA with annotated MVP release tag `v0.1.0` (`214f903ea5de5d41d4aaf26a47b37b19680909d6`). | `RES-13` / `v0.1.0` |
 | `1.1` | 2026-12-26 | Muhammet Topcu | Enacted `CR-01` (`LABORATORY` `PENDING_APPROVAL` + `ADMIN` approve/reject + `REJECTED`) and `CR-02` (15-min student cancellation cutoff via `Clock`) across §6.3 Decision Table, §6.4 Scenario #3, §8.1.1/8.1.2/8.1.3/8.1.5 UML diagrams, §8.3 Model Evolution, and §10.2 `OQ-01`/`OQ-02`. | `RES-14` / `CR-01`, `CR-02` |
 | `1.1.1` | 2026-12-28 | Muhammet Topcu | Synced SRS header Base Commit SHA with annotated Code Freeze release tag `v1.0.0` (`b98861295ab468c1f53fcd090e2a819d61f8573e`, tag object `8530e10ba048768d9c6bc24ada266a60e1fb96e8`). | `RES-26` / `v1.0.0` |
+| `1.1.2` | 2026-12-30 | Muhammet Topcu | Doc-only read-through polish: Mermaid 11 rendering fixes (`«include»` labels in §8.1.1, comma separators replacing `;` in §8.1.4 Note and §8.1.5 State labels) and updated §8.3 Cancellation Decision Table count to `8-rule` (`CR-02`). Zero requirement or code changes. | `RES-16` / `v1.0.0` |
