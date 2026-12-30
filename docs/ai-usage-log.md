@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Document Status** | `v0.2` (Day 9 — Muhammet Topcu & Abdul Samet Küçük entries complete; Emir Karaduman entries pending) |
+| **Document Status** | `v1.0` (Day 9 — All 3 team members' verified entries complete: Muhammet Topcu, Emir Karaduman & Abdul Samet Küçük) |
 | **Work Item** | `RES-16` (Final Packaging, Report Consolidation & Submission Preparation) |
 | **Policy Reference** | [`docs/SRS.md`](./SRS.md) §9.1 (`ORG-04`) & Course Guide §15 (*Responsible Use of AI*) |
 | **Repository Baseline (`main`)** | `3073238` (post-`v1.0.0` Code Freeze `b988612`) |
@@ -27,13 +27,15 @@
 
 ---
 
-## 2. Emir Karaduman (`karadumanemir` / Jira: `EK`) — Entries (Pending Day 10)
-
-> *Author Action (Day 10): Replace placeholder row(s) below with Emir's verified AI-assisted sessions (e.g., CI/Docker setup, `TDD-1`/`TDD-2`, `RES-5`, `RES-15`, `RES-21`, `RES-24`, Day 9 report sections), including exact checks performed and any corrections caught.*
+## 2. Emir Karaduman (`karadumanemir` / Jira: `EK`) — Verified Entries (Days 1–9)
 
 | # | Date / Day & Jira | Tool / Role | Purpose | Adopted Outputs | Verification Performed | Substantial Corrections Made by Author |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1** | *Pending author entry — Day 10* | *[TBD]* | *[TBD]* | *[TBD]* | *[TBD]* | *[TBD]* |
+| **1** | Days 1–2 (`2026-12-21`–`22`) · `RES-1`, `RES-4`, `RES-5` | AI Assistant *(scaffolding & architecture drafting)* | Initialize Spring Boot/Maven project skeleton, GitHub Actions CI workflow (`.github/workflows/ci.yml`), initial `docs/api-contract.md`, core JPA entities/repositories, `GlobalExceptionHandler`, and `SRS.md` §8.2/§9 (`NFR-01`–`NFR-04`, Sequence Diagram #2). | Maven/CI config, domain model & exception classes (`PR #1`, `#4`), and architecture/trade-off sections (`PR #12` `c6dfdf4`). | Executed `.\mvnw.cmd clean test` locally and verified green GitHub Actions CI checks; reviewed API contract alignment across teammates' branches. | Locked `ClockConfig` (`Europe/Istanbul`) for deterministic testing (`OQ-06`), enforced branch protection with Merge Commit ONLY (`ORG-01`), and verified zero contract mismatches across parallel Day 3 branches. |
+| **2** | Days 3–4 (`2026-12-23`–`24`) · `RES-6` (`TDD-1`), `RES-9` (`TDD-2`) | AI Assistant *(pair programming & TDD authoring)* | Author test-first Red–Green–Refactor cycles for opening hours/duration/past-time validation (`TDD-1`) and `PESSIMISTIC_WRITE` concurrent booking serialization (`TDD-2`), plus `v0.1.0` release tag. | `ReservationTimeValidatorTest` (14 tests), `ReservationTimeValidator` (`PR #9` `8adc0e0`), `ReservationConcurrencyIntegrationTest`, `RoomRepository.findByIdForUpdate` (`PR #17` `214f903`). | Executed `.\mvnw.cmd test` at Red, Green, and Refactor phases; archived verbatim logs (`tdd1-red/green.txt`, `tdd2-red/green/refactor.txt`); verified `10`-round concurrency race reproduction and fix. | Caught 4 Turkish comments in `ReservationTimeValidatorTest` during PR #9 review and translated them to English (`f89d149`, `ORG-06`); narrowed locking scope to parent `Room` row (`findByIdForUpdate`) to keep other rooms concurrent. |
+| **3** | Days 5–6 (`2026-12-25`–`26`) · `RES-17`, `RES-29` (`DEF-01`), `RES-15` | AI Assistant *(integration/NFR testing & coverage setup)* | Build `IT #1` (10-thread concurrency burst), fix `DEF-01` (`X-User-Id > 64` chars `500` → `400`), configure unfiltered JaCoCo `>= 80%` CI gate in `pom.xml`, and verify `NFR-01`–`NFR-04` (`v0.2.0`). | `ReservationBookingConcurrencyIntegrationTest`, `DEF-01` boundary check (`69a37d2`, PR #25), `NfrVerificationIntegrationTest`, `nfr-summary.md`, and `v0.2.0` tag (`9790ab6`, PR #30). | Reproduced `DEF-01` `HTTP 500` locally (`def01-reproduction.txt`), verified `1×201` + `9×409` under 10 threads, and confirmed `.\mvnw.cmd clean verify` with JaCoCo `>= 80%` passing (`0` `<excludes>`). | Added explicit service-layer length guard before DB lock acquisition (`DEF-01`) so oversized `X-User-Id` inputs never reach PostgreSQL/H2 `INSERT` constraints. |
+| **4** | Days 7–8 (`2026-12-27`–`28`) · `RES-21`, `RES-24` | AI Assistant *(Docker, CI evidence & rollback scripting)* | Author multi-stage `Dockerfile`, `docker-compose.yml` (PostgreSQL 16 + `seed-postgres.sql`), `docs/SETUP.md`, Controlled CI Failure (`#153`/`#154`), `v0.2.0` ↔ `v1.0.0-rc` Rollback Demo, and `v1.0.0` Code Freeze tag. | Container stack & `JpaSpecificationExecutor` fix (`PR #33`), CI failure evidence (`PR #34`), refined `SETUP.md` (`F-01`–`F-05`) & rollback report (`PR #37` `b988612`). | Ran live Docker Compose PostgreSQL 16 end-to-end (`10.31 s` cold start), verified `#153` fail/`#154` recovery artifacts + SHA-256 digests, and confirmed `0` data loss across rollback/roll-forward via SQL. | **Two substantial fixes:** (1) Migrated `GET /api/admin/reservations` from JPQL to Spring Data `JpaSpecificationExecutor` after live PostgreSQL threw `SQLState 42P18` (untyped `NULL` parameter) despite passing on H2; (2) Fixed all 5 Windows 11/PowerShell 5.1 friction points (`F-01`–`F-05`) surfaced by Samet's independent setup run. |
+| **5** | Day 9 (`2026-12-29`) · `RES-16` | AI Assistant *(report drafting & PR #40/#41 review)* | Draft `docs/report-sections/emir-sections.md` (§4, §6.4.3, §7.1–§7.3, §9.1 aligned with Team Master Outline), complete Section 2 of `docs/ai-usage-log.md`, and cross-check teammates' PR #40 & PR #41. | `emir-sections.md` and `ai-usage-log.md` (`v1.0`) on branch `feat/RES-16-final-report-emir-sections`. | Verified all cited commit/tag SHAs, `127/127` tests, JaCoCo arithmetic, UTF-8 encoding (`0` NUL/VT control bytes), Markdown list indentation, and `.\mvnw.cmd clean verify`. | Qualified `39` PR / `67` non-merge commit totals as the Day 8 baseline (`3073238`), checked heading/link consistency across PR #40 & PR #41, and caught the `UL-03`/`UL-05` swap in PR #41 (§8.1) for Day 10 consolidation. |
 
 ---
 
@@ -56,3 +58,4 @@
 | :--- | :--- | :--- | :--- |
 | `0.1` | `2026-12-29` | Muhammet Topcu | Initialized `docs/ai-usage-log.md` (`ORG-04`) with 6 verified Muhammet entries (Days 1–9) and clean Day 10 placeholders for Emir Karaduman and Abdul Samet Küçük. |
 | `0.2` | `2026-12-29` | Abdul Samet Küçük | Added 6 verified Abdul Samet Küçük entries (Days 1–9) to Section 3 and updated Document Status to `v0.2` (preserving Emir Karaduman placeholder cleanly). |
+| `1.0` | `2026-12-29` | Emir Karaduman | Added 5 verified Emir Karaduman entries (Days 1–9) to Section 2 and finalized Document Status to `v1.0` (all 3 team members complete). |
