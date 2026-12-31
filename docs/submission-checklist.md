@@ -94,5 +94,5 @@ study-room-reservation-v1.0.0-evidence-archive.zip
 
 - [ ] **Emir Karaduman (`RES-32`):** Open GitHub repo, `v1.0.0` release, Run `#153`/`#154`, and Jira `RES` board in a logged-out **incognito window** to confirm instructor visibility; confirm no private links block grading.
 - [ ] **Abdul Samet Küçük (`RES-31`):** Verify final Jira `RES` board reflects actual status (no premature `Done` items) and confirm `day8-jira-export.csv` + latest `RES-16` subtask notes are ready for the archive.
-- [ ] **All 3 Members (Day 11):** Complete 15-minute team demo + individual defense rehearsal (normal flow, boundary case, TDD cycle, requirement→code→test trace, CI run, Docker/rollback, `CR-01`/`CR-02`, Process Improvements #1/#2).
+- [ ] **All 3 Members (Day 11–12):** Confirm joint sign-off on the exported PDF/DOCX deliverables (`docs/deliverables/`) and offline evidence archive (`study-room-reservation-v1.0.0-evidence-archive.zip`) prior to Day 12 upload.
 - [ ] **Muhammet Topcu (`RES-33`, Day 12 — target 15:00–16:30, deadline 23:59):** Verify all exported PDF/DOCX files and the `.zip` archive open cleanly after upload to the course submission portal, then mark `RES-31`/`RES-32`/`RES-33` and `RES-16` as `Done`.
