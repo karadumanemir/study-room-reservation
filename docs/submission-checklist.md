@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Document Version** | `v1.0` (Day 11 — Pre-Submission Audit, `2026-12-31`) |
+| **Document Version** | `v1.1` (Day 12 — Pre-Upload Final Sign-Off, `2027-01-01`) |
 | **Work Item** | `RES-16` (`RES-33` — Final Packaging, Consolidation & Submission Preparation) |
 | **Auditor / Maintainer** | Muhammet Topcu (`mantuhotep` / Jira: `MT`) |
 | **Evaluated Release Tag** | [**`v1.0.0`**](https://github.com/karadumanemir/study-room-reservation/releases/tag/v1.0.0) — Commit `b98861295ab468c1f53fcd090e2a819d61f8573e` *(annotated tag object `8530e10ba048768d9c6bc24ada266a60e1fb96e8`, `2026-12-28`)* |
@@ -12,7 +12,7 @@
 ---
 
 > **Transparency & Academic Honesty Notice (`ORG-04`):**  
-> This audit evaluates every mandatory item in **Course Guide §15** and **§12 Rubric** against live repository artifacts on `origin/main` (`9791269`) and frozen release tag `v1.0.0` (`b988612`). Samet (`RES-31`) has completed the Day 11 offline Jira archive (`33/33` issues) and verified GitHub repo/`README.md`/`docs/deliverables/` in an incognito browser; items still pending manual execution or Day 12 portal upload (Emir's `RES-32` incognito check for `v1.0.0` release, Run `#153`/`#154`, and Jira `RES` board, plus Day 12 LMS/portal upload) are honestly marked as **Pending** rather than prematurely checked off.
+> This audit evaluates every mandatory item in **Course Guide §15** and **§12 Rubric** against live repository artifacts on `origin/main` (`9791269`) and frozen release tag `v1.0.0` (`b988612`). Samet (`RES-31`) completed the Day 11 offline Jira archive (`33/33` issues) and incognito GitHub check, Emir (`RES-32`) verified `v1.0.0` release and CI Runs `#153`/`#154` in a logged-out incognito browser (`2027-01-01`), and all teammates gave joint Final Approval; only the final LMS/portal upload, post-upload re-download check, and `RES-16` closeout remain honestly marked as **Pending** rather than prematurely checked off.
 
 ---
 
@@ -33,7 +33,7 @@
 | **11** | Relevant licenses and external dependencies documented | **PASS** | Complete license matrix derived from `pom.xml`, `Dockerfile`, and `docker-compose.yml` in [`final-report.md`](./final-report.md) §8.3 (incl. Spring Boot `4.2.1`, Hibernate ORM `7.4.18.Final` `Apache-2.0`, JaCoCo `0.8.12`, PostgreSQL 16, Temurin 21, H2, JUnit 5, Mockito, AssertJ). |
 | **12** | Individual contributions can be defended | **PASS** | Balanced Git non-merge commits (`25 / 23 / 19 = 67` at Day 8 `3073238`), balanced TDD (`2+2+2`), defect ownership (`DEF-01`–`03`), `17` verified AI log entries ([`ai-usage-log.md`](./ai-usage-log.md) `v1.0.1`), and §§9.1–9.3 narratives in [`final-report.md`](./final-report.md). |
 | **13** | Unresolved limitations are explicitly stated | **PASS** | Honest `UL-01`–`UL-08` register in [`unresolved-limitations.md`](./unresolved-limitations.md) `v1.0.1` and [`final-report.md`](./final-report.md) §8.2 (incl. simulated auth, REST-only surface, no `COMPLETED` sweep, H2 vs. PG16 benchmarks, Flyway next step, `30` non-business uncovered lines). |
-| **14** | Downloadable offline archive & instructor access check | **PARTIAL** *(Day 11–12)* | Offline archive **`study-room-reservation-v1.0.0-evidence-archive.zip`** bundles Samet's verified Day 11 offline Jira export (`33/33` issues: `29 Done`, `4 In Progress` — CSV, JSON, board & issues PDFs; frozen `day8-jira-export.csv` untouched) and is CRC-verified via `zipfile.testzip()` (Section 4 below). Samet verified GitHub repo + `README.md` + `docs/deliverables/` in an incognito window. **Pending:** Emir's `RES-32` incognito verification (`v1.0.0` release, Run `#153`/`#154`, Jira `RES` board) and Day 12 LMS/portal upload + post-upload open test. |
+| **14** | Downloadable offline archive & instructor access check | **PARTIAL** *(Day 12 upload pending)* | Offline archive **`study-room-reservation-v1.0.0-evidence-archive.zip`** bundles Samet's verified Day 11 offline Jira export (`33/33` issues: `29 Done`, `4 In Progress` — CSV, JSON, board & issues PDFs; frozen `day8-jira-export.csv` untouched) and is CRC-verified via `zipfile.testzip()` (Section 4 below). Incognito logged-out access verified by Samet (repo, `README.md`, `docs/deliverables/`) and Emir (`v1.0.0` release `b988612`, CI Run `#153` & `#154` screenshots; offline Jira archive covers hosted Jira login requirements). **Pending:** Day 12 LMS/portal upload + post-upload re-download open check. |
 
 ---
 
@@ -92,7 +92,7 @@ study-room-reservation-v1.0.0-evidence-archive.zip
 
 ## 5. Remaining Day 11–12 Pre-Upload Sign-Off (`RES-16`)
 
-- [ ] **Emir Karaduman (`RES-32`):** Open `v1.0.0` release, Run `#153`/`#154`, and Jira `RES` board in a logged-out **incognito window** to complete instructor visibility verification alongside Samet's GitHub repo/`README.md`/`docs/deliverables/` check.
+- [x] **Emir Karaduman (`RES-32`):** Verified logged-out **incognito browser** access to `v1.0.0` release (`b988612` / tag `8530e10`), CI Failure Run `#153` (`52107703130`), and CI Recovery Run `#154` (`52108999247`) with screenshots (`2027-01-01`), confirmed clean local `main` / secret scan / `8/8` deliverables, and gave Final Approval *(hosted Jira login requirement is covered by Samet's Day 11 offline Jira archive)*.
 - [x] **Abdul Samet Küçük (`RES-31`):** Verified final Jira `RES` board reflects actual status (`33/33` issues: `29 Done`, `4 In Progress` — `RES-16` and subtasks `RES-31`–`RES-33`, zero premature `Done`), exported Day 11 offline Jira archive (`day11-jira-all-issues.{csv,json}`, `day11-jira-{board,issues}.pdf`; frozen `day8-jira-export.csv` untouched), and verified GitHub repo + `README.md` + `docs/deliverables/` in an incognito browser.
-- [ ] **All 3 Members (Day 11–12):** Confirm joint sign-off on the exported PDF/DOCX deliverables (`docs/deliverables/`) and offline evidence archive (`study-room-reservation-v1.0.0-evidence-archive.zip`) prior to Day 12 upload.
+- [x] **All 3 Members (Day 12 — `2027-01-01`):** Joint Final Approval confirmed by Emir, Samet, and Muhammet on `docs/deliverables/` (`8/8` PDF+DOCX) and offline evidence archives (`RES-offline-jira-evidence-archive.zip` & `study-room-reservation-v1.0.0-evidence-archive.zip`), with `RES-16` / `RES-31`–`RES-33` moved to `In Review` prior to upload.
 - [ ] **Muhammet Topcu (`RES-33`, Day 12 — target 15:00–16:30, deadline 23:59):** Verify all exported PDF/DOCX files and the `.zip` archive open cleanly after upload to the course submission portal, then mark `RES-31`/`RES-32`/`RES-33` and `RES-16` as `Done`.
